@@ -2,11 +2,9 @@
 
 import React, { useMemo, useState } from "react";
 import {
-  Activity,
   AlertCircle,
   Check,
   Clock,
-  Cpu,
   Globe2,
   MessageSquareText,
   Mic,
@@ -14,7 +12,6 @@ import {
   PhoneOff,
   Radio,
   RotateCcw,
-  Sparkles,
   Terminal,
   Trash2,
   Volume2,
@@ -98,8 +95,6 @@ export function SelfHostedVoiceControl() {
     setLanguage,
     status,
     errorMsg,
-    micState,
-    connState,
     muted,
     sessionId,
     elapsedSec,
@@ -413,40 +408,6 @@ export function SelfHostedVoiceControl() {
             </div>
           ) : null}
 
-          {/* 3-Tile Telemetry Strip */}
-          <div className="mt-6 grid gap-3 sm:grid-cols-3">
-            <div className="flex items-center gap-3 rounded-2xl border js-divider bg-white/[0.03] px-4 py-3 text-xs">
-              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#10A574]/15 text-[#10A574]">
-                <Activity className="h-4 w-4" />
-              </div>
-              <div>
-                <p className="js-muted font-semibold">Microphone</p>
-                <p className="font-bold capitalize">
-                  {muted ? "Muted" : micState}
-                </p>
-              </div>
-            </div>
-            <div className="flex items-center gap-3 rounded-2xl border js-divider bg-white/[0.03] px-4 py-3 text-xs">
-              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#FFB000]/15 text-[#FFB000]">
-                <Sparkles className="h-4 w-4" />
-              </div>
-              <div>
-                <p className="js-muted font-semibold">WebRTC Link</p>
-                <p className="font-bold capitalize">
-                  {isLive ? "Connected" : connState}
-                </p>
-              </div>
-            </div>
-            <div className="flex items-center gap-3 rounded-2xl border js-divider bg-white/[0.03] px-4 py-3 text-xs">
-              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#2B2BD6]/30 text-[#9FA8FF]">
-                <Cpu className="h-4 w-4" />
-              </div>
-              <div>
-                <p className="js-muted font-semibold">Brain Engine</p>
-                <p className="font-bold">Gemini Flash-Lite · 11 Tools</p>
-              </div>
-            </div>
-          </div>
         </div>
       </div>
 

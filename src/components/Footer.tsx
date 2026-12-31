@@ -86,10 +86,6 @@ export function Footer() {
             </div>
           </div>
         </div>
-        <div className="mt-8 border-t border-white/10 pt-5 text-center text-xs text-[#AAAED4]">
-          Built with Next.js, TypeScript, Tailwind CSS &amp; Voqalize Voice AI
-          · Hindi, Hinglish, English &amp; 60+ languages
-        </div>
       </div>
     </footer>
   );

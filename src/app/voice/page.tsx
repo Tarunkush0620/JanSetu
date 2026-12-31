@@ -1,20 +1,15 @@
 "use client";
 
 import React, { useState } from "react";
-import Link from "next/link";
 import {
-  ArrowRight,
   BookOpen,
   Check,
   Compass,
   Copy,
-  Cpu,
-  ExternalLink,
   FileEdit,
   Filter,
   Pointer,
   SearchCheck,
-  ShieldCheck,
   Sparkles,
 } from "lucide-react";
 import { PageHero } from "@/components/PageHero";
@@ -105,22 +100,14 @@ const TOOL_CAPABILITIES = [
   },
 ];
 
-const START_CMD = "brain\\.venv\\Scripts\\python.exe brain\\run.py";
-
 export default function VoiceBrainPage() {
   const [copiedPrompt, setCopiedPrompt] = useState<string | null>(null);
-  const [copiedCmd, setCopiedCmd] = useState(false);
 
-  const copyText = async (text: string, isCmd = false) => {
+  const copyText = async (text: string) => {
     try {
       await navigator.clipboard.writeText(text);
-      if (isCmd) {
-        setCopiedCmd(true);
-        window.setTimeout(() => setCopiedCmd(false), 1800);
-      } else {
-        setCopiedPrompt(text);
-        window.setTimeout(() => setCopiedPrompt(null), 1800);
-      }
+      setCopiedPrompt(text);
+      window.setTimeout(() => setCopiedPrompt(null), 1800);
     } catch {
       // Clipboard API unavailable
     }
@@ -263,87 +250,6 @@ export default function VoiceBrainPage() {
             </div>
           </section>
         </div>
-
-        {/* Bottom Cortex Status & Quick Navigation */}
-        <section className="js-panel p-6 sm:p-7">
-          <div className="grid gap-6 lg:grid-cols-[1.2fr_0.8fr] lg:items-center">
-            <div>
-              <div className="flex flex-wrap items-center gap-2 text-sm font-bold text-[#FFB000]">
-                <Cpu className="h-4 w-4" />
-                <span>Local Self-Hosted Cortex Brain (No Tunnel Required)</span>
-                <span className="inline-flex items-center gap-1 rounded-full border border-[#10A574]/45 bg-[#10A574]/15 px-2.5 py-0.5 text-[10px] font-bold text-[#7CE5BE]">
-                  Cortex Relay
-                </span>
-              </div>
-              <p className="js-muted mt-2 text-xs leading-relaxed">
-                Your Python worker dials out securely to{" "}
-                <code className="rounded bg-white/10 px-1.5 py-0.5">
-                  wss://cortex.prod.voqalize.com/agent
-                </code>{" "}
-                using <code className="rounded bg-white/10 px-1.5 py-0.5">brain/.env</code>.
-                Restart anytime with:
-              </p>
-
-              <div className="mt-3 flex items-center justify-between gap-2 rounded-2xl border js-divider bg-[#08091A] px-4 py-3">
-                <code className="overflow-x-auto text-xs text-[#C7CEFF] whitespace-nowrap">
-                  {START_CMD}
-                </code>
-                <button
-                  type="button"
-                  onClick={() => copyText(START_CMD, true)}
-                  className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-white/10 px-3 py-1.5 text-[11px] font-bold text-white transition hover:bg-white/20"
-                >
-                  {copiedCmd ? (
-                    <>
-                      <Check className="h-3.5 w-3.5 text-[#10A574]" />
-                      Copied
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="h-3.5 w-3.5" />
-                      Copy
-                    </>
-                  )}
-                </button>
-              </div>
-            </div>
-
-            <div className="space-y-3">
-              <div className="flex items-start gap-2.5 rounded-2xl border border-[#10A574]/40 bg-[#10A574]/10 p-4 text-xs">
-                <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#10A574]" />
-                <span className="js-muted leading-relaxed">
-                  Final form submission is always guarded by a{" "}
-                  <strong className="text-white">Safety Confirmation Modal</strong>
-                  . The agent never submits personal data without your explicit
-                  verbal yes.
-                </span>
-              </div>
-
-              <div className="flex flex-wrap gap-2.5">
-                <Link
-                  href="/schemes"
-                  className="inline-flex items-center gap-1.5 rounded-full bg-[#2B2BD6] px-4 py-2.5 text-xs font-bold text-white transition hover:bg-[#3A3AE6]"
-                >
-                  Explore 4,693 Schemes
-                  <ArrowRight className="h-3.5 w-3.5" />
-                </Link>
-                <Link
-                  href="/apply/up-post-matric-scholarship"
-                  className="js-chip inline-flex items-center gap-1.5 px-4 py-2.5 text-xs font-bold"
-                >
-                  Try Form Wizard
-                </Link>
-                <Link
-                  href="/status"
-                  className="js-chip inline-flex items-center gap-1.5 px-4 py-2.5 text-xs font-bold"
-                >
-                  Status Tracker
-                  <ExternalLink className="h-3 w-3" />
-                </Link>
-              </div>
-            </div>
-          </div>
-        </section>
       </div>
     </div>
   );
