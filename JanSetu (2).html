@@ -341,187 +341,28 @@
       padding: 72px 0
     }
 
-    .story-head {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 14px;
-      margin-bottom: 28px
-    }
-
-    .story-head h2 {
-      margin-bottom: 0
-    }
-
-    .story-sub {
-      color: var(--mut);
-      font-size: 1.02rem;
-      max-width: 380px
-    }
-
     .story {
       display: grid;
-      grid-template-columns: 0.92fr 1.08fr;
-      gap: clamp(22px, 3.2vw, 44px);
-      width: 100%;
-      align-items: stretch
-    }
-
-    .story-steps {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      justify-content: center
-    }
-
-    .step {
-      position: relative;
-      display: flex;
-      align-items: flex-start;
-      gap: 16px;
-      text-align: left;
-      padding: 20px 22px;
-      border-radius: 24px;
-      background: var(--card);
-      border: 1.5px solid var(--line);
-      color: var(--ink);
-      opacity: .72;
-      transition: transform .24s cubic-bezier(.22, 1, .36, 1), opacity .24s, border-color .24s, box-shadow .24s, background .24s;
-      overflow: hidden
-    }
-
-    .step:hover {
-      opacity: 1;
-      transform: translateX(4px)
-    }
-
-    .step.on {
-      opacity: 1;
-      border-color: var(--sc, #2B2BD6);
-      box-shadow: 0 20px 44px -22px var(--sg, rgba(43, 43, 214, .55));
-      transform: translateX(4px)
-    }
-
-    .step::before {
-      content: '';
-      position: absolute;
-      left: 0;
-      top: 0;
-      bottom: 0;
-      width: 4px;
-      background: var(--sc, #2B2BD6);
-      opacity: 0;
-      transition: opacity .24s
-    }
-
-    .step.on::before {
-      opacity: 1
-    }
-
-    .step-ico {
-      width: 48px;
-      height: 48px;
-      border-radius: 15px;
-      display: grid;
-      place-items: center;
-      flex: none;
-      background: var(--sb, rgba(43, 43, 214, .18));
-      color: var(--sc, #8B9AFF);
-      transition: transform .24s, background .24s, color .24s
-    }
-
-    .step.on .step-ico {
-      background: var(--sc, #2B2BD6);
-      color: #fff;
-      transform: scale(1.06)
-    }
-
-    .step-ico svg.lucide {
-      width: 22px;
-      height: 22px
-    }
-
-    .step-body {
-      flex: 1;
-      min-width: 0
-    }
-
-    .step-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 4px
-    }
-
-    .step h3 {
-      font-size: 1.4rem;
-      font-weight: 800;
-      margin: 0;
-      color: var(--ink)
-    }
-
-    .step-num {
-      font: 800 .9rem 'Bricolage Grotesque', sans-serif;
-      color: var(--mut);
-      opacity: .6
-    }
-
-    .step.on .step-num {
-      color: var(--sc, #8B9AFF);
-      opacity: 1
-    }
-
-    .step p {
-      color: var(--mut);
-      font-size: .95rem;
-      line-height: 1.45;
-      margin: 0
-    }
-
-    .step-bar {
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      height: 3px;
-      background: transparent;
-      overflow: hidden
-    }
-
-    .step.on .step-bar::after {
-      content: '';
-      display: block;
-      height: 100%;
-      background: var(--sc, #2B2BD6);
-      width: 0;
-      animation: stepProg 4.6s linear forwards
-    }
-
-    .story.paused .step.on .step-bar::after {
-      animation-play-state: paused
-    }
-
-    @keyframes stepProg {
-      to {
-        width: 100%
-      }
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(32px, 5vw, 76px);
+      width: 100%
     }
 
     .stage {
-      position: relative;
-      min-height: 430px;
-      border-radius: 32px;
-      padding: clamp(24px, 3vw, 40px);
-      background: radial-gradient(circle at 22% 18%, #4747F0 0%, #2B2BD6 48%, #1A1B7A 100%);
-      color: #fff;
+      position: sticky;
+      top: 12vh;
+      height: 66vh;
+      min-height: 440px;
+      border-radius: 36px;
       display: flex;
       flex-direction: column;
       justify-content: center;
+      padding: clamp(28px, 3.6vw, 48px);
+      background: radial-gradient(circle at 22% 18%, #4747F0 0%, #2B2BD6 48%, #1A1B7A 100%);
+      color: #fff;
       overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, .14);
-      box-shadow: 0 30px 70px -28px rgba(43, 43, 214, .65);
+      border: 1px solid rgba(255, 255, 255, .16);
+      box-shadow: 0 34px 80px -28px rgba(43, 43, 214, .7);
       transition: background .45s ease, box-shadow .45s ease
     }
 
@@ -557,14 +398,8 @@
     }
 
     @keyframes stageFade {
-      from {
-        opacity: 0;
-        transform: translateY(12px) scale(.98)
-      }
-      to {
-        opacity: 1;
-        transform: none
-      }
+      from { opacity: 0; transform: translateY(12px) scale(.98) }
+      to { opacity: 1; transform: none }
     }
 
     .mock-orb {
@@ -579,10 +414,7 @@
       box-shadow: 0 0 0 12px rgba(255, 176, 0, .18), 0 18px 40px -10px rgba(0, 0, 0, .45)
     }
 
-    .mock-orb svg.lucide {
-      width: 36px;
-      height: 36px
-    }
+    .mock-orb svg.lucide { width: 36px; height: 36px }
 
     .mock-wave {
       display: flex;
@@ -666,16 +498,8 @@
       text-align: left
     }
 
-    .mock-card b {
-      display: block;
-      font-size: .98rem;
-      line-height: 1.25
-    }
-
-    .mock-card small {
-      color: rgba(255, 255, 255, .78);
-      font-size: .8rem
-    }
+    .mock-card b { display: block; font-size: .98rem; line-height: 1.25 }
+    .mock-card small { color: rgba(255, 255, 255, .78); font-size: .8rem }
 
     .mock-amt {
       font: 800 .88rem 'Bricolage Grotesque', sans-serif;
@@ -699,16 +523,8 @@
       font-size: .94rem
     }
 
-    .mock-field span {
-      color: rgba(255, 255, 255, .76)
-    }
-
-    .mock-field b {
-      color: #fff;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px
-    }
+    .mock-field span { color: rgba(255, 255, 255, .76) }
+    .mock-field b { color: #fff; display: inline-flex; align-items: center; gap: 6px }
 
     .mock-ok {
       display: inline-grid;
@@ -735,12 +551,7 @@
       color: #D1FAE5
     }
 
-    .mock-tl {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-top: 14px
-    }
+    .mock-tl { display: flex; flex-direction: column; gap: 10px; margin-top: 14px }
 
     .mock-trow {
       display: flex;
@@ -753,15 +564,8 @@
       text-align: left
     }
 
-    .mock-trow.done {
-      background: rgba(16, 165, 116, .18);
-      border-color: rgba(52, 211, 153, .35)
-    }
-
-    .mock-trow.cur {
-      background: rgba(255, 176, 0, .18);
-      border-color: rgba(255, 176, 0, .45)
-    }
+    .mock-trow.done { background: rgba(16, 165, 116, .18); border-color: rgba(52, 211, 153, .35) }
+    .mock-trow.cur { background: rgba(255, 176, 0, .18); border-color: rgba(255, 176, 0, .45) }
 
     .mock-dot {
       width: 26px;
@@ -775,14 +579,51 @@
       background: rgba(255, 255, 255, .16)
     }
 
-    .mock-trow.done .mock-dot {
-      background: #10A574;
-      color: #fff
+    .mock-trow.done .mock-dot { background: #10A574; color: #fff }
+    .mock-trow.cur .mock-dot { background: #FFB000; color: #10122B }
+
+    .step {
+      min-height: 60vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 20px 0 20px 28px;
+      border-left: 3px solid var(--line);
+      opacity: .3;
+      transition: opacity .35s, border-color .35s, transform .35s
     }
 
-    .mock-trow.cur .mock-dot {
-      background: #FFB000;
-      color: #10122B
+    .step.on {
+      opacity: 1;
+      border-left-color: var(--sc, #4F5BFF);
+      transform: translateX(4px)
+    }
+
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      width: fit-content;
+      margin-bottom: 14px;
+      padding: 6px 14px;
+      border-radius: 99px;
+      font: 800 .8rem 'Bricolage Grotesque', sans-serif;
+      letter-spacing: .06em;
+      background: var(--sb, rgba(79, 91, 255, .16));
+      color: var(--sc, #8B9AFF)
+    }
+
+    .step-badge svg.lucide { width: 15px; height: 15px }
+
+    .step h3 {
+      font-size: clamp(2.4rem, 4vw, 3.4rem);
+      margin-bottom: 10px
+    }
+
+    .step p {
+      color: var(--mut);
+      max-width: 480px;
+      font-size: 1.1rem
     }
 
     .row {
@@ -1819,35 +1660,34 @@
 
       .story {
         grid-template-columns: 1fr;
-        gap: 16px
+        gap: 20px
       }
 
       .stage {
-        min-height: 310px;
-        padding: 22px 18px;
-        border-radius: 26px;
-        order: -1
+        position: sticky;
+        top: 10px;
+        height: 30vh;
+        min-height: 200px;
+        z-index: 2;
+        padding: 20px;
+        border-radius: 24px
+      }
+
+      .stage svg.lucide {
+        width: 46px;
+        height: 46px
+      }
+
+      .stage p {
+        font-size: 1.12rem
       }
 
       .step {
-        padding: 15px 16px;
-        border-radius: 18px;
-        opacity: 1
-      }
-
-      .step:hover,
-      .step.on {
-        transform: none
+        min-height: 42vh
       }
 
       .step h3 {
-        font-size: 1.2rem
-      }
-
-      .step-ico {
-        width: 42px;
-        height: 42px;
-        border-radius: 12px
+        font-size: 2rem
       }
 
       .match {
@@ -2026,54 +1866,31 @@
   </div>
 
   <section class="wrap" id="how">
-    <div class="story-head">
-      <h2>From a sentence to your bank account</h2>
-      <p class="story-sub">Tap any step to preview how JanSetu handles everything hands-free.</p>
-    </div>
-    <div class="story" id="story-wrap">
-      <div class="story-steps" role="tablist" aria-label="How JanSetu works">
-        <button type="button" class="step on" data-step="0" role="tab" aria-selected="true"
-          style="--sc:#4F5BFF;--sb:rgba(79,91,255,.16);--sg:rgba(43,43,214,.55)">
-          <span class="step-ico"><i data-lucide="mic"></i></span>
-          <span class="step-body">
-            <span class="step-top"><h3>Speak</h3><span class="step-num">01</span></span>
-            <p>Use Hindi, Hinglish, or English — naturally, the way you talk at home.</p>
-          </span>
-          <span class="step-bar"></span>
-        </button>
-
-        <button type="button" class="step" data-step="1" role="tab" aria-selected="false"
-          style="--sc:#E0346C;--sb:rgba(224,52,108,.16);--sg:rgba(224,52,108,.45)">
-          <span class="step-ico"><i data-lucide="search-check"></i></span>
-          <span class="step-body">
-            <span class="step-top"><h3>Find</h3><span class="step-num">02</span></span>
-            <p>Filters all 4,693 Central &amp; State schemes so only the ones for you stay on screen.</p>
-          </span>
-          <span class="step-bar"></span>
-        </button>
-
-        <button type="button" class="step" data-step="2" role="tab" aria-selected="false"
-          style="--sc:#10A574;--sb:rgba(16,165,116,.16);--sg:rgba(16,165,116,.45)">
-          <span class="step-ico"><i data-lucide="file-check-2"></i></span>
-          <span class="step-body">
-            <span class="step-top"><h3>Fill</h3><span class="step-num">03</span></span>
-            <p>Saathi types your details live. Nothing submits until you explicitly confirm.</p>
-          </span>
-          <span class="step-bar"></span>
-        </button>
-
-        <button type="button" class="step" data-step="3" role="tab" aria-selected="false"
-          style="--sc:#FFB000;--sb:rgba(255,176,0,.16);--sg:rgba(255,176,0,.38)">
-          <span class="step-ico"><i data-lucide="landmark"></i></span>
-          <span class="step-body">
-            <span class="step-top"><h3>Track</h3><span class="step-num">04</span></span>
-            <p>Follow verification, approval, and direct DBT bank transfer in real time.</p>
-          </span>
-          <span class="step-bar"></span>
-        </button>
+    <h2>From a sentence to your bank account</h2>
+    <div class="story">
+      <div class="stage" id="stage"></div>
+      <div>
+        <div class="step on" data-step="0" style="--sc:#4F5BFF;--sb:rgba(79,91,255,.16)">
+          <span class="step-badge"><i data-lucide="mic"></i>01 · VOICE</span>
+          <h3>Speak</h3>
+          <p>Use Hindi, Hinglish or English, the way you talk at home.</p>
+        </div>
+        <div class="step" data-step="1" style="--sc:#E0346C;--sb:rgba(224,52,108,.16)">
+          <span class="step-badge"><i data-lucide="search-check"></i>02 · FILTER</span>
+          <h3>Find</h3>
+          <p>Only the schemes that could apply to you stay on screen.</p>
+        </div>
+        <div class="step" data-step="2" style="--sc:#10A574;--sb:rgba(16,165,116,.16)">
+          <span class="step-badge"><i data-lucide="file-check-2"></i>03 · AUTO-FILL</span>
+          <h3>Fill</h3>
+          <p>Saathi types your details. Nothing is sent until you confirm.</p>
+        </div>
+        <div class="step" data-step="3" style="--sc:#FFB000;--sb:rgba(255,176,0,.16)">
+          <span class="step-badge"><i data-lucide="landmark"></i>04 · DBT</span>
+          <h3>Track</h3>
+          <p>Follow verification, approval and the bank transfer.</p>
+        </div>
       </div>
-
-      <div class="stage" id="stage" aria-live="polite"></div>
     </div>
   </section>
 
@@ -2472,7 +2289,7 @@
     const STORY_VIEWS = [
       {
         bg: 'radial-gradient(circle at 22% 18%, #4747F0 0%, #2B2BD6 48%, #1A1B7A 100%)',
-        shadow: '0 30px 70px -28px rgba(43,43,214,.68)',
+        shadow: '0 34px 80px -28px rgba(43,43,214,.7)',
         html: `<div class="stage-inner" style="text-align:center">
           <div class="mock-orb"><i data-lucide="mic"></i></div>
           <div class="mock-wave" aria-hidden="true">
@@ -2485,7 +2302,7 @@
       },
       {
         bg: 'radial-gradient(circle at 22% 18%, #DF3A74 0%, #B0205A 52%, #6E1038 100%)',
-        shadow: '0 30px 70px -28px rgba(224,52,108,.58)',
+        shadow: '0 34px 80px -28px rgba(224,52,108,.58)',
         html: `<div class="stage-inner">
           <div class="mock-head">
             <span class="mock-tag">Live Match</span>
@@ -2498,7 +2315,7 @@
       },
       {
         bg: 'radial-gradient(circle at 22% 18%, #14B881 0%, #06704E 54%, #044631 100%)',
-        shadow: '0 30px 70px -28px rgba(16,165,116,.55)',
+        shadow: '0 34px 80px -28px rgba(16,165,116,.55)',
         html: `<div class="stage-inner">
           <div class="mock-head">
             <span class="mock-tag" style="background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.28);color:#fff">Auto-Filling Live</span>
@@ -2512,7 +2329,7 @@
       },
       {
         bg: 'radial-gradient(circle at 22% 18%, #2E3282 0%, #171A4A 56%, #0D0F2B 100%)',
-        shadow: '0 30px 70px -28px rgba(255,176,0,.35)',
+        shadow: '0 34px 80px -28px rgba(255,176,0,.35)',
         html: `<div class="stage-inner">
           <div class="mock-head">
             <span class="mock-tag">DBT Tracker</span>
@@ -2527,43 +2344,22 @@
         </div>`
       }
     ];
-    let storyIdx = 0;
-    let storyTimer = null;
-    const storyWrap = $('story-wrap');
-    const stageEl = $('stage');
-    const stepBtns = [...document.querySelectorAll('#how .step')];
-    function showStory(idx) {
-      storyIdx = (idx + STORY_VIEWS.length) % STORY_VIEWS.length;
-      const v = STORY_VIEWS[storyIdx];
-      stepBtns.forEach((b, i) => {
-        const active = i === storyIdx;
-        b.classList.toggle('on', active);
-        b.setAttribute('aria-selected', String(active));
-        // Restart CSS progress animation cleanly
-        const bar = b.querySelector('.step-bar');
-        if (bar && active) { const clone = bar.cloneNode(false); bar.replaceWith(clone); }
-      });
-      if (stageEl) {
-        stageEl.style.background = v.bg;
-        stageEl.style.boxShadow = v.shadow;
-        stageEl.innerHTML = v.html;
-        icons();
-      }
+    let curStory = -1;
+    function renderStory(idx) {
+      if (idx === curStory || !STORY_VIEWS[idx]) return;
+      curStory = idx;
+      const v = STORY_VIEWS[idx];
+      document.querySelectorAll('#how .step').forEach((x, i) => x.classList.toggle('on', i === idx));
+      const st = $('stage');
+      if (st) { st.style.background = v.bg; st.style.boxShadow = v.shadow; st.innerHTML = v.html; icons(); }
     }
-    function startStoryLoop() {
-      clearInterval(storyTimer);
-      if (matchMedia('(prefers-reduced-motion:reduce)').matches) return;
-      storyTimer = setInterval(() => {
-        if (storyWrap && !storyWrap.classList.contains('paused')) showStory(storyIdx + 1);
-      }, 4600);
-    }
-    stepBtns.forEach((b, i) => b.addEventListener('click', () => { showStory(i); startStoryLoop(); }));
-    if (storyWrap) {
-      storyWrap.addEventListener('pointerenter', () => storyWrap.classList.add('paused'));
-      storyWrap.addEventListener('pointerleave', () => storyWrap.classList.remove('paused'));
-    }
-    showStory(0);
-    startStoryLoop();
+    renderStory(0);
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting) return;
+      const idx = Number(e.target.dataset.step);
+      if (!Number.isNaN(idx)) renderStory(idx);
+    }), { rootMargin: '-45% 0px -40% 0px' });
+    document.querySelectorAll('#how .step').forEach(x => io.observe(x));
     icons();
   </script>
 </body>
