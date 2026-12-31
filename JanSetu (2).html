@@ -389,20 +389,6 @@
       transition: background .5s ease, box-shadow .4s ease, transform .22s cubic-bezier(.22, 1, .36, 1)
     }
 
-    .stage-glare {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      z-index: 2;
-      opacity: 0;
-      transition: opacity .3s ease;
-      background: radial-gradient(circle at var(--mx, 50%) var(--my, 35%), rgba(255, 255, 255, .24) 0%, rgba(255, 255, 255, 0) 56%)
-    }
-
-    .stage:hover .stage-glare {
-      opacity: 1
-    }
-
     .stage::before {
       content: '';
       position: absolute;
@@ -881,17 +867,6 @@
       transition: transform .26s cubic-bezier(.22, 1, .36, 1), border-color .22s, box-shadow .28s;
       position: relative;
       overflow: hidden
-    }
-
-    .card::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      border-radius: inherit;
-      pointer-events: none;
-      opacity: var(--cg, 0);
-      transition: opacity .26s ease;
-      background: radial-gradient(circle at var(--cmx, 50%) var(--cmy, 35%), rgba(255, 255, 255, .14) 0%, transparent 58%)
     }
 
     .card:hover {
@@ -1477,17 +1452,6 @@
       will-change: transform;
       box-shadow: 0 28px 64px -26px rgba(43, 43, 214, .75);
       transition: transform .26s cubic-bezier(.22, 1, .36, 1), box-shadow .3s ease
-    }
-
-    .res::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      border-radius: inherit;
-      pointer-events: none;
-      opacity: var(--rg, 0);
-      transition: opacity .26s ease;
-      background: radial-gradient(circle at var(--rmx, 50%) var(--rmy, 35%), rgba(255, 255, 255, .2) 0%, transparent 56%)
     }
 
     .res b {
@@ -2485,26 +2449,22 @@
     $('list').onclick = e => { const b = e.target.closest('.hear'); if (b && window.speechSynthesis) { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(b.dataset.say); u.lang = 'en-IN'; speechSynthesis.speak(u) } };
     function party() { if (matchMedia('(prefers-reduced-motion:reduce)').matches) return; for (let i = 0; i < 70; i++) { const c = document.createElement('i'); c.className = 'cf'; c.style.cssText = `left:${Math.random() * 100}%;background:${['#FFB000', '#E0346C', '#2B2BD6', '#10a574'][i % 4]};animation-delay:${Math.random() * .5}s`; document.body.append(c); setTimeout(() => c.remove(), 3000) } }
     const slip = document.querySelector('.slip'); slip.onpointermove = e => { if (e.pointerType != 'mouse' || matchMedia('(prefers-reduced-motion:reduce)').matches) return; const r = slip.getBoundingClientRect(); slip.style.transform = `perspective(1000px) rotate(1.5deg) rotateY(${((e.clientX - r.left) / r.width - .5) * 12}deg) rotateX(${(.5 - (e.clientY - r.top) / r.height) * 12}deg) translateZ(8px)` }; slip.onpointerleave = () => slip.style.transform = '';
-    // Reusable lightweight 3D tilt + glare for #match .res and #schemes .card
+    // Reusable lightweight 3D tilt (no cursor glare light) for #match .res and #schemes .card
     if (!matchMedia('(prefers-reduced-motion:reduce)').matches) {
-      const bindTilt = (el, max, mxVar, myVar, gVar) => {
+      const bindTilt = (el, max) => {
         el.addEventListener('pointermove', e => {
           if (e.pointerType !== 'mouse') return;
           const r = el.getBoundingClientRect();
           const px = (e.clientX - r.left) / r.width;
           const py = (e.clientY - r.top) / r.height;
-          el.style.setProperty(mxVar, `${px * 100}%`);
-          el.style.setProperty(myVar, `${py * 100}%`);
-          el.style.setProperty(gVar, '1');
           el.style.transform = `perspective(950px) rotateX(${((0.5 - py) * max * 2).toFixed(2)}deg) rotateY(${((px - 0.5) * max * 2).toFixed(2)}deg) translateY(-4px)`;
         });
         el.addEventListener('pointerleave', () => {
-          el.style.setProperty(gVar, '0');
           el.style.transform = '';
         });
       };
       const resEl = document.querySelector('.res');
-      if (resEl) bindTilt(resEl, 5, '--rmx', '--rmy', '--rg');
+      if (resEl) bindTilt(resEl, 5);
       const listEl = $('list');
       if (listEl) {
         let activeCard = null;
@@ -2512,7 +2472,6 @@
           if (e.pointerType !== 'mouse') return;
           const card = e.target.closest('.card');
           if (activeCard && activeCard !== card) {
-            activeCard.style.setProperty('--cg', '0');
             activeCard.style.transform = '';
           }
           activeCard = card;
@@ -2520,14 +2479,10 @@
           const r = card.getBoundingClientRect();
           const px = (e.clientX - r.left) / r.width;
           const py = (e.clientY - r.top) / r.height;
-          card.style.setProperty('--cmx', `${px * 100}%`);
-          card.style.setProperty('--cmy', `${py * 100}%`);
-          card.style.setProperty('--cg', '1');
           card.style.transform = `perspective(900px) rotateX(${((0.5 - py) * 10).toFixed(2)}deg) rotateY(${((px - 0.5) * 10).toFixed(2)}deg) translateY(-6px)`;
         });
         listEl.addEventListener('pointerleave', () => {
           if (activeCard) {
-            activeCard.style.setProperty('--cg', '0');
             activeCard.style.transform = '';
             activeCard = null;
           }
@@ -2602,7 +2557,7 @@
       {
         bg: 'radial-gradient(circle at 22% 18%, #4747F0 0%, #2B2BD6 48%, #1A1B7A 100%)',
         shadow: '0 34px 80px -28px rgba(43,43,214,.7)',
-        html: `<div class="stage-glare"></div><div class="stage-inner" style="text-align:center">
+        html: `<div class="stage-inner" style="text-align:center">
           <div class="mock-orb"><i data-lucide="mic"></i></div>
           <div class="mock-wave" aria-hidden="true">
             <i style="animation-delay:0s"></i><i style="animation-delay:.12s"></i><i style="animation-delay:.24s"></i>
@@ -2615,7 +2570,7 @@
       {
         bg: 'radial-gradient(circle at 22% 18%, #DF3A74 0%, #B0205A 52%, #6E1038 100%)',
         shadow: '0 34px 80px -28px rgba(224,52,108,.58)',
-        html: `<div class="stage-glare"></div><div class="stage-inner">
+        html: `<div class="stage-inner">
           <div class="mock-head">
             <span class="mock-tag">Live Match</span>
             <span style="font-size:13px;font-weight:700;opacity:.92">4,693 → 3 Best Picks</span>
@@ -2628,7 +2583,7 @@
       {
         bg: 'radial-gradient(circle at 22% 18%, #14B881 0%, #06704E 54%, #044631 100%)',
         shadow: '0 34px 80px -28px rgba(16,165,116,.55)',
-        html: `<div class="stage-glare"></div><div class="stage-inner">
+        html: `<div class="stage-inner">
           <div class="mock-head">
             <span class="mock-tag" style="background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.28);color:#fff">Auto-Filling Live</span>
             <span style="font-size:12px;font-weight:700;color:#A7F3D0">Step 3 of 4</span>
@@ -2642,7 +2597,7 @@
       {
         bg: 'radial-gradient(circle at 22% 18%, #2E3282 0%, #171A4A 56%, #0D0F2B 100%)',
         shadow: '0 34px 80px -28px rgba(255,176,0,.35)',
-        html: `<div class="stage-glare"></div><div class="stage-inner">
+        html: `<div class="stage-inner">
           <div class="mock-head">
             <span class="mock-tag">DBT Tracker</span>
             <span style="font:700 12px monospace;color:#FFD666">JS-UP-2026-10482</span>
@@ -2666,7 +2621,7 @@
       if (st) { st.style.background = v.bg; st.style.boxShadow = v.shadow; st.innerHTML = v.html; icons(); }
     }
     renderStory(0);
-    // Smooth 3D perspective mouse-tilt + cursor specular glare on sticky stage card
+    // Smooth 3D perspective mouse-tilt on sticky stage card (no cursor glare light)
     const stageCard = $('stage');
     if (stageCard && !matchMedia('(prefers-reduced-motion:reduce)').matches) {
       stageCard.addEventListener('pointermove', e => {
@@ -2676,8 +2631,6 @@
         const py = (e.clientY - r.top) / r.height;
         const rx = (0.5 - py) * 11;
         const ry = (px - 0.5) * 13;
-        stageCard.style.setProperty('--mx', `${px * 100}%`);
-        stageCard.style.setProperty('--my', `${py * 100}%`);
         stageCard.style.transform = `perspective(1100px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) scale3d(1.015,1.015,1.015)`;
       });
       stageCard.addEventListener('pointerleave', () => {

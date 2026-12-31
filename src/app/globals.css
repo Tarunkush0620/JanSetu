@@ -275,21 +275,6 @@
     border-color 0.25s ease, box-shadow 0.28s ease;
 }
 
-.tilt-3d-glare {
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  z-index: 2;
-  opacity: var(--tilt-glare, 0);
-  transition: opacity 0.28s ease;
-  background: radial-gradient(
-    circle at var(--tilt-mx, 50%) var(--tilt-my, 35%),
-    rgba(255, 255, 255, 0.16) 0%,
-    rgba(255, 255, 255, 0) 58%
-  );
-}
-
 .depth-pop {
   transform: translateZ(26px);
   transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
