@@ -15,6 +15,7 @@ import {
   Terminal,
   Trash2,
   Volume2,
+  Waves,
 } from "lucide-react";
 import { useVoiceSession } from "@/components/VoiceSessionContext";
 
@@ -131,222 +132,222 @@ export function SelfHostedVoiceControl() {
 
   return (
     <div className="grid gap-6 xl:grid-cols-[1.15fr_0.85fr]">
-      {/* Call Studio Panel */}
-      <div className="js-panel relative overflow-hidden p-6 sm:p-8 lg:p-9">
+      {/* Main Voice Studio Card */}
+      <div className="relative overflow-hidden rounded-[32px] border border-white/10 bg-[var(--card)]/95 p-6 shadow-[0_24px_60px_-28px_rgba(43,43,214,0.45)] backdrop-blur-xl transition-all duration-300 sm:p-8 lg:p-9">
+        {/* Signature JanSetu top gradient line */}
         <div
           aria-hidden="true"
-          className={`pointer-events-none absolute -left-24 -top-24 h-72 w-72 rounded-full blur-3xl transition-opacity duration-500 ${
+          className="pointer-events-none absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-[#2B2BD6] via-[#FFB000] to-[#E0346C]"
+        />
+        {/* Ambient corner glow reacting to call state */}
+        <div
+          aria-hidden="true"
+          className={`pointer-events-none absolute -left-24 -top-24 h-80 w-80 rounded-full blur-3xl transition-all duration-700 ${
             isLive
-              ? "bg-[#10A574]/25 opacity-100"
+              ? "bg-[#10A574]/22 opacity-100"
               : isConnecting
-                ? "bg-[#FFB000]/20 opacity-100"
+                ? "bg-[#FFB000]/22 opacity-100"
                 : isError
-                  ? "bg-[#E0346C]/20 opacity-100"
-                  : "bg-[#2B2BD6]/30 opacity-80"
+                  ? "bg-[#E0346C]/22 opacity-100"
+                  : "bg-[#2B2BD6]/28 opacity-90"
           }`}
         />
 
-        <div className="relative z-10">
-          {/* Status + Session Strip */}
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div
-              className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-bold ${
-                isLive
-                  ? "border-[#10A574]/50 bg-[#10A574]/15 text-[#7CE5BE]"
-                  : isConnecting
-                    ? "border-[#FFB000]/50 bg-[#FFB000]/15 text-[#FFD266]"
-                    : isError
-                      ? "border-[#E0346C]/50 bg-[#E0346C]/15 text-[#FFA8C5]"
-                      : "border-[#5963FF]/45 bg-[#2B2BD6]/20 text-[#C7CEFF]"
-              }`}
-            >
-              <span
-                className={`h-2 w-2 rounded-full ${
+        <div className="relative z-10 flex h-full flex-col justify-between">
+          <div>
+            {/* Status + Timer Strip */}
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div
+                className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-bold transition-colors ${
                   isLive
-                    ? "animate-pulse bg-[#10A574]"
+                    ? "border-[#10A574]/45 bg-[#10A574]/15 text-[#7CE5BE]"
                     : isConnecting
-                      ? "animate-ping bg-[#FFB000]"
+                      ? "border-[#FFB000]/45 bg-[#FFB000]/15 text-[#FFD266]"
                       : isError
-                        ? "bg-[#E0346C]"
-                        : "bg-[#8E96FF]"
-                }`}
-              />
-              <span>
-                {isLive
-                  ? botReady
-                    ? "LIVE — Stays Active Across Every Page"
-                    : "LIVE — Syncing Brain…"
-                  : isConnecting
-                    ? "Connecting over WebRTC…"
-                    : isError
-                      ? "Connection Error"
-                      : "Ready — Self-Hosted Cortex Brain"}
-              </span>
-            </div>
-
-            <div className="flex items-center gap-2">
-              {isLive ? (
-                <span className="inline-flex items-center gap-1.5 rounded-full border js-divider bg-white/[0.04] px-3 py-1 font-mono text-xs font-bold text-[#7CE5BE]">
-                  <Clock className="h-3.5 w-3.5" />
-                  {formatDuration(elapsedSec)}
-                </span>
-              ) : null}
-              {sessionId ? (
-                <span className="rounded-full border js-divider bg-white/[0.04] px-3 py-1 font-mono text-[11px] js-muted">
-                  ID: {sessionId.slice(0, 10)}…
-                </span>
-              ) : null}
-            </div>
-          </div>
-
-          {/* Interactive Orb + Heading Row */}
-          <div className="mt-7 flex flex-col gap-6 sm:flex-row sm:items-center">
-            <button
-              type="button"
-              onClick={isLive ? toggleMute : startCall}
-              disabled={isConnecting}
-              aria-label={
-                isLive
-                  ? muted
-                    ? "Unmute microphone"
-                    : "Mute microphone"
-                  : "Start live voice call"
-              }
-              className="group relative flex h-28 w-28 shrink-0 items-center justify-center rounded-full transition-transform duration-200 hover:scale-[1.03] active:scale-[0.98] disabled:opacity-70 sm:h-32 sm:w-32"
-            >
-              <span
-                className={`absolute inset-0 rounded-full border-2 transition-all duration-500 ${
-                  isLive && !muted
-                    ? "animate-ping border-[#10A574]/40"
-                    : isConnecting
-                      ? "animate-pulse border-[#FFB000]/45"
-                      : isError
-                        ? "border-[#E0346C]/45"
-                        : "border-[#FFB000]/30 group-hover:border-[#FFB000]/60"
-                }`}
-              />
-              <span
-                className={`absolute inset-2.5 rounded-full border ${
-                  isLive && !muted
-                    ? "border-[#10A574]/60 bg-[#10A574]/15"
-                    : isConnecting
-                      ? "border-[#FFB000]/55 bg-[#FFB000]/15"
-                      : isError
-                        ? "border-[#E0346C]/50 bg-[#E0346C]/15"
-                        : "border-[#5963FF]/50 bg-[#2B2BD6]/25"
-                }`}
-              />
-              <span
-                className={`relative z-10 flex h-20 w-20 items-center justify-center rounded-full shadow-2xl transition sm:h-24 sm:w-24 ${
-                  isLive
-                    ? muted
-                      ? "bg-[#E0346C] text-white"
-                      : "bg-[#10A574] text-[#052319]"
-                    : "bg-[#FFB000] text-[#10122B] group-hover:bg-[#FFBC26]"
+                        ? "border-[#E0346C]/45 bg-[#E0346C]/15 text-[#FFA8C5]"
+                        : "border-[#5963FF]/40 bg-[#2B2BD6]/20 text-[#C7CEFF]"
                 }`}
               >
+                <span
+                  className={`h-2 w-2 rounded-full ${
+                    isLive
+                      ? "animate-pulse bg-[#10A574]"
+                      : isConnecting
+                        ? "animate-ping bg-[#FFB000]"
+                        : isError
+                          ? "bg-[#E0346C]"
+                          : "bg-[#8E96FF]"
+                  }`}
+                />
+                <span>
+                  {isLive
+                    ? botReady
+                      ? "LIVE — Active Across Every Page"
+                      : "LIVE — Syncing Voice…"
+                    : isConnecting
+                      ? "Connecting Voice Line…"
+                      : isError
+                        ? "Connection Error"
+                        : "Ready to Listen"}
+                </span>
+              </div>
+
+              <div className="flex items-center gap-2">
                 {isLive ? (
-                  muted ? (
-                    <MicOff className="h-9 w-9" />
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[#10A574]/35 bg-[#10A574]/10 px-3 py-1 font-mono text-xs font-bold text-[#7CE5BE]">
+                    <Clock className="h-3.5 w-3.5" />
+                    {formatDuration(elapsedSec)}
+                  </span>
+                ) : null}
+                {sessionId ? (
+                  <span className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 font-mono text-[11px] js-muted">
+                    #{sessionId.slice(0, 8)}
+                  </span>
+                ) : null}
+              </div>
+            </div>
+
+            {/* Voice Orb + Headline */}
+            <div className="mt-8 flex flex-col gap-6 sm:flex-row sm:items-center">
+              <button
+                type="button"
+                onClick={isLive ? toggleMute : startCall}
+                disabled={isConnecting}
+                aria-label={
+                  isLive
+                    ? muted
+                      ? "Unmute microphone"
+                      : "Mute microphone"
+                    : "Start live voice call"
+                }
+                className="group relative flex h-28 w-28 shrink-0 items-center justify-center rounded-full transition-transform duration-300 ease-out hover:scale-[1.04] active:scale-[0.97] disabled:opacity-70 sm:h-32 sm:w-32"
+              >
+                <span
+                  className={`absolute inset-0 rounded-full border-2 transition-all duration-500 ${
+                    isLive && !muted
+                      ? "animate-ping border-[#10A574]/40"
+                      : isConnecting
+                        ? "animate-pulse border-[#FFB000]/50"
+                        : isError
+                          ? "border-[#E0346C]/45"
+                          : "border-[#FFB000]/25 group-hover:border-[#FFB000]/60"
+                  }`}
+                />
+                <span
+                  className={`absolute inset-2.5 rounded-full border transition-colors ${
+                    isLive && !muted
+                      ? "border-[#10A574]/55 bg-[#10A574]/15"
+                      : isConnecting
+                        ? "border-[#FFB000]/55 bg-[#FFB000]/15"
+                        : isError
+                          ? "border-[#E0346C]/50 bg-[#E0346C]/15"
+                          : "border-white/15 bg-white/[0.05] group-hover:bg-[#FFB000]/10"
+                  }`}
+                />
+                <span
+                  className={`relative z-10 flex h-20 w-20 items-center justify-center rounded-full shadow-[0_18px_40px_-10px_rgba(255,176,0,0.45)] transition-all duration-300 sm:h-[92px] sm:w-[92px] ${
+                    isLive
+                      ? muted
+                        ? "bg-gradient-to-br from-[#F0467C] to-[#B0205A] text-white shadow-[#E0346C]/40"
+                        : "bg-gradient-to-br from-[#23C992] to-[#0B8F63] text-[#052319] shadow-[#10A574]/45"
+                      : "bg-gradient-to-br from-[#FFCA3A] to-[#FFA200] text-[#10122B]"
+                  }`}
+                >
+                  {isLive ? (
+                    muted ? (
+                      <MicOff className="h-9 w-9" />
+                    ) : (
+                      <Volume2 className="h-9 w-9 animate-pulse" />
+                    )
+                  ) : isConnecting ? (
+                    <Radio className="h-9 w-9 animate-pulse" />
                   ) : (
-                    <Volume2 className="h-9 w-9 animate-pulse" />
-                  )
-                ) : isConnecting ? (
-                  <Radio className="h-9 w-9 animate-pulse" />
-                ) : (
-                  <Mic className="h-9 w-9" />
-                )}
-              </span>
-            </button>
+                    <Mic className="h-9 w-9 transition-transform duration-200 group-hover:scale-110" />
+                  )}
+                </span>
+              </button>
 
-            <div className="min-w-0 flex-1">
-              <h2 className="font-display text-3xl font-extrabold leading-tight sm:text-4xl">
-                {isLive
-                  ? muted
-                    ? "Microphone Paused"
-                    : speakingState === "bot"
-                      ? "JanSetu Brain Speaking…"
-                      : speakingState === "user"
-                        ? "Listening to You…"
-                        : "Boliye, Main Sun Raha Hoon"
-                  : isConnecting
-                    ? "Setting Up Your Voice Line…"
-                    : "Operate Every Scheme by Voice"}
-              </h2>
-              <p className="js-muted mt-2 max-w-xl text-sm leading-relaxed">
-                Direct WebRTC link to your self-hosted Python{" "}
-                <code className="rounded bg-white/10 px-1.5 py-0.5 text-xs">
-                  voqalize-agent-sdk
-                </code>{" "}
-                brain. Your call now stays live across{" "}
-                <strong className="text-[var(--ink)]">
-                  /schemes, /apply, and /status
-                </strong>{" "}
-                automatically with a mini call dock.
-              </p>
+              <div className="min-w-0 flex-1">
+                <h2 className="font-display text-3xl font-extrabold leading-[1.06] tracking-tight sm:text-[2.45rem]">
+                  {isLive
+                    ? muted
+                      ? "Microphone Paused"
+                      : speakingState === "bot"
+                        ? "JanSetu Brain Speaking…"
+                        : speakingState === "user"
+                          ? "Listening to You…"
+                          : "Boliye, Main Sun Raha Hoon"
+                    : isConnecting
+                      ? "Connecting Your Voice Line…"
+                      : "Operate Every Scheme by Voice"}
+                </h2>
+                <p className="js-muted mt-2.5 max-w-xl text-sm leading-relaxed">
+                  Speak naturally in your language. JanSetu opens schemes,
+                  highlights documents, fills forms live, and stays connected
+                  across every page.
+                </p>
 
-              <div className="mt-4 flex flex-wrap items-center gap-3">
-                {isLive ? (
-                  <>
+                <div className="mt-5 flex flex-wrap items-center gap-3">
+                  {isLive ? (
+                    <>
+                      <button
+                        type="button"
+                        onClick={toggleMute}
+                        className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-5 py-3 text-sm font-bold text-white transition hover:bg-white/[0.12]"
+                      >
+                        {muted ? (
+                          <>
+                            <MicOff className="h-4 w-4 text-[#FF8FB4]" />
+                            Unmute
+                          </>
+                        ) : (
+                          <>
+                            <Mic className="h-4 w-4 text-[#7CE5BE]" />
+                            Mute Mic
+                          </>
+                        )}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={endCall}
+                        className="inline-flex items-center gap-2 rounded-full bg-[#E0346C] px-6 py-3 text-sm font-bold text-white shadow-lg shadow-[#E0346C]/30 transition hover:bg-[#C2255A] active:scale-[0.98]"
+                      >
+                        <PhoneOff className="h-4 w-4" />
+                        End Call
+                      </button>
+                    </>
+                  ) : (
                     <button
                       type="button"
-                      onClick={toggleMute}
-                      className="js-chip inline-flex items-center gap-2 px-5 py-3 text-sm font-bold"
+                      onClick={startCall}
+                      disabled={isConnecting}
+                      className="inline-flex items-center gap-2.5 rounded-full bg-gradient-to-r from-[#FFCA3A] to-[#FFA800] px-7 py-3.5 text-sm font-extrabold text-[#10122B] shadow-[0_14px_30px_-10px_rgba(255,176,0,0.55)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_18px_36px_-10px_rgba(255,176,0,0.68)] active:scale-[0.98] disabled:opacity-60"
                     >
-                      {muted ? (
-                        <>
-                          <MicOff className="h-4 w-4 text-[#E0346C]" />
-                          Unmute
-                        </>
-                      ) : (
-                        <>
-                          <Mic className="h-4 w-4 text-[#10A574]" />
-                          Mute Mic
-                        </>
-                      )}
+                      <Waves className="h-4.5 w-4.5" />
+                      {isConnecting
+                        ? "Connecting…"
+                        : `Start Live Call (${activeLang.native})`}
                     </button>
-                    <button
-                      type="button"
-                      onClick={endCall}
-                      className="inline-flex items-center gap-2 rounded-full bg-[#E0346C] px-6 py-3 text-sm font-bold text-white shadow-lg transition hover:bg-[#B0205A]"
-                    >
-                      <PhoneOff className="h-4 w-4" />
-                      End Call
-                    </button>
-                  </>
-                ) : (
-                  <button
-                    type="button"
-                    onClick={startCall}
-                    disabled={isConnecting}
-                    className="inline-flex items-center gap-2.5 rounded-full bg-[#FFB000] px-7 py-3.5 text-sm font-extrabold text-[#10122B] shadow-lg transition hover:bg-[#FFBC26] disabled:opacity-60"
-                  >
-                    <Mic className="h-4.5 w-4.5" />
-                    {isConnecting
-                      ? "Connecting to Cortex…"
-                      : `Start Live Call (${activeLang.native})`}
-                  </button>
-                )}
+                  )}
+                </div>
               </div>
             </div>
           </div>
 
-          {/* Language Picker */}
-          <div className="mt-7 border-t border-dashed js-divider pt-5">
+          {/* Balanced 3×3 Language Grid (zero orphan pill!) */}
+          <div className="mt-8 border-t border-dashed border-white/10 pt-6">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider js-muted">
+              <div className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.12em] js-muted">
                 <Globe2 className="h-3.5 w-3.5 text-[#FFB000]" />
-                <span>Voice &amp; Recognizer Language (Aurivox-1 Aditya)</span>
+                <span>Choose Voice Language</span>
               </div>
-              <span className="text-[11px] js-muted">
-                Selected:{" "}
-                <strong className="text-[var(--ink)]">
-                  {activeLang.label} ({activeLang.code})
-                </strong>
+              <span className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-0.5 text-[11px] font-semibold js-muted">
+                Active:{" "}
+                <strong className="text-white">{activeLang.label}</strong>
               </span>
             </div>
 
-            <div className="mt-3 flex flex-wrap gap-2">
+            <div className="mt-3.5 grid grid-cols-3 gap-2">
               {VOICE_LANGUAGES.map((opt) => {
                 const selected = language === opt.code;
                 return (
@@ -355,21 +356,29 @@ export function SelfHostedVoiceControl() {
                     type="button"
                     disabled={isLive || isConnecting}
                     onClick={() => setLanguage(opt.code)}
-                    className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-2 text-xs font-bold transition disabled:cursor-not-allowed disabled:opacity-60 ${
+                    className={`group flex items-center justify-between gap-2 rounded-2xl border px-3.5 py-2.5 text-left transition-all duration-200 disabled:cursor-not-allowed disabled:opacity-60 ${
                       selected
-                        ? "border-[#FFB000] bg-[#FFB000] text-[#10122B] shadow-md"
-                        : "js-divider bg-white/[0.03] text-[var(--ink)] hover:border-[#5963FF]/60 hover:bg-[#2B2BD6]/20"
+                        ? "border-[#FFB000] bg-gradient-to-br from-[#FFCA3A] to-[#FFA800] text-[#10122B] shadow-[0_8px_20px_-8px_rgba(255,176,0,0.55)]"
+                        : "border-white/10 bg-white/[0.03] text-white hover:border-[#5963FF]/60 hover:bg-[#2B2BD6]/20"
                     }`}
                   >
-                    {selected ? <Check className="h-3.5 w-3.5" /> : null}
-                    <span>{opt.native}</span>
-                    <span
-                      className={`text-[10px] font-semibold ${
-                        selected ? "text-[#10122B]/75" : "js-muted"
-                      }`}
-                    >
-                      {opt.label.split(" ")[0]}
-                    </span>
+                    <div className="min-w-0 leading-tight">
+                      <span className="block truncate text-sm font-extrabold">
+                        {opt.native}
+                      </span>
+                      <span
+                        className={`block truncate text-[10px] font-semibold ${
+                          selected ? "text-[#10122B]/75" : "js-muted"
+                        }`}
+                      >
+                        {opt.label.split(" ")[0]}
+                      </span>
+                    </div>
+                    {selected ? (
+                      <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#10122B]/15">
+                        <Check className="h-3 w-3 stroke-[3]" />
+                      </span>
+                    ) : null}
                   </button>
                 );
               })}
@@ -388,12 +397,6 @@ export function SelfHostedVoiceControl() {
                     <p className="mt-1 break-words text-[#FFD0DF]">
                       {errorMsg}
                     </p>
-                    <p className="mt-2 text-[#FFD0DF]/80">
-                      Ensure your Python brain is running:{" "}
-                      <code className="rounded bg-black/30 px-1.5 py-0.5">
-                        brain\.venv\Scripts\python.exe brain\run.py
-                      </code>
-                    </p>
                   </div>
                 </div>
                 <button
@@ -407,20 +410,24 @@ export function SelfHostedVoiceControl() {
               </div>
             </div>
           ) : null}
-
         </div>
       </div>
 
       {/* Live Conversation Transcript + RTVI Action Log */}
-      <div className="js-panel flex flex-col p-6 sm:p-7">
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b js-divider pb-4">
-          <div className="flex items-center gap-1.5 rounded-full border js-divider bg-white/[0.04] p-1">
+      <div className="relative flex flex-col overflow-hidden rounded-[32px] border border-white/10 bg-[var(--card)]/95 p-6 shadow-[0_24px_60px_-28px_rgba(0,0,0,0.65)] backdrop-blur-xl sm:p-7">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-[#10A574] via-[#2B2BD6] to-[#FFB000] opacity-90"
+        />
+
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-4">
+          <div className="flex items-center gap-1 rounded-full border border-white/10 bg-[#0B0D21] p-1">
             <button
               type="button"
               onClick={() => setRightTab("transcript")}
-              className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-bold transition ${
+              className={`inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-bold transition-all duration-200 ${
                 rightTab === "transcript"
-                  ? "bg-[#2B2BD6] text-white"
+                  ? "bg-[#2B2BD6] text-white shadow-md"
                   : "js-muted hover:text-white"
               }`}
             >
@@ -435,15 +442,21 @@ export function SelfHostedVoiceControl() {
             <button
               type="button"
               onClick={() => setRightTab("actions")}
-              className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-bold transition ${
+              className={`inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-bold transition-all duration-200 ${
                 rightTab === "actions"
-                  ? "bg-[#FFB000] text-[#10122B]"
+                  ? "bg-[#FFB000] text-[#10122B] shadow-md"
                   : "js-muted hover:text-white"
               }`}
             >
               <Terminal className="h-3.5 w-3.5" />
-              RTVI Log
-              <span className="rounded-full bg-black/20 px-1.5 text-[10px]">
+              Actions
+              <span
+                className={`rounded-full px-1.5 text-[10px] ${
+                  rightTab === "actions"
+                    ? "bg-[#10122B]/15 text-[#10122B]"
+                    : "bg-white/10 text-white/75"
+                }`}
+              >
                 {logs.length}
               </span>
             </button>
@@ -456,7 +469,7 @@ export function SelfHostedVoiceControl() {
                 rightTab === "actions" ? clearLogs() : clearTranscript()
               }
               title="Clear"
-              className="rounded-full border js-divider p-1.5 js-muted transition hover:text-white"
+              className="rounded-full border border-white/10 bg-white/[0.04] p-2 js-muted transition hover:bg-white/10 hover:text-white"
             >
               <Trash2 className="h-3.5 w-3.5" />
             </button>
@@ -466,23 +479,25 @@ export function SelfHostedVoiceControl() {
         {rightTab === "transcript" ? (
           <div className="mt-4 max-h-[420px] flex-1 space-y-2.5 overflow-y-auto pr-1">
             {transcript.length === 0 ? (
-              <div className="flex h-[280px] flex-col items-center justify-center rounded-2xl border border-dashed js-divider bg-[#08091A]/50 p-6 text-center">
-                <MessageSquareText className="h-8 w-8 text-[#5963FF]/70" />
-                <p className="mt-3 text-sm font-bold">
+              <div className="flex h-[320px] flex-col items-center justify-center rounded-[24px] border border-dashed border-white/12 bg-[#0B0D21]/65 p-7 text-center">
+                <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#2B2BD6]/25 text-[#9FA8FF] ring-1 ring-[#5963FF]/35">
+                  <MessageSquareText className="h-6 w-6" />
+                </div>
+                <p className="mt-4 font-display text-lg font-extrabold text-white">
                   Live voice transcript appears here
                 </p>
                 <p className="js-muted mt-1.5 max-w-xs text-xs leading-relaxed">
-                  Click <strong>Start Live Call</strong> and say:{" "}
-                  <em>&ldquo;Mujhe UP Post-Matric Scholarship dikhao&rdquo;</em>{" "}
-                  — the call stays active as it opens{" "}
-                  <strong>/schemes</strong> automatically!
+                  Tap <strong className="text-[#FFB000]">Start Live Call</strong>{" "}
+                  and say <em>&ldquo;UP scholarship kholo&rdquo;</em> or{" "}
+                  <em>&ldquo;PM Kisan batao&rdquo;</em> — your words and replies
+                  stream here live.
                 </p>
               </div>
             ) : (
               transcript.map((line) => (
                 <div
                   key={line.id}
-                  className={`rounded-2xl border p-3.5 text-xs leading-relaxed ${
+                  className={`rounded-2xl border p-3.5 text-xs leading-relaxed transition-all ${
                     line.speaker === "user"
                       ? "ml-6 border-[#5963FF]/45 bg-[#2B2BD6]/25 text-white"
                       : "mr-6 border-[#10A574]/40 bg-[#10A574]/12 text-white"
@@ -512,7 +527,7 @@ export function SelfHostedVoiceControl() {
             <div className="mt-3 flex items-center gap-1.5">
               {(
                 [
-                  { id: "all", label: "All Events" },
+                  { id: "all", label: "All" },
                   { id: "ui", label: "UI Actions" },
                   { id: "session", label: "Session" },
                 ] as const
@@ -521,7 +536,7 @@ export function SelfHostedVoiceControl() {
                   key={tab.id}
                   type="button"
                   onClick={() => setLogFilter(tab.id)}
-                  className={`rounded-full px-3 py-1 text-[11px] font-bold transition ${
+                  className={`rounded-full px-3.5 py-1 text-[11px] font-bold transition ${
                     logFilter === tab.id
                       ? "bg-[#2B2BD6] text-white"
                       : "bg-white/[0.04] js-muted hover:text-white"
@@ -532,19 +547,18 @@ export function SelfHostedVoiceControl() {
               ))}
             </div>
 
-            <div className="mt-4 max-h-[390px] flex-1 space-y-2.5 overflow-y-auto pr-1">
+            <div className="mt-4 max-h-[380px] flex-1 space-y-2.5 overflow-y-auto pr-1">
               {filteredLogs.length === 0 ? (
-                <div className="flex h-[260px] flex-col items-center justify-center rounded-2xl border border-dashed js-divider bg-[#08091A]/50 p-6 text-center">
-                  <Terminal className="h-8 w-8 text-[#5963FF]/70" />
-                  <p className="mt-3 text-sm font-bold">
+                <div className="flex h-[280px] flex-col items-center justify-center rounded-[24px] border border-dashed border-white/12 bg-[#0B0D21]/65 p-7 text-center">
+                  <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#FFB000]/15 text-[#FFB000] ring-1 ring-[#FFB000]/30">
+                    <Terminal className="h-6 w-6" />
+                  </div>
+                  <p className="mt-4 font-display text-lg font-extrabold text-white">
                     Waiting for voice commands
                   </p>
                   <p className="js-muted mt-1.5 max-w-xs text-xs leading-relaxed">
-                    Commands like{" "}
-                    <code className="text-[#FFD266]">filter_schemes</code>,{" "}
-                    <code className="text-[#FFA8C5]">point_to_element</code>,
-                    and <code className="text-[#7CE5BE]">fill_form_fields</code>{" "}
-                    appear here instantly.
+                    Every live screen action fires right here with its exact
+                    payload.
                   </p>
                 </div>
               ) : (
@@ -557,7 +571,7 @@ export function SelfHostedVoiceControl() {
                   return (
                     <div
                       key={entry.id}
-                      className="rounded-xl border js-divider bg-[#08091A]/70 p-3.5 text-xs"
+                      className="rounded-2xl border border-white/10 bg-[#0B0D21]/80 p-3.5 text-xs"
                     >
                       <div className="flex items-center justify-between gap-2">
                         <div className="flex items-center gap-2">
@@ -579,7 +593,7 @@ export function SelfHostedVoiceControl() {
                           {entries.map(([k, v]) => (
                             <span
                               key={k}
-                              className="rounded-md bg-white/[0.06] px-2 py-0.5 font-mono text-[10px] text-[#C7CEFF]"
+                              className="rounded-lg bg-white/[0.06] px-2 py-0.5 font-mono text-[10px] text-[#C7CEFF]"
                             >
                               <span className="text-white/50">{k}:</span>{" "}
                               {String(v).slice(0, 36)}
