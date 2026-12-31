@@ -161,45 +161,6 @@ No ngrok or public webhook URL is required — `run.py` dials straight out to Vo
 
 ---
 
-## 📁 Project Structure
-
-```text
-JanSetu/
-├── JanSetu (2).html                 # Exact custom Home UI served at /
-├── public/
-│   ├── favicon.svg                  # Official JanSetu logo & favicon
-│   ├── data/
-│   │   ├── schemes.json             # 4,693 Central & State schemes
-│   │   └── schemes-meta.json        # Jurisdictions & category counts
-│   └── logos/                       # Official government SVG/PNG seals
-├── brain/                           # Self-hosted Voqalize Python voice brain
-│   ├── run.py                       # Cortex Relay entrypoint
-│   ├── brain.py                     # Gemini/OpenAI brain + 11 voice tools
-│   ├── actions.py                   # Typed RTVI ui-command & ui-event models
-│   ├── schemes_index.py             # <5ms in-memory search + Hindi normalizer
-│   ├── requirements.txt
-│   └── .env.example
-├── scripts/
-│   └── convert-schemes.py           # Dataset converter to schemes.json
-├── src/
-│   ├── app/                         # Next.js App Router pages & API routes
-│   │   ├── route.ts                 # Serves JanSetu (2).html + Voqalize site.js
-│   │   ├── schemes/                 # Explorer & /schemes/[id] detail guide
-│   │   ├── apply/[id]/              # 4-step conversational wizard
-│   │   ├── status/                  # Application tracker
-│   │   ├── voice/                   # Live self-hosted WebRTC control room
-│   │   └── api/                     # /api/schemes & /api/voqalize/session
-│   ├── components/                  # Navbar, Footer, SchemeSeal, VoiceControl
-│   ├── lib/                         # In-memory DB, highlight, storage, jargon
-│   ├── data/                        # Curated metadata & fallback Hindi tips
-│   └── types/                       # Shared TypeScript interfaces
-├── .env.local.example
-├── LICENSE                          # MIT License
-└── package.json
-```
-
----
-
 ## ☁️ Deploy on Vercel
 
 1. Push this repo to GitHub and import **`Tarunkush0620/JanSetu`** into [Vercel](https://vercel.com).
