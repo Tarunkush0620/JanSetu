@@ -181,8 +181,3 @@ No ngrok or public webhook URL is required — `run.py` dials straight out to Vo
 ## 📄 License
 
 This project is licensed under the **MIT License** — see the [LICENSE](./LICENSE) file for details.
-
-<div align="center">
-  <br />
-  <sub>Built with ❤️ by <a href="https://github.com/Tarunkush0620">Tarun Kushwaha</a> for the <strong>Voqalize "Developers Assemble"</strong> hackathon.</sub>
-</div>
