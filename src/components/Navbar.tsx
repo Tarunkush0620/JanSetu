@@ -6,11 +6,12 @@ import { usePathname } from "next/navigation";
 import { AudioWaveform, Menu, Mic, X } from "lucide-react";
 
 const NAV_ITEMS = [
-  { href: "/#how", label: "How it works", match: "/__how" },
-  { href: "/schemes", label: "All India", match: "/schemes", badge: "4,693" },
-  { href: "/#apply", label: "Apply", match: "/apply" },
-  { href: "/status", label: "Track Status", match: "/status" },
-  { href: "/voice", label: "Voice Brain", match: "/voice" },
+  { href: "/#how", label: "How it works", mobileLabel: "How it works", match: "/__how" },
+  { href: "/#schemes", label: "Schemes", mobileLabel: "Featured Schemes", match: "/__schemes" },
+  { href: "/schemes", label: "All India", mobileLabel: "All India", match: "/schemes", badge: "4,693" },
+  { href: "/#apply", label: "Apply", mobileLabel: "Quick Apply", match: "/apply" },
+  { href: "/status", label: "Status", mobileLabel: "Track Status", match: "/status" },
+  { href: "/voice", label: "Voice Brain", mobileLabel: "Voice Brain", match: "/voice" },
 ];
 
 export function Navbar() {
@@ -31,21 +32,22 @@ export function Navbar() {
 
   return (
     <>
-      <header className="sticky top-0 z-40 border-b border-white/10 bg-[#2B2BD6] text-white">
-        <div className="mx-auto flex w-full max-w-none items-center justify-between px-6 py-3.5 md:px-10 lg:px-14">
+      <header className="sticky top-0 z-40 bg-[#2B2BD6] text-white">
+        <div
+          className="flex w-full items-center justify-between gap-4 pt-[22px] pb-3.5"
+          style={{ paddingLeft: "clamp(24px, 4.5vw, 72px)", paddingRight: "clamp(24px, 4.5vw, 72px)" }}
+        >
           <Link
             href="/"
-            className="flex items-center gap-3 rounded-lg font-display text-[1.85rem] font-extrabold tracking-tight text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFB000]"
+            className="flex items-center gap-[11px] font-display text-[1.9rem] font-extrabold leading-[1.6] tracking-[-0.03em] text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFB000]"
             aria-label="JanSetu Home"
           >
-            <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-white/15 text-[#FFB000]">
-              <AudioWaveform className="h-7 w-7" />
-            </span>
+            <AudioWaveform className="h-8 w-8 shrink-0 text-white" />
             <span>JanSetu</span>
           </Link>
 
           <nav
-            className="hidden items-center gap-2 md:flex"
+            className="hidden items-center gap-7 font-semibold md:flex"
             aria-label="Main navigation"
           >
             {NAV_ITEMS.map(({ href, label, match }) => {
@@ -55,10 +57,10 @@ export function Navbar() {
                 <Link
                   key={href}
                   href={href}
-                  className={`rounded-full px-4 py-2.5 text-[1.05rem] font-semibold transition ${
+                  className={`relative whitespace-nowrap text-[1.1rem] transition-colors duration-150 ${
                     active
-                      ? "bg-[#FFB000] text-[#10122B]"
-                      : "text-white/95 hover:bg-white/15 hover:text-[#FFB000]"
+                      ? "text-[#FFB000] after:absolute after:-bottom-1.5 after:left-1/2 after:h-1 after:w-5 after:-translate-x-1/2 after:rounded-full after:bg-[#FFB000]"
+                      : "text-white hover:text-[#FFB000]"
                   }`}
                 >
                   {label}
@@ -67,16 +69,9 @@ export function Navbar() {
             })}
           </nav>
 
-          <div className="hidden items-center gap-2 md:flex">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/15 px-3.5 py-1.5 text-xs font-semibold text-white">
-              <Mic className="h-3.5 w-3.5 animate-pulse text-[#FFB000]" />
-              Saathi · Voqalize
-            </span>
-          </div>
-
           <button
             type="button"
-            className="inline-flex h-11 w-11 items-center justify-center rounded-2xl border border-white/25 bg-white/15 text-white hover:bg-white/25 md:hidden"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-[14px] border border-white/25 bg-white/15 text-white hover:bg-white/25 md:hidden"
             onClick={() => setOpen(true)}
             aria-label="Open navigation menu"
             aria-expanded={open}
@@ -132,7 +127,7 @@ export function Navbar() {
 
         <nav className="flex flex-1 flex-col gap-0.5 pt-1">
           {NAV_ITEMS.filter((x) => x.match !== "/voice").map(
-            ({ href, label, match, badge }) => {
+            ({ href, mobileLabel, match, badge }) => {
               const active =
                 match.startsWith("/__") ? false : pathname.startsWith(match);
               return (
@@ -146,7 +141,7 @@ export function Navbar() {
                       : "text-white/95 hover:translate-x-1 hover:bg-white/15 hover:text-[#FFB000]"
                   }`}
                 >
-                  <span>{label}</span>
+                  <span>{mobileLabel}</span>
                   {badge ? (
                     <span className="rounded-full bg-[#FFB000]/20 px-2.5 py-0.5 font-sans text-[11px] font-bold text-[#FFE082]">
                       {badge}
