@@ -128,6 +128,8 @@ export default function VoiceBrainPage() {
 
   return (
     <div className="pb-32">
+      {/* Hide the floating Hosted Agent widget on /voice so users only use the Self-Hosted Brain studio */}
+      <style>{`voqalize-site { display: none !important; }`}</style>
       <PageHero
         eyebrow="Self-Hosted Voqalize Python Brain · Cortex Relay"
         title="JanSetu Brain Live Control Room"
