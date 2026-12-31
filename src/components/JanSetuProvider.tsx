@@ -319,30 +319,54 @@ export function JanSetuProvider({ children }: { children: React.ReactNode }) {
         return { ok: true, path };
       },
       filter_schemes: (partial: Partial<SchemeFilters>) => {
+        const extra = partial as Record<string, unknown>;
         const merged: SchemeFilters = { ...DEFAULT_FILTERS, ...partial };
         setFilters(merged);
+
+        const qVal = (merged.query || (typeof extra.query === "string" ? extra.query : "") || "").trim();
+        const stVal = (merged.state || "All").trim();
+        const catVal = (merged.category || "All").trim();
+        const genVal = typeof extra.gender === "string" ? extra.gender : "all";
+        const ageVal = extra.age !== undefined && extra.age !== null ? String(extra.age) : "";
+        const casteVal = (merged.socialCategory || "All").trim();
+        const incVal = (merged.maxIncome || "any").trim();
+
+        // Encode filters directly in URL so /schemes hydrates immediately with zero race condition!
+        const qs = new URLSearchParams();
+        if (stVal && stVal !== "All") qs.set("state", stVal);
+        if (catVal && catVal !== "All") qs.set("category", catVal);
+        if (genVal && genVal !== "all") qs.set("gender", genVal);
+        if (casteVal && casteVal !== "All") qs.set("caste", casteVal);
+        if (incVal && incVal !== "any") qs.set("maxIncome", incVal);
+        if (ageVal) qs.set("age", ageVal);
+        if (qVal) qs.set("q", qVal);
+
+        const targetUrl = qs.toString() ? `/schemes?${qs.toString()}` : "/schemes";
         if (pathname !== "/schemes") {
-          router.push("/schemes");
+          router.push(targetUrl);
         }
-        // Broadcast to /schemes page so server-side 4,693-scheme API filters immediately
-        setTimeout(() => {
-          const extra = partial as Record<string, unknown>;
+
+        // Broadcast immediately AND once more after route settles for already-mounted /schemes
+        const broadcast = () => {
           window.dispatchEvent(
             new CustomEvent("jansetu:voice-filter", {
               detail: {
-                q: merged.query || "",
-                state: merged.state || "All",
-                category: merged.category || "All",
-                gender: typeof extra.gender === "string" ? extra.gender : "all",
-                age: typeof extra.age === "string" ? extra.age : "",
-                caste: merged.socialCategory || "All",
-                maxIncome: merged.maxIncome || "any",
+                q: qVal,
+                state: stVal || "All",
+                category: catVal || "All",
+                gender: genVal,
+                age: ageVal,
+                caste: casteVal || "All",
+                maxIncome: incVal || "any",
               },
             })
           );
-        }, 120);
+        };
+        broadcast();
+        setTimeout(broadcast, 350);
+
         const matched = filterSchemes(SCHEMES, merged);
-        const message = `Filtering all 4,693+ schemes for ${merged.state || "All India"} · ${merged.category || "All"}.`;
+        const message = `Filtering 4,693+ schemes for ${stVal || "All India"} · ${catVal || "All"}${qVal ? ` · "${qVal}"` : ""}.`;
         showToast(message, "success");
         return {
           ok: true,

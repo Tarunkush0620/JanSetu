@@ -224,11 +224,13 @@ class JanSetuToolMixin:
             )
         )
         self.current_path = "/schemes"
-        self.last_action_summary = f"Found {count} matching schemes on your screen."
         if count == 0:
+            self.last_action_summary = "Is filter se koi scheme nahi mili. Income ya age thoda badha kar try karein."
             return "Found 0 matching schemes. Suggest widening income, age, or clearing one filter."
+        top_name = top[0]["name"]
+        self.last_action_summary = f"Screen par {count} matching schemes khul gaye hain! Top match hai {top_name}."
         names = ", ".join(f"{s['name']} (id: {s['id']}, {s['stateDisplay']})" for s in top)
-        return f"Done. Showing {count} matching schemes on /schemes. Top 3: {names}."
+        return f"Done. Showing {count} matching schemes on /schemes. Top 3: {names}. Now briefly tell the user in their language what is shown on screen."
 
     @needs_result_now
     async def open_scheme_details(self, args: SchemeLookupArgs) -> str:

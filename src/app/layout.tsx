@@ -3,6 +3,7 @@ import { Bricolage_Grotesque, Figtree } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
 import { JanSetuProvider } from "@/components/JanSetuProvider";
+import { VoiceSessionProvider } from "@/components/VoiceSessionContext";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { ScrollProgressBar } from "@/components/ScrollProgressBar";
@@ -44,9 +45,11 @@ export default function RootLayout({
       <body className="flex min-h-screen flex-col font-sans bg-[var(--bg)] text-[var(--ink)]">
         <ScrollProgressBar />
         <JanSetuProvider>
-          <Navbar />
-          <main className="flex-1">{children}</main>
-          <Footer />
+          <VoiceSessionProvider>
+            <Navbar />
+            <main className="flex-1">{children}</main>
+            <Footer />
+          </VoiceSessionProvider>
         </JanSetuProvider>
 
         {voqalizeKey ? (
