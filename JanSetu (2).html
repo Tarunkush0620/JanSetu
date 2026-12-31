@@ -2011,18 +2011,51 @@
       mobMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMobMenu(false)));
       addEventListener('keydown', e => { if (e.key === 'Escape') setMobMenu(false); });
     }
-    function tryOpenVoqalize() {
-      const host = document.querySelector('voqalize-widget, [data-voqalize-launcher]');
+    function findVoqalizeLauncher() {
+      const host = document.querySelector('voqalize-site, voqalize-widget, [data-voqalize-launcher]');
       if (host && host.shadowRoot) {
         const btn = host.shadowRoot.querySelector('button');
-        if (btn) { btn.click(); return true; }
+        if (btn) return { host, btn };
       }
-      const btn = [...document.querySelectorAll('button')].find(b => /saathi|talk to/i.test((b.textContent || '') + (b.getAttribute('aria-label') || '')) && b.id !== 'talk' && b.id !== 'again');
-      if (btn) { btn.click(); return true; }
+      return null;
+    }
+    function tryOpenVoqalize(triggerEl) {
+      const found = findVoqalizeLauncher();
+      if (found) {
+        const st = found.host.getAttribute('data-state') || 'idle';
+        if (st === 'idle' || st === 'error') {
+          found.btn.click();
+        } else {
+          found.btn.scrollIntoView({ block: 'nearest' });
+        }
+        return true;
+      }
+      // Wait up to 5s for async site.js widget to mount
+      const origHtml = triggerEl ? triggerEl.innerHTML : null;
+      if (triggerEl) {
+        triggerEl.disabled = true;
+        triggerEl.textContent = 'Connecting Saathi…';
+      }
+      let tries = 0;
+      const timer = setInterval(() => {
+        tries++;
+        const ready = findVoqalizeLauncher();
+        if (ready) {
+          clearInterval(timer);
+          if (triggerEl) { triggerEl.disabled = false; triggerEl.innerHTML = origHtml; icons(); }
+          const st = ready.host.getAttribute('data-state') || 'idle';
+          if (st === 'idle' || st === 'error') ready.btn.click();
+        } else if (tries >= 28) {
+          clearInterval(timer);
+          if (triggerEl) { triggerEl.disabled = false; triggerEl.innerHTML = origHtml; icons(); }
+          // Fallback to dedicated Voice Brain control room if widget script is blocked
+          location.href = '/voice';
+        }
+      }, 180);
       return false;
     }
-    $('talk').onclick = () => { demo(); tryOpenVoqalize(); };
-    $('again').onclick = () => { scrollTo(0, 0); demo(); tryOpenVoqalize(); };
+    $('talk').onclick = () => { demo(); tryOpenVoqalize($('talk')); };
+    $('again').onclick = () => { scrollTo(0, 0); demo(); tryOpenVoqalize($('again')); };
     demo();
     const io = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; const d = e.target.dataset; document.querySelectorAll('.step').forEach(x => x.classList.toggle('on', x == e.target)); $('stage').style.background = d.c; $('stage').innerHTML = `<i data-lucide="${d.i}"></i><p>${d.q}</p>`; icons() }), { rootMargin: '-50% 0px -40% 0px' });
     document.querySelectorAll('.step').forEach(x => io.observe(x));
