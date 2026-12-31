@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { PageHero } from "@/components/PageHero";
 import { SelfHostedVoiceControl } from "@/components/SelfHostedVoiceControl";
+import { Tilt3D } from "@/components/Tilt3D";
 
 const CAPABILITIES = [
   {
@@ -140,18 +141,24 @@ export default function VoiceBrainPage() {
           </div>
 
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {CAPABILITIES.map((item) => {
+            {CAPABILITIES.map((item, idx) => {
               const Icon = item.icon;
               return (
-                <article
+                <Tilt3D
+                  as="article"
                   key={item.num}
-                  style={{ background: item.cardBg }}
-                  className={`group flex h-full flex-col rounded-[28px] border border-white/[0.09] p-6 transition-all duration-300 ease-out hover:-translate-y-1.5 ${item.hover}`}
+                  maxTilt={6}
+                  scale={1.02}
+                  style={{
+                    background: item.cardBg,
+                    animationDelay: `${Math.min(idx * 55, 320)}ms`,
+                  }}
+                  className={`card-enter-3d group flex h-full flex-col overflow-hidden rounded-[28px] border border-white/[0.09] p-6 ${item.hover}`}
                 >
-                  <div className="flex items-start justify-between gap-3">
+                  <div className="relative z-10 flex items-start justify-between gap-3">
                     <span
                       style={{ background: item.iconBg }}
-                      className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl shadow-lg transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-3 ${
+                      className={`depth-pop flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl shadow-lg ${
                         item.iconDark ? "text-[#10122B]" : "text-white"
                       }`}
                     >
@@ -162,19 +169,19 @@ export default function VoiceBrainPage() {
                     </span>
                   </div>
 
-                  <h3 className="mt-5 font-display text-xl font-extrabold tracking-tight text-white">
+                  <h3 className="relative z-10 mt-5 font-display text-xl font-extrabold tracking-tight text-white">
                     {item.title}
                   </h3>
-                  <p className="mt-2 flex-1 text-sm leading-relaxed text-[#B2B7DC]">
+                  <p className="relative z-10 mt-2 flex-1 text-sm leading-relaxed text-[#B2B7DC]">
                     {item.desc}
                   </p>
 
                   <p
-                    className={`mt-5 border-t border-white/[0.08] pt-3.5 text-xs font-semibold ${item.accent}`}
+                    className={`relative z-10 mt-5 border-t border-white/[0.08] pt-3.5 text-xs font-semibold ${item.accent}`}
                   >
                     {item.example}
                   </p>
-                </article>
+                </Tilt3D>
               );
             })}
           </div>

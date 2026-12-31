@@ -16,6 +16,7 @@ import {
   Wallet,
 } from "lucide-react";
 import type { Scheme } from "@/types/jansetu";
+import { Tilt3D } from "@/components/Tilt3D";
 
 const CATEGORY_STYLE: Record<
   Scheme["category"],
@@ -49,15 +50,18 @@ export function SchemeCard({ scheme }: { scheme: Scheme }) {
   };
 
   return (
-    <article
+    <Tilt3D
+      as="article"
       id={`scheme-card-${scheme.id}`}
       data-voqalize-target={`scheme-card-${scheme.id}`}
-      className="scheme-card-tilt flex h-full flex-col justify-between rounded-[24px] border border-[#10122B]/10 bg-white p-6 shadow-sm hover:border-[#2B2BD6]/35 hover:shadow-xl"
+      maxTilt={6}
+      scale={1.018}
+      className="card-enter-3d scheme-card-tilt flex h-full flex-col justify-between overflow-hidden rounded-[24px] border border-[#10122B]/10 bg-white p-6 shadow-sm hover:border-[#2B2BD6]/35 hover:shadow-xl"
     >
-      <div>
+      <div className="relative z-10">
         <div className="flex items-start justify-between gap-3">
           <div
-            className="flex h-[52px] w-[52px] shrink-0 items-center justify-center rounded-2xl text-[#10122B]"
+            className="depth-pop flex h-[52px] w-[52px] shrink-0 items-center justify-center rounded-2xl text-[#10122B]"
             style={{ backgroundColor: style.bg }}
           >
             <Icon className="h-6 w-6" />
@@ -118,6 +122,6 @@ export function SchemeCard({ scheme }: { scheme: Scheme }) {
           </Link>
         </div>
       </div>
-    </article>
+    </Tilt3D>
   );
 }

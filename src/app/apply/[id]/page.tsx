@@ -20,6 +20,7 @@ import { getSchemeById, INDIAN_STATES, SOCIAL_CATEGORIES } from "@/data/schemes"
 import type { Scheme } from "@/types/jansetu";
 import { useJanSetu } from "@/components/JanSetuProvider";
 import { PageHero } from "@/components/PageHero";
+import { Tilt3D } from "@/components/Tilt3D";
 
 const STEPS = [
   { num: 1, title: "Personal Details", icon: User },
@@ -174,34 +175,37 @@ export default function ApplySchemePage({
           subtitle="Saved locally in your browser so you can track it right away."
         />
         <div className="w-full px-6 pt-8 md:px-10 lg:px-14">
-          <div
+          <Tilt3D
+            as="div"
             id="submission-receipt"
             data-stage-thing="submission-receipt"
-            className="js-panel mx-auto max-w-3xl p-8 text-center"
+            maxTilt={5}
+            scale={1.012}
+            className="js-panel receipt-flip-in receipt-holo mx-auto max-w-3xl border-[#FFB000]/35 p-8 text-center shadow-[0_32px_72px_-24px_rgba(255,176,0,0.3)]"
           >
-            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-[#10A574] text-white">
+            <div className="depth-pop mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-br from-[#34D399] to-[#0B8F63] text-white shadow-lg shadow-[#10A574]/40">
               <CheckCircle2 className="h-9 w-9" />
             </div>
-            <p className="js-muted mt-5 text-xs font-bold uppercase tracking-wider">
+            <p className="js-muted relative z-10 mt-5 text-xs font-bold uppercase tracking-wider">
               Application Reference ID
             </p>
-            <p className="mt-1 font-mono text-3xl font-extrabold tracking-wider text-[#FFB000]">
+            <p className="relative z-10 mt-1 font-mono text-3xl font-extrabold tracking-wider text-[#FFB000]">
               {lastSubmittedApp.referenceId}
             </p>
-            <div className="mt-6 grid gap-3 text-left text-sm sm:grid-cols-2">
-              <div className="rounded-2xl border js-divider p-4">
+            <div className="relative z-10 mt-6 grid gap-3 text-left text-sm sm:grid-cols-2">
+              <div className="rounded-2xl border js-divider bg-white/[0.02] p-4">
                 <p className="js-muted text-xs font-semibold">Scheme</p>
                 <p className="mt-0.5 font-bold">{lastSubmittedApp.schemeName}</p>
               </div>
-              <div className="rounded-2xl border js-divider p-4">
+              <div className="rounded-2xl border js-divider bg-white/[0.02] p-4">
                 <p className="js-muted text-xs font-semibold">Applicant</p>
                 <p className="mt-0.5 font-bold">{lastSubmittedApp.applicantName}</p>
               </div>
             </div>
-            <div className="mt-8 flex flex-wrap justify-center gap-3">
+            <div className="relative z-10 mt-8 flex flex-wrap justify-center gap-3">
               <Link
                 href="/status"
-                className="inline-flex items-center gap-2 rounded-full bg-[#FFB000] px-7 py-3.5 text-sm font-bold text-[#10122B]"
+                className="inline-flex items-center gap-2 rounded-full bg-[#FFB000] px-7 py-3.5 text-sm font-bold text-[#10122B] transition hover:bg-[#FFBC26]"
               >
                 <FileCheck2 className="h-4 w-4" />
                 Track Application Status
@@ -213,7 +217,7 @@ export default function ApplySchemePage({
                 Explore More Schemes
               </Link>
             </div>
-          </div>
+          </Tilt3D>
         </div>
       </div>
     );

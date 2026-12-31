@@ -23,6 +23,7 @@ import {
 } from "lucide-react";
 import { PageHero } from "@/components/PageHero";
 import { getCategoryAccent, SchemeSeal } from "@/components/SchemeSeal";
+import { Tilt3D } from "@/components/Tilt3D";
 
 interface ApiScheme {
   id: string;
@@ -694,29 +695,37 @@ export default function SchemesExplorerPage() {
           ) : (
             <>
               <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-                {data.schemes.map((scheme) => {
+                {data.schemes.map((scheme, idx) => {
                   const accent = getCategoryAccent(scheme.category);
                   return (
-                    <article
+                    <Tilt3D
+                      as="article"
                       key={scheme.id}
-                      className="group relative flex h-full flex-col justify-between overflow-hidden rounded-[26px] border border-[var(--line)] bg-[var(--card)] transition-all duration-200 hover:-translate-y-1.5 hover:border-[#FFB000]/65 hover:shadow-[0_24px_48px_-20px_rgba(0,0,0,0.65)]"
+                      maxTilt={6}
+                      scale={1.018}
+                      style={{
+                        animationDelay: `${Math.min(idx * 35, 350)}ms`,
+                      }}
+                      className="card-enter-3d group relative flex h-full flex-col justify-between overflow-hidden rounded-[26px] border border-[var(--line)] bg-[var(--card)] hover:border-[#FFB000]/65 hover:shadow-[0_26px_54px_-18px_rgba(0,0,0,0.68)]"
                     >
                       {/* Top Category Accent Strip */}
                       <div
-                        className="h-1.5 w-full opacity-90 transition-opacity group-hover:opacity-100"
+                        className="relative z-10 h-1.5 w-full opacity-90 transition-opacity group-hover:opacity-100"
                         style={{ backgroundColor: accent }}
                       />
 
-                      <div className="flex flex-1 flex-col p-5">
+                      <div className="relative z-10 flex flex-1 flex-col p-5">
                         {/* Header: Official Logo Seal + State Badge */}
                         <div className="flex items-start justify-between gap-3">
-                          <SchemeSeal
-                            name={scheme.name}
-                            ministry={scheme.ministry}
-                            stateDisplay={scheme.stateDisplay}
-                            level={scheme.level}
-                            category={scheme.category}
-                          />
+                          <div className="depth-pop">
+                            <SchemeSeal
+                              name={scheme.name}
+                              ministry={scheme.ministry}
+                              stateDisplay={scheme.stateDisplay}
+                              level={scheme.level}
+                              category={scheme.category}
+                            />
+                          </div>
 
                           <div className="flex flex-col items-end gap-1.5">
                             <span
@@ -804,7 +813,7 @@ export default function SchemesExplorerPage() {
                           </div>
                         </div>
                       </div>
-                    </article>
+                    </Tilt3D>
                   );
                 })}
               </div>

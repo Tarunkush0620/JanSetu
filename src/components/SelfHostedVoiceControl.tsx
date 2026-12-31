@@ -134,7 +134,7 @@ export function SelfHostedVoiceControl() {
               </span>
             </div>
 
-            {/* Sculptural Multi-Layered Voice Orb */}
+            {/* Sculptural 3D Orbiting Voice Orb */}
             <button
               type="button"
               onClick={isLive ? toggleMute : startCall}
@@ -146,43 +146,84 @@ export function SelfHostedVoiceControl() {
                     : "Mute microphone"
                   : "Start live voice conversation"
               }
-              className="group relative mt-8 flex h-40 w-40 items-center justify-center rounded-full transition-transform duration-300 ease-out hover:scale-[1.04] active:scale-[0.97] disabled:opacity-75 sm:h-44 sm:w-44"
+              className="orb-3d-stage group relative mt-8 flex h-44 w-44 items-center justify-center rounded-full transition-transform duration-300 ease-out hover:scale-[1.06] active:scale-[0.97] disabled:opacity-75 sm:h-48 sm:w-48"
             >
+              {/* Soft volumetric halo */}
               <span
-                className={`absolute inset-0 rounded-full border transition-all duration-700 ${
-                  isLive && !muted
-                    ? "animate-ping border-[#34D399]/40"
-                    : isConnecting
-                      ? "animate-pulse border-[#FFB000]/45"
-                      : "border-[#FFB000]/20 group-hover:border-[#FFB000]/45"
-                }`}
-              />
-              <span
-                className={`absolute inset-3.5 rounded-full border transition-all duration-500 ${
-                  isLive && !muted
-                    ? "border-[#34D399]/50 bg-[#10A574]/18"
-                    : isConnecting
-                      ? "border-[#FFB000]/50 bg-[#FFB000]/16"
-                      : "border-white/20 bg-white/[0.08] group-hover:bg-[#FFB000]/12"
-                }`}
-              />
-              <span
-                className={`relative z-10 flex h-24 w-24 items-center justify-center rounded-full shadow-[0_22px_50px_-10px_rgba(255,176,0,0.52)] ring-4 ring-white/20 transition-all duration-300 sm:h-28 sm:w-28 ${
+                aria-hidden="true"
+                className={`pointer-events-none absolute inset-4 rounded-full blur-2xl transition-colors duration-500 ${
                   isLive
                     ? muted
-                      ? "bg-gradient-to-br from-[#F45B8C] to-[#C81E56] text-white shadow-[#E0346C]/45"
-                      : "bg-gradient-to-br from-[#34D399] to-[#0B8F63] text-[#052319] shadow-[#10A574]/50"
-                    : "bg-gradient-to-br from-[#FFD666] via-[#FFB000] to-[#F59200] text-[#10122B]"
+                      ? "bg-[#E0346C]/35"
+                      : "bg-[#10A574]/45"
+                    : isConnecting
+                      ? "bg-[#FFB000]/45"
+                      : "bg-[#FFB000]/28 group-hover:bg-[#FFB000]/42"
+                }`}
+              />
+              {/* 3D Gyroscope Orbiting Rings */}
+              <span
+                aria-hidden="true"
+                className={`orb-ring-a pointer-events-none absolute inset-1 rounded-full border-2 ${
+                  isLive && !muted
+                    ? "orb-ring-fast border-[#34D399]/75 shadow-[0_0_20px_rgba(52,211,153,0.45)]"
+                    : isConnecting
+                      ? "orb-ring-fast border-[#FFD666]/75"
+                      : "border-[#FFD666]/45 group-hover:border-[#FFD666]/75"
+                }`}
+              />
+              <span
+                aria-hidden="true"
+                className={`orb-ring-b pointer-events-none absolute inset-2.5 rounded-full border ${
+                  isLive && !muted
+                    ? "orb-ring-fast border-[#7CE5BE]/60"
+                    : isConnecting
+                      ? "orb-ring-fast border-[#FFB000]/55"
+                      : "border-[#99A6FF]/45 group-hover:border-[#99A6FF]/75"
+                }`}
+              />
+              <span
+                aria-hidden="true"
+                className={`orb-ring-c pointer-events-none absolute inset-4 rounded-full border border-dashed ${
+                  isLive && !muted
+                    ? "orb-ring-fast border-[#A7F3D0]/55"
+                    : "border-white/30 group-hover:border-white/55"
+                }`}
+              />
+              {/* Expanding live pulse */}
+              <span
+                aria-hidden="true"
+                className={`pointer-events-none absolute inset-1 rounded-full border transition-all duration-700 ${
+                  isLive && !muted
+                    ? "animate-ping border-[#34D399]/35"
+                    : isConnecting
+                      ? "animate-pulse border-[#FFB000]/40"
+                      : "border-transparent"
+                }`}
+              />
+              {/* Floating 3D Glass Core Sphere */}
+              <span
+                className={`orb-core-float relative z-10 flex h-24 w-24 items-center justify-center overflow-hidden rounded-full shadow-[0_24px_54px_-10px_rgba(255,176,0,0.58),inset_0_-10px_22px_rgba(0,0,0,0.28),inset_0_8px_18px_rgba(255,255,255,0.48)] ring-2 ring-white/30 transition-all duration-300 sm:h-28 sm:w-28 ${
+                  isLive
+                    ? muted
+                      ? "bg-gradient-to-br from-[#F45B8C] via-[#E0346C] to-[#9E1442] text-white shadow-[#E0346C]/50"
+                      : "bg-gradient-to-br from-[#6EE7B7] via-[#10A574] to-[#065F46] text-[#052319] shadow-[#10A574]/55"
+                    : "bg-gradient-to-br from-[#FFF0B3] via-[#FFB000] to-[#D97706] text-[#10122B]"
                 }`}
               >
+                {/* Specular sphere highlight */}
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute left-3 top-2.5 h-7 w-10 -rotate-12 rounded-full bg-white/40 blur-[4px]"
+                />
                 {isLive ? (
                   muted ? (
-                    <MicOff className="h-10 w-10" />
+                    <MicOff className="relative z-10 h-10 w-10" />
                   ) : (
-                    <Volume2 className="h-10 w-10 animate-pulse" />
+                    <Volume2 className="relative z-10 h-10 w-10 animate-pulse" />
                   )
                 ) : (
-                  <Mic className="h-10 w-10 transition-transform duration-300 group-hover:scale-110" />
+                  <Mic className="relative z-10 h-10 w-10 transition-transform duration-300 group-hover:scale-110" />
                 )}
               </span>
             </button>

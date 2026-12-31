@@ -222,7 +222,19 @@
   transition: width 80ms linear;
 }
 
-/* Voqalize spotlight / point highlight ring */
+/* Voqalize spotlight / point highlight ring — 3D pop-forward */
+@keyframes voqalize-pulse {
+  0%,
+  100% {
+    box-shadow: 0 24px 55px -12px rgba(255, 176, 0, 0.52),
+      0 0 0 0 rgba(255, 176, 0, 0.55);
+  }
+  50% {
+    box-shadow: 0 28px 65px -10px rgba(255, 176, 0, 0.7),
+      0 0 0 12px rgba(255, 176, 0, 0);
+  }
+}
+
 .voqalize-spotlight {
   position: relative;
   z-index: 30;
@@ -230,8 +242,10 @@
   outline: 3px solid #ffb000;
   outline-offset: 4px;
   border-radius: 1.25rem;
+  transform: perspective(900px) translateZ(24px) scale(1.025) !important;
   animation: voqalize-pulse 1.5s ease-in-out infinite;
-  transition: outline-color 0.25s ease, box-shadow 0.25s ease;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    outline-color 0.25s ease, box-shadow 0.25s ease;
 }
 
 .voqalize-field-flash {
@@ -249,14 +263,205 @@
   animation: confetti-fall 2.2s ease-in forwards;
 }
 
+/* =====================================================
+   Shared lightweight CSS 3D system
+   ===================================================== */
+.tilt-3d {
+  position: relative;
+  transform-style: preserve-3d;
+  will-change: transform;
+  backface-visibility: hidden;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.25s ease, box-shadow 0.28s ease;
+}
+
+.tilt-3d-glare {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 2;
+  opacity: var(--tilt-glare, 0);
+  transition: opacity 0.28s ease;
+  background: radial-gradient(
+    circle at var(--tilt-mx, 50%) var(--tilt-my, 35%),
+    rgba(255, 255, 255, 0.16) 0%,
+    rgba(255, 255, 255, 0) 58%
+  );
+}
+
+.depth-pop {
+  transform: translateZ(26px);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.3s ease;
+}
+
+.tilt-3d:hover .depth-pop {
+  transform: translateZ(38px) scale(1.06);
+}
+
+@keyframes cardEnter3D {
+  from {
+    opacity: 0;
+    transform: perspective(900px) rotateX(-10deg) translateY(18px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: perspective(900px) rotateX(0deg) translateY(0) scale(1);
+  }
+}
+
+.card-enter-3d {
+  animation: cardEnter3D 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Voice Studio 3D orbiting rings */
+.orb-3d-stage {
+  perspective: 800px;
+  transform-style: preserve-3d;
+}
+
+@keyframes orbRingA {
+  0% {
+    transform: rotateX(68deg) rotateY(18deg) rotateZ(0deg);
+  }
+  100% {
+    transform: rotateX(68deg) rotateY(18deg) rotateZ(360deg);
+  }
+}
+
+@keyframes orbRingB {
+  0% {
+    transform: rotateX(62deg) rotateY(-46deg) rotateZ(360deg);
+  }
+  100% {
+    transform: rotateX(62deg) rotateY(-46deg) rotateZ(0deg);
+  }
+}
+
+@keyframes orbRingC {
+  0% {
+    transform: rotateX(78deg) rotateY(72deg) rotateZ(0deg);
+  }
+  100% {
+    transform: rotateX(78deg) rotateY(72deg) rotateZ(360deg);
+  }
+}
+
+@keyframes orbFloat {
+  0%,
+  100% {
+    transform: translateY(0px) translateZ(18px);
+  }
+  50% {
+    transform: translateY(-7px) translateZ(30px);
+  }
+}
+
+.orb-ring-a {
+  animation: orbRingA 9s linear infinite;
+}
+.orb-ring-b {
+  animation: orbRingB 12s linear infinite;
+}
+.orb-ring-c {
+  animation: orbRingC 15s linear infinite;
+}
+.orb-ring-fast.orb-ring-a {
+  animation-duration: 3.6s;
+}
+.orb-ring-fast.orb-ring-b {
+  animation-duration: 4.8s;
+}
+.orb-ring-fast.orb-ring-c {
+  animation-duration: 6s;
+}
+.orb-core-float {
+  animation: orbFloat 3.6s ease-in-out infinite;
+}
+
+/* Digital Receipt 3D flip reveal + holographic sheen */
+@keyframes receiptFlipIn {
+  0% {
+    opacity: 0;
+    transform: perspective(1200px) rotateY(-82deg) scale(0.9);
+  }
+  65% {
+    opacity: 1;
+    transform: perspective(1200px) rotateY(8deg) scale(1.02);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(1200px) rotateY(0deg) scale(1);
+  }
+}
+
+@keyframes holoSweep {
+  0% {
+    transform: translateX(-140%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(260%) skewX(-18deg);
+  }
+}
+
+.receipt-flip-in {
+  animation: receiptFlipIn 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
+  position: relative;
+  overflow: hidden;
+}
+
+.receipt-holo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 38%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.14),
+    rgba(255, 176, 0, 0.12),
+    transparent
+  );
+  pointer-events: none;
+  animation: holoSweep 4.2s ease-in-out infinite;
+}
+
+/* Gentle pulse on active status tracker step dot */
+@keyframes dotBeacon {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(255, 176, 0, 0.55);
+  }
+  50% {
+    box-shadow: 0 0 0 9px rgba(255, 176, 0, 0);
+  }
+}
+
+.status-dot-pulse {
+  animation: dotBeacon 1.8s ease-in-out infinite;
+}
+
+/* Respect reduced motion everywhere */
 @media (prefers-reduced-motion: reduce) {
   .voqalize-spotlight,
   .voqalize-field-flash,
-  .confetti-piece {
+  .confetti-piece,
+  .card-enter-3d,
+  .orb-ring-a,
+  .orb-ring-b,
+  .orb-ring-c,
+  .orb-core-float,
+  .receipt-flip-in,
+  .receipt-holo::after,
+  .status-dot-pulse {
     animation: none !important;
   }
+  .voqalize-spotlight,
+  .tilt-3d,
+  .tilt-3d:hover .depth-pop,
   .js-card:hover {
-    transform: none;
+    transform: none !important;
   }
   html {
     scroll-behavior: auto !important;

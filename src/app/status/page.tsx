@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { useJanSetu } from "@/components/JanSetuProvider";
 import { PageHero } from "@/components/PageHero";
+import { Tilt3D } from "@/components/Tilt3D";
 import type { ApplicationStatusStage } from "@/types/jansetu";
 
 const TIMELINE_STAGES: ApplicationStatusStage[] = [
@@ -49,14 +50,18 @@ export default function StatusTrackerPage() {
           data-stage-thing="applications-list"
           className="space-y-6"
         >
-          {applications.map((app) => (
-            <article
+          {applications.map((app, appIdx) => (
+            <Tilt3D
+              as="article"
               key={app.referenceId}
               id={`app-card-${app.referenceId}`}
               data-voqalize-target={`app-card-${app.referenceId}`}
-              className="js-panel overflow-hidden"
+              maxTilt={3.5}
+              scale={1.008}
+              style={{ animationDelay: `${Math.min(appIdx * 80, 320)}ms` }}
+              className="js-panel card-enter-3d overflow-hidden hover:border-[#FFB000]/45 hover:shadow-[0_24px_56px_-22px_rgba(43,43,214,0.45)]"
             >
-              <div className="flex flex-wrap items-center justify-between gap-4 border-b js-divider bg-white/[0.03] px-6 py-5">
+              <div className="relative z-10 flex flex-wrap items-center justify-between gap-4 border-b js-divider bg-white/[0.03] px-6 py-5">
                 <div>
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="rounded-full border js-divider px-3 py-0.5 font-mono text-xs font-bold">
@@ -87,7 +92,7 @@ export default function StatusTrackerPage() {
                 </button>
               </div>
 
-              <div className="px-6 py-6">
+              <div className="relative z-10 px-6 py-6">
                 <ol className="grid gap-3 sm:grid-cols-4">
                   {TIMELINE_STAGES.map((stage, idx) => {
                     const done = idx < app.stageIndex;
@@ -95,7 +100,7 @@ export default function StatusTrackerPage() {
                     return (
                       <li
                         key={stage}
-                        className={`rounded-2xl border p-3.5 ${
+                        className={`rounded-2xl border p-3.5 transition-transform duration-200 hover:-translate-y-0.5 ${
                           done
                             ? "border-[#10A574]/50 bg-[#10A574]/15"
                             : current
@@ -109,7 +114,7 @@ export default function StatusTrackerPage() {
                               done
                                 ? "bg-[#10A574] text-white"
                                 : current
-                                  ? "bg-[#FFB000] text-[#10122B]"
+                                  ? "status-dot-pulse bg-[#FFB000] text-[#10122B]"
                                   : "border js-divider"
                             }`}
                           >
@@ -166,7 +171,7 @@ export default function StatusTrackerPage() {
                   </Link>
                 </div>
               </div>
-            </article>
+            </Tilt3D>
           ))}
         </section>
       </div>

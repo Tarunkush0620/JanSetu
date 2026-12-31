@@ -329,7 +329,7 @@ export default function SchemeDetailPage({
                     key={docId}
                     id={docId}
                     data-voqalize-target={docId}
-                    className="flex items-start justify-between gap-3 rounded-2xl border js-divider bg-white/[0.03] p-4"
+                    className="flex items-start justify-between gap-3 rounded-2xl border js-divider bg-white/[0.03] p-4 transition-all duration-300 ease-out hover:-translate-y-0.5 hover:border-[#FFB000]/45 hover:bg-white/[0.055] hover:shadow-lg"
                   >
                     <div className="flex items-start gap-2.5">
                       <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#10A574]" />

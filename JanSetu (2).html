@@ -237,19 +237,37 @@
       color: #10122B;
       border-radius: 34px;
       padding: 26px 26px 22px;
-      transform: rotate(2deg) translateZ(0);
+      transform-style: preserve-3d;
+      transform: perspective(1000px) rotate(2deg) translateZ(0);
       backface-visibility: hidden;
       will-change: transform;
       -webkit-font-smoothing: antialiased;
       outline: 1px solid transparent;
       border: 0;
       box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.14), 0 34px 68px -20px rgba(8, 9, 44, 0.6);
+      animation: slipFloat 5.5s ease-in-out infinite;
       transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease
     }
 
+    @keyframes slipFloat {
+      0%, 100% { transform: perspective(1000px) rotate(2deg) translateY(0) translateZ(0) }
+      50% { transform: perspective(1000px) rotate(1.3deg) translateY(-8px) translateZ(10px) }
+    }
+
     .slip:hover {
+      animation-play-state: paused;
       box-shadow: 0 0 0 7px rgba(255, 176, 0, 0.22), 0 38px 76px -20px rgba(8, 9, 44, 0.68)
     }
+
+    .slip .who { transform: translateZ(14px) }
+    .slip .bubble { transform: translateZ(20px); box-shadow: 0 12px 24px -14px rgba(43, 43, 214, 0.35) }
+    .slip .f { transform: translateZ(14px) }
+    .slip #f3 {
+      display: inline-block;
+      transform: translateZ(26px);
+      transition: transform 0.28s ease
+    }
+    .slip:hover #f3 { transform: translateZ(34px) scale(1.04) }
 
     .bubble {
       background: linear-gradient(135deg, #eef0ff 0%, #e5e7ff 100%);
@@ -858,14 +876,38 @@
       border: 1px solid var(--line);
       border-radius: 24px;
       padding: 24px;
-      transition: transform .25s, border-color .2s, box-shadow .25s;
-      position: relative
+      transform-style: preserve-3d;
+      will-change: transform;
+      transition: transform .26s cubic-bezier(.22, 1, .36, 1), border-color .22s, box-shadow .28s;
+      position: relative;
+      overflow: hidden
+    }
+
+    .card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      opacity: var(--cg, 0);
+      transition: opacity .26s ease;
+      background: radial-gradient(circle at var(--cmx, 50%) var(--cmy, 35%), rgba(255, 255, 255, .14) 0%, transparent 58%)
     }
 
     .card:hover {
-      transform: translateY(-6px);
-      border-color: #ffb00066;
-      box-shadow: 0 18px 36px -18px #2b2bd680
+      transform: perspective(900px) translateY(-6px);
+      border-color: #ffb00077;
+      box-shadow: 0 24px 48px -18px #2b2bd685
+    }
+
+    .card .ico {
+      transform: translateZ(20px);
+      transition: transform .3s cubic-bezier(.16, 1, .3, 1), box-shadow .3s ease
+    }
+
+    .card:hover .ico {
+      transform: translateZ(34px) scale(1.06) rotate(-2deg);
+      box-shadow: 0 14px 28px -8px #00000095
     }
 
     .card-top {
@@ -1425,16 +1467,45 @@
     }
 
     .res {
-      background: var(--blue);
+      background: radial-gradient(circle at 18% 12%, #4747F0 0%, #2B2BD6 52%, #1B1C8A 100%);
       color: #fff;
       border-radius: 28px;
-      padding: clamp(24px, 3vw, 40px)
+      padding: clamp(24px, 3vw, 40px);
+      position: relative;
+      overflow: hidden;
+      transform-style: preserve-3d;
+      will-change: transform;
+      box-shadow: 0 28px 64px -26px rgba(43, 43, 214, .75);
+      transition: transform .26s cubic-bezier(.22, 1, .36, 1), box-shadow .3s ease
+    }
+
+    .res::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      opacity: var(--rg, 0);
+      transition: opacity .26s ease;
+      background: radial-gradient(circle at var(--rmx, 50%) var(--rmy, 35%), rgba(255, 255, 255, .2) 0%, transparent 56%)
     }
 
     .res b {
-      display: block;
+      display: inline-block;
       font: 800 5rem/1 'Bricolage Grotesque';
-      color: var(--gold)
+      color: var(--gold);
+      transform-origin: center bottom;
+      backface-visibility: hidden
+    }
+
+    @keyframes cntFlip3D {
+      0% { opacity: .2; transform: perspective(600px) rotateX(-68deg) translateY(-10px) }
+      70% { opacity: 1; transform: perspective(600px) rotateX(10deg) translateY(0) }
+      100% { opacity: 1; transform: perspective(600px) rotateX(0deg) translateY(0) }
+    }
+
+    .res b.flip-3d {
+      animation: cntFlip3D .5s cubic-bezier(.16, 1, .3, 1) both
     }
 
     .res li {
@@ -1818,10 +1889,15 @@
       }
 
       .slip {
+        animation: none;
         transform: rotate(1.5deg) translateZ(0);
         margin: 0 6px;
         padding: 18px 18px 16px;
         border-radius: 28px
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .slip, .res b.flip-3d { animation: none !important }
       }
 
       .marq {
@@ -2386,7 +2462,14 @@
         $('cnt-lbl').textContent = 'searching 4,693+ schemes live…';
         fetch('/api/schemes?' + qs.toString()).then(r => r.json()).then(d => {
           if (!d || typeof d.matched !== 'number') return;
-          $('cnt').textContent = Number(d.matched).toLocaleString('en-IN');
+          const cntEl = $('cnt');
+          const nextTxt = Number(d.matched).toLocaleString('en-IN');
+          if (cntEl.textContent !== nextTxt) {
+            cntEl.textContent = nextTxt;
+            cntEl.classList.remove('flip-3d');
+            void cntEl.offsetWidth;
+            cntEl.classList.add('flip-3d');
+          }
           const scope = qs.get('category') ? (qs.get('category') + ' · Age ' + a) : ('Age ' + a + (fem ? ' · Female' : ''));
           $('cnt-lbl').textContent = 'live matching schemes (' + scope + ')';
           const rows = (d.schemes || []).slice(0, 4).map(s => `<li><a href="/schemes/${s.id}"><span>${s.name}</span><span>${s.stateDisplay} →</span></a></li>`);
@@ -2401,7 +2484,56 @@
     match();
     $('list').onclick = e => { const b = e.target.closest('.hear'); if (b && window.speechSynthesis) { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(b.dataset.say); u.lang = 'en-IN'; speechSynthesis.speak(u) } };
     function party() { if (matchMedia('(prefers-reduced-motion:reduce)').matches) return; for (let i = 0; i < 70; i++) { const c = document.createElement('i'); c.className = 'cf'; c.style.cssText = `left:${Math.random() * 100}%;background:${['#FFB000', '#E0346C', '#2B2BD6', '#10a574'][i % 4]};animation-delay:${Math.random() * .5}s`; document.body.append(c); setTimeout(() => c.remove(), 3000) } }
-    const slip = document.querySelector('.slip'); slip.onpointermove = e => { if (e.pointerType != 'mouse') return; const r = slip.getBoundingClientRect(); slip.style.transform = `perspective(800px) rotateY(${((e.clientX - r.left) / r.width - .5) * 10}deg) rotateX(${(.5 - (e.clientY - r.top) / r.height) * 10}deg)` }; slip.onpointerleave = () => slip.style.transform = '';
+    const slip = document.querySelector('.slip'); slip.onpointermove = e => { if (e.pointerType != 'mouse' || matchMedia('(prefers-reduced-motion:reduce)').matches) return; const r = slip.getBoundingClientRect(); slip.style.transform = `perspective(1000px) rotate(1.5deg) rotateY(${((e.clientX - r.left) / r.width - .5) * 12}deg) rotateX(${(.5 - (e.clientY - r.top) / r.height) * 12}deg) translateZ(8px)` }; slip.onpointerleave = () => slip.style.transform = '';
+    // Reusable lightweight 3D tilt + glare for #match .res and #schemes .card
+    if (!matchMedia('(prefers-reduced-motion:reduce)').matches) {
+      const bindTilt = (el, max, mxVar, myVar, gVar) => {
+        el.addEventListener('pointermove', e => {
+          if (e.pointerType !== 'mouse') return;
+          const r = el.getBoundingClientRect();
+          const px = (e.clientX - r.left) / r.width;
+          const py = (e.clientY - r.top) / r.height;
+          el.style.setProperty(mxVar, `${px * 100}%`);
+          el.style.setProperty(myVar, `${py * 100}%`);
+          el.style.setProperty(gVar, '1');
+          el.style.transform = `perspective(950px) rotateX(${((0.5 - py) * max * 2).toFixed(2)}deg) rotateY(${((px - 0.5) * max * 2).toFixed(2)}deg) translateY(-4px)`;
+        });
+        el.addEventListener('pointerleave', () => {
+          el.style.setProperty(gVar, '0');
+          el.style.transform = '';
+        });
+      };
+      const resEl = document.querySelector('.res');
+      if (resEl) bindTilt(resEl, 5, '--rmx', '--rmy', '--rg');
+      const listEl = $('list');
+      if (listEl) {
+        let activeCard = null;
+        listEl.addEventListener('pointermove', e => {
+          if (e.pointerType !== 'mouse') return;
+          const card = e.target.closest('.card');
+          if (activeCard && activeCard !== card) {
+            activeCard.style.setProperty('--cg', '0');
+            activeCard.style.transform = '';
+          }
+          activeCard = card;
+          if (!card) return;
+          const r = card.getBoundingClientRect();
+          const px = (e.clientX - r.left) / r.width;
+          const py = (e.clientY - r.top) / r.height;
+          card.style.setProperty('--cmx', `${px * 100}%`);
+          card.style.setProperty('--cmy', `${py * 100}%`);
+          card.style.setProperty('--cg', '1');
+          card.style.transform = `perspective(900px) rotateX(${((0.5 - py) * 10).toFixed(2)}deg) rotateY(${((px - 0.5) * 10).toFixed(2)}deg) translateY(-6px)`;
+        });
+        listEl.addEventListener('pointerleave', () => {
+          if (activeCard) {
+            activeCard.style.setProperty('--cg', '0');
+            activeCard.style.transform = '';
+            activeCard = null;
+          }
+        });
+      }
+    }
     const mobBtn = $('mob-btn'), mobClose = $('mob-close'), mobMenu = $('mob-menu'), mobBackdrop = $('mob-backdrop');
     function setMobMenu(open) {
       if (!mobBtn || !mobMenu) return;
