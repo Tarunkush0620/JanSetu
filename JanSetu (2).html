@@ -341,62 +341,448 @@
       padding: 72px 0
     }
 
+    .story-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 28px
+    }
+
+    .story-head h2 {
+      margin-bottom: 0
+    }
+
+    .story-sub {
+      color: var(--mut);
+      font-size: 1.02rem;
+      max-width: 380px
+    }
+
     .story {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: clamp(32px, 5vw, 76px);
-      width: 100%
+      grid-template-columns: 0.92fr 1.08fr;
+      gap: clamp(22px, 3.2vw, 44px);
+      width: 100%;
+      align-items: stretch
     }
 
-    .stage {
-      position: sticky;
-      top: 12vh;
-      height: 66vh;
-      border-radius: 32px;
-      display: grid;
-      place-content: center;
-      justify-items: center;
-      gap: 20px;
-      text-align: center;
-      padding: 36px;
-      background: var(--blue);
-      color: #fff;
-      transition: background .4s
-    }
-
-    .stage svg.lucide {
-      width: 96px;
-      height: 96px;
-      stroke-width: 1.4
-    }
-
-    .stage p {
-      font: 700 1.8rem/1.3 'Bricolage Grotesque';
-      max-width: 420px
+    .story-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      justify-content: center
     }
 
     .step {
-      min-height: 60vh;
+      position: relative;
       display: flex;
-      flex-direction: column;
-      justify-content: center;
-      opacity: .3;
-      transition: opacity .3s
+      align-items: flex-start;
+      gap: 16px;
+      text-align: left;
+      padding: 20px 22px;
+      border-radius: 24px;
+      background: var(--card);
+      border: 1.5px solid var(--line);
+      color: var(--ink);
+      opacity: .72;
+      transition: transform .24s cubic-bezier(.22, 1, .36, 1), opacity .24s, border-color .24s, box-shadow .24s, background .24s;
+      overflow: hidden
+    }
+
+    .step:hover {
+      opacity: 1;
+      transform: translateX(4px)
     }
 
     .step.on {
+      opacity: 1;
+      border-color: var(--sc, #2B2BD6);
+      box-shadow: 0 20px 44px -22px var(--sg, rgba(43, 43, 214, .55));
+      transform: translateX(4px)
+    }
+
+    .step::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      background: var(--sc, #2B2BD6);
+      opacity: 0;
+      transition: opacity .24s
+    }
+
+    .step.on::before {
       opacity: 1
     }
 
+    .step-ico {
+      width: 48px;
+      height: 48px;
+      border-radius: 15px;
+      display: grid;
+      place-items: center;
+      flex: none;
+      background: var(--sb, rgba(43, 43, 214, .18));
+      color: var(--sc, #8B9AFF);
+      transition: transform .24s, background .24s, color .24s
+    }
+
+    .step.on .step-ico {
+      background: var(--sc, #2B2BD6);
+      color: #fff;
+      transform: scale(1.06)
+    }
+
+    .step-ico svg.lucide {
+      width: 22px;
+      height: 22px
+    }
+
+    .step-body {
+      flex: 1;
+      min-width: 0
+    }
+
+    .step-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px
+    }
+
     .step h3 {
-      font-size: clamp(2.4rem, 4vw, 3.4rem);
-      margin-bottom: 10px
+      font-size: 1.4rem;
+      font-weight: 800;
+      margin: 0;
+      color: var(--ink)
+    }
+
+    .step-num {
+      font: 800 .9rem 'Bricolage Grotesque', sans-serif;
+      color: var(--mut);
+      opacity: .6
+    }
+
+    .step.on .step-num {
+      color: var(--sc, #8B9AFF);
+      opacity: 1
     }
 
     .step p {
       color: var(--mut);
-      max-width: 480px;
-      font-size: 1.1rem
+      font-size: .95rem;
+      line-height: 1.45;
+      margin: 0
+    }
+
+    .step-bar {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 3px;
+      background: transparent;
+      overflow: hidden
+    }
+
+    .step.on .step-bar::after {
+      content: '';
+      display: block;
+      height: 100%;
+      background: var(--sc, #2B2BD6);
+      width: 0;
+      animation: stepProg 4.6s linear forwards
+    }
+
+    .story.paused .step.on .step-bar::after {
+      animation-play-state: paused
+    }
+
+    @keyframes stepProg {
+      to {
+        width: 100%
+      }
+    }
+
+    .stage {
+      position: relative;
+      min-height: 430px;
+      border-radius: 32px;
+      padding: clamp(24px, 3vw, 40px);
+      background: radial-gradient(circle at 22% 18%, #4747F0 0%, #2B2BD6 48%, #1A1B7A 100%);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, .14);
+      box-shadow: 0 30px 70px -28px rgba(43, 43, 214, .65);
+      transition: background .45s ease, box-shadow .45s ease
+    }
+
+    .stage::before {
+      content: '';
+      position: absolute;
+      width: 300px;
+      height: 300px;
+      right: -90px;
+      top: -90px;
+      border-radius: 99px;
+      background: radial-gradient(circle, rgba(255, 176, 0, .28) 0%, transparent 70%);
+      pointer-events: none
+    }
+
+    .stage::after {
+      content: '';
+      position: absolute;
+      width: 240px;
+      height: 240px;
+      left: -80px;
+      bottom: -80px;
+      border-radius: 99px;
+      border: 1.5px solid rgba(255, 255, 255, .12);
+      pointer-events: none
+    }
+
+    .stage-inner {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      animation: stageFade .34s cubic-bezier(.22, 1, .36, 1)
+    }
+
+    @keyframes stageFade {
+      from {
+        opacity: 0;
+        transform: translateY(12px) scale(.98)
+      }
+      to {
+        opacity: 1;
+        transform: none
+      }
+    }
+
+    .mock-orb {
+      width: 84px;
+      height: 84px;
+      border-radius: 99px;
+      background: linear-gradient(135deg, #FFD666, #FFA600);
+      color: #10122B;
+      display: grid;
+      place-items: center;
+      margin: 0 auto 20px;
+      box-shadow: 0 0 0 12px rgba(255, 176, 0, .18), 0 18px 40px -10px rgba(0, 0, 0, .45)
+    }
+
+    .mock-orb svg.lucide {
+      width: 36px;
+      height: 36px
+    }
+
+    .mock-wave {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 5px;
+      height: 26px;
+      margin-bottom: 20px
+    }
+
+    .mock-wave i {
+      width: 4px;
+      border-radius: 99px;
+      background: #FFD666;
+      animation: waveBar 1.1s ease-in-out infinite
+    }
+
+    @keyframes waveBar {
+      0%, 100% { height: 8px; opacity: .55 }
+      50% { height: 24px; opacity: 1 }
+    }
+
+    .mock-bubble {
+      background: rgba(255, 255, 255, .14);
+      border: 1px solid rgba(255, 255, 255, .22);
+      backdrop-filter: blur(8px);
+      border-radius: 22px 22px 22px 6px;
+      padding: 18px 20px;
+      font: 600 1.08rem/1.45 Figtree, sans-serif;
+      color: #fff;
+      text-align: left
+    }
+
+    .mock-pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 18px
+    }
+
+    .mock-pills span {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, .14);
+      border: 1px solid rgba(255, 255, 255, .18)
+    }
+
+    .mock-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px
+    }
+
+    .mock-tag {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: #FFD666;
+      background: rgba(255, 176, 0, .18);
+      border: 1px solid rgba(255, 176, 0, .35);
+      padding: 5px 12px;
+      border-radius: 99px
+    }
+
+    .mock-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, .14);
+      border: 1px solid rgba(255, 255, 255, .2);
+      margin-top: 10px;
+      text-align: left
+    }
+
+    .mock-card b {
+      display: block;
+      font-size: .98rem;
+      line-height: 1.25
+    }
+
+    .mock-card small {
+      color: rgba(255, 255, 255, .78);
+      font-size: .8rem
+    }
+
+    .mock-amt {
+      font: 800 .88rem 'Bricolage Grotesque', sans-serif;
+      white-space: nowrap;
+      padding: 5px 11px;
+      border-radius: 99px;
+      background: #FFB000;
+      color: #10122B
+    }
+
+    .mock-field {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 13px 16px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, .14);
+      border: 1px solid rgba(255, 255, 255, .22);
+      margin-top: 10px;
+      font-size: .94rem
+    }
+
+    .mock-field span {
+      color: rgba(255, 255, 255, .76)
+    }
+
+    .mock-field b {
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px
+    }
+
+    .mock-ok {
+      display: inline-grid;
+      place-items: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 99px;
+      background: #34D399;
+      color: #052319;
+      font-size: 12px;
+      font-weight: 800
+    }
+
+    .mock-safe {
+      margin-top: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 14px;
+      border-radius: 14px;
+      background: rgba(16, 18, 43, .32);
+      border: 1px solid rgba(255, 255, 255, .14);
+      font-size: 12.5px;
+      color: #D1FAE5
+    }
+
+    .mock-tl {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 14px
+    }
+
+    .mock-trow {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 15px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, .09);
+      border: 1px solid rgba(255, 255, 255, .12);
+      text-align: left
+    }
+
+    .mock-trow.done {
+      background: rgba(16, 165, 116, .18);
+      border-color: rgba(52, 211, 153, .35)
+    }
+
+    .mock-trow.cur {
+      background: rgba(255, 176, 0, .18);
+      border-color: rgba(255, 176, 0, .45)
+    }
+
+    .mock-dot {
+      width: 26px;
+      height: 26px;
+      border-radius: 99px;
+      display: grid;
+      place-items: center;
+      flex: none;
+      font-size: 12px;
+      font-weight: 800;
+      background: rgba(255, 255, 255, .16)
+    }
+
+    .mock-trow.done .mock-dot {
+      background: #10A574;
+      color: #fff
+    }
+
+    .mock-trow.cur .mock-dot {
+      background: #FFB000;
+      color: #10122B
     }
 
     .row {
@@ -1433,34 +1819,35 @@
 
       .story {
         grid-template-columns: 1fr;
-        gap: 20px
+        gap: 16px
       }
 
       .stage {
-        position: sticky;
-        top: 10px;
-        height: 30vh;
-        min-height: 200px;
-        z-index: 2;
-        padding: 20px;
-        border-radius: 24px
-      }
-
-      .stage svg.lucide {
-        width: 46px;
-        height: 46px
-      }
-
-      .stage p {
-        font-size: 1.12rem
+        min-height: 310px;
+        padding: 22px 18px;
+        border-radius: 26px;
+        order: -1
       }
 
       .step {
-        min-height: 42vh
+        padding: 15px 16px;
+        border-radius: 18px;
+        opacity: 1
+      }
+
+      .step:hover,
+      .step.on {
+        transform: none
       }
 
       .step h3 {
-        font-size: 2rem
+        font-size: 1.2rem
+      }
+
+      .step-ico {
+        width: 42px;
+        height: 42px;
+        border-radius: 12px
       }
 
       .match {
@@ -1639,29 +2026,54 @@
   </div>
 
   <section class="wrap" id="how">
-    <h2>From a sentence to your bank account</h2>
-    <div class="story">
-      <div class="stage" id="stage"><i data-lucide="mic"></i>
-        <p>“Scholarship dikhao”</p>
+    <div class="story-head">
+      <h2>From a sentence to your bank account</h2>
+      <p class="story-sub">Tap any step to preview how JanSetu handles everything hands-free.</p>
+    </div>
+    <div class="story" id="story-wrap">
+      <div class="story-steps" role="tablist" aria-label="How JanSetu works">
+        <button type="button" class="step on" data-step="0" role="tab" aria-selected="true"
+          style="--sc:#4F5BFF;--sb:rgba(79,91,255,.16);--sg:rgba(43,43,214,.55)">
+          <span class="step-ico"><i data-lucide="mic"></i></span>
+          <span class="step-body">
+            <span class="step-top"><h3>Speak</h3><span class="step-num">01</span></span>
+            <p>Use Hindi, Hinglish, or English — naturally, the way you talk at home.</p>
+          </span>
+          <span class="step-bar"></span>
+        </button>
+
+        <button type="button" class="step" data-step="1" role="tab" aria-selected="false"
+          style="--sc:#E0346C;--sb:rgba(224,52,108,.16);--sg:rgba(224,52,108,.45)">
+          <span class="step-ico"><i data-lucide="search-check"></i></span>
+          <span class="step-body">
+            <span class="step-top"><h3>Find</h3><span class="step-num">02</span></span>
+            <p>Filters all 4,693 Central &amp; State schemes so only the ones for you stay on screen.</p>
+          </span>
+          <span class="step-bar"></span>
+        </button>
+
+        <button type="button" class="step" data-step="2" role="tab" aria-selected="false"
+          style="--sc:#10A574;--sb:rgba(16,165,116,.16);--sg:rgba(16,165,116,.45)">
+          <span class="step-ico"><i data-lucide="file-check-2"></i></span>
+          <span class="step-body">
+            <span class="step-top"><h3>Fill</h3><span class="step-num">03</span></span>
+            <p>Saathi types your details live. Nothing submits until you explicitly confirm.</p>
+          </span>
+          <span class="step-bar"></span>
+        </button>
+
+        <button type="button" class="step" data-step="3" role="tab" aria-selected="false"
+          style="--sc:#FFB000;--sb:rgba(255,176,0,.16);--sg:rgba(255,176,0,.38)">
+          <span class="step-ico"><i data-lucide="landmark"></i></span>
+          <span class="step-body">
+            <span class="step-top"><h3>Track</h3><span class="step-num">04</span></span>
+            <p>Follow verification, approval, and direct DBT bank transfer in real time.</p>
+          </span>
+          <span class="step-bar"></span>
+        </button>
       </div>
-      <div>
-        <div class="step on" data-i="mic" data-c="#2B2BD6" data-q="“Scholarship dikhao”">
-          <h3>Speak</h3>
-          <p>Use Hindi, Hinglish or English, the way you talk at home.</p>
-        </div>
-        <div class="step" data-i="search-check" data-c="#B0205A" data-q="Schemes filtered for your state and course">
-          <h3>Find</h3>
-          <p>Only the schemes that could apply to you stay on screen.</p>
-        </div>
-        <div class="step" data-i="file-check-2" data-c="#06704E" data-q="Form filled. Check it before you submit.">
-          <h3>Fill</h3>
-          <p>Saathi types your details. Nothing is sent until you confirm.</p>
-        </div>
-        <div class="step" data-i="landmark" data-c="#10122B" data-q="Track it until the money arrives">
-          <h3>Track</h3>
-          <p>Follow verification, approval and the bank transfer.</p>
-        </div>
-      </div>
+
+      <div class="stage" id="stage" aria-live="polite"></div>
     </div>
   </section>
 
@@ -2057,8 +2469,101 @@
     $('talk').onclick = () => { demo(); tryOpenVoqalize($('talk')); };
     $('again').onclick = () => { scrollTo(0, 0); demo(); tryOpenVoqalize($('again')); };
     demo();
-    const io = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; const d = e.target.dataset; document.querySelectorAll('.step').forEach(x => x.classList.toggle('on', x == e.target)); $('stage').style.background = d.c; $('stage').innerHTML = `<i data-lucide="${d.i}"></i><p>${d.q}</p>`; icons() }), { rootMargin: '-50% 0px -40% 0px' });
-    document.querySelectorAll('.step').forEach(x => io.observe(x));
+    const STORY_VIEWS = [
+      {
+        bg: 'radial-gradient(circle at 22% 18%, #4747F0 0%, #2B2BD6 48%, #1A1B7A 100%)',
+        shadow: '0 30px 70px -28px rgba(43,43,214,.68)',
+        html: `<div class="stage-inner" style="text-align:center">
+          <div class="mock-orb"><i data-lucide="mic"></i></div>
+          <div class="mock-wave" aria-hidden="true">
+            <i style="animation-delay:0s"></i><i style="animation-delay:.12s"></i><i style="animation-delay:.24s"></i>
+            <i style="animation-delay:.36s"></i><i style="animation-delay:.18s"></i><i style="animation-delay:.42s"></i><i style="animation-delay:.08s"></i>
+          </div>
+          <div class="mock-bubble">“Main 2nd year B.Tech student hoon UP se, mujhe scholarship chahiye.”</div>
+          <div class="mock-pills"><span>हिन्दी</span><span>Hinglish</span><span>English</span><span>60+ Languages</span></div>
+        </div>`
+      },
+      {
+        bg: 'radial-gradient(circle at 22% 18%, #DF3A74 0%, #B0205A 52%, #6E1038 100%)',
+        shadow: '0 30px 70px -28px rgba(224,52,108,.58)',
+        html: `<div class="stage-inner">
+          <div class="mock-head">
+            <span class="mock-tag">Live Match</span>
+            <span style="font-size:13px;font-weight:700;opacity:.92">4,693 → 3 Best Picks</span>
+          </div>
+          <div class="mock-card"><div><b>UP Post-Matric Scholarship</b><small>Uttar Pradesh · Students</small></div><span class="mock-amt">Fee Aid</span></div>
+          <div class="mock-card"><div><b>Pragati Scholarship (AICTE)</b><small>All India · Girls in Tech</small></div><span class="mock-amt">₹50,000/yr</span></div>
+          <div class="mock-card"><div><b>Central Sector Scholarship</b><small>All India · NSP Portal</small></div><span class="mock-amt">₹20,000/yr</span></div>
+        </div>`
+      },
+      {
+        bg: 'radial-gradient(circle at 22% 18%, #14B881 0%, #06704E 54%, #044631 100%)',
+        shadow: '0 30px 70px -28px rgba(16,165,116,.55)',
+        html: `<div class="stage-inner">
+          <div class="mock-head">
+            <span class="mock-tag" style="background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.28);color:#fff">Auto-Filling Live</span>
+            <span style="font-size:12px;font-weight:700;color:#A7F3D0">Step 3 of 4</span>
+          </div>
+          <div class="mock-field"><span>Full Name</span><b>Asha Verma <i class="mock-ok">✓</i></b></div>
+          <div class="mock-field"><span>State / UT</span><b>Uttar Pradesh <i class="mock-ok">✓</i></b></div>
+          <div class="mock-field"><span>Scheme</span><b>UP Post-Matric <i class="mock-ok">✓</i></b></div>
+          <div class="mock-safe"><i data-lucide="shield-check" style="width:16px;height:16px;flex:none"></i><span>Safety Gate: Nothing submits until you say yes.</span></div>
+        </div>`
+      },
+      {
+        bg: 'radial-gradient(circle at 22% 18%, #2E3282 0%, #171A4A 56%, #0D0F2B 100%)',
+        shadow: '0 30px 70px -28px rgba(255,176,0,.35)',
+        html: `<div class="stage-inner">
+          <div class="mock-head">
+            <span class="mock-tag">DBT Tracker</span>
+            <span style="font:700 12px monospace;color:#FFD666">JS-UP-2026-10482</span>
+          </div>
+          <div class="mock-tl">
+            <div class="mock-trow done"><span class="mock-dot">✓</span><div><b style="display:block;font-size:14px">Application Submitted</b><small style="opacity:.8">Saved &amp; receipt generated</small></div></div>
+            <div class="mock-trow done"><span class="mock-dot">✓</span><div><b style="display:block;font-size:14px">Document Verification</b><small style="opacity:.8">Income &amp; domicile verified</small></div></div>
+            <div class="mock-trow cur"><span class="mock-dot">3</span><div><b style="display:block;font-size:14px">Institute Approval</b><small style="opacity:.85">In review with nodal officer</small></div></div>
+            <div class="mock-trow"><span class="mock-dot">4</span><div><b style="display:block;font-size:14px">Direct Bank Transfer</b><small style="opacity:.7">PFMS Aadhaar-seeded DBT</small></div></div>
+          </div>
+        </div>`
+      }
+    ];
+    let storyIdx = 0;
+    let storyTimer = null;
+    const storyWrap = $('story-wrap');
+    const stageEl = $('stage');
+    const stepBtns = [...document.querySelectorAll('#how .step')];
+    function showStory(idx) {
+      storyIdx = (idx + STORY_VIEWS.length) % STORY_VIEWS.length;
+      const v = STORY_VIEWS[storyIdx];
+      stepBtns.forEach((b, i) => {
+        const active = i === storyIdx;
+        b.classList.toggle('on', active);
+        b.setAttribute('aria-selected', String(active));
+        // Restart CSS progress animation cleanly
+        const bar = b.querySelector('.step-bar');
+        if (bar && active) { const clone = bar.cloneNode(false); bar.replaceWith(clone); }
+      });
+      if (stageEl) {
+        stageEl.style.background = v.bg;
+        stageEl.style.boxShadow = v.shadow;
+        stageEl.innerHTML = v.html;
+        icons();
+      }
+    }
+    function startStoryLoop() {
+      clearInterval(storyTimer);
+      if (matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+      storyTimer = setInterval(() => {
+        if (storyWrap && !storyWrap.classList.contains('paused')) showStory(storyIdx + 1);
+      }, 4600);
+    }
+    stepBtns.forEach((b, i) => b.addEventListener('click', () => { showStory(i); startStoryLoop(); }));
+    if (storyWrap) {
+      storyWrap.addEventListener('pointerenter', () => storyWrap.classList.add('paused'));
+      storyWrap.addEventListener('pointerleave', () => storyWrap.classList.remove('paused'));
+    }
+    showStory(0);
+    startStoryLoop();
     icons();
   </script>
 </body>
