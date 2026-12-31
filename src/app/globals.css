@@ -1,0 +1,264 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --blue: #2b2bd6;
+  --gold: #ffb000;
+  --pink: #e0346c;
+  --green: #10a574;
+  --green-dark: #06704e;
+  --ink: #10122b;
+  --bg: #f5f6fd;
+  --card: #ffffff;
+  --mut: #53567a;
+  --line: rgba(16, 18, 43, 0.12);
+  --link: #2b2bd6;
+  --accent-text: #2b2bd6;
+  --badge-central-bg: #ececff;
+  --badge-central-fg: #2b2bd6;
+  --badge-state-bg: #fff5d6;
+  --badge-state-fg: #8f6000;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --ink: #eef0ff;
+    --bg: #0d0e22;
+    --card: #181a38;
+    --mut: #aaaed4;
+    --line: rgba(255, 255, 255, 0.12);
+    --link: #99a6ff;
+    --accent-text: #8fa0ff;
+    --badge-central-bg: rgba(43, 43, 214, 0.35);
+    --badge-central-fg: #c7ceff;
+    --badge-state-bg: rgba(255, 176, 0, 0.18);
+    --badge-state-fg: #ffd266;
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ink: #eef0ff;
+  --bg: #0d0e22;
+  --card: #181a38;
+  --mut: #aaaed4;
+  --line: rgba(255, 255, 255, 0.12);
+  --link: #99a6ff;
+  --accent-text: #8fa0ff;
+  --badge-central-bg: rgba(43, 43, 214, 0.35);
+  --badge-central-fg: #c7ceff;
+  --badge-state-bg: rgba(255, 176, 0, 0.18);
+  --badge-state-fg: #ffd266;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+  }
+
+  @media (max-width: 640px) {
+    input,
+    select,
+    textarea {
+      font-size: 16px !important;
+    }
+  }
+
+  @supports not selector(::-webkit-scrollbar) {
+    html {
+      scrollbar-width: thin;
+      scrollbar-color: rgba(139, 154, 255, 0.35) transparent;
+    }
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgba(139, 154, 255, 0.35);
+    border-radius: 9999px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, #2b2bd6, #ffb000);
+    border: 1px solid transparent;
+    background-clip: content-box;
+  }
+
+  ::-webkit-scrollbar-button {
+    display: none;
+    width: 0;
+    height: 0;
+  }
+
+  ::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    @apply font-sans antialiased selection:bg-[#FFB000]/35 selection:text-[#10122B];
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-bricolage), system-ui, sans-serif;
+    letter-spacing: -0.03em;
+  }
+}
+
+/* Signature JanSetu surface & control tokens matching JanSetu (2).html */
+.js-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  border-radius: 24px;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+.js-card:hover {
+  transform: translateY(-6px) rotate(-0.5deg);
+  border-color: rgba(255, 176, 0, 0.55);
+  box-shadow: 0 22px 44px -18px rgba(0, 0, 0, 0.45);
+}
+
+.js-panel {
+  background: var(--card);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  border-radius: 28px;
+}
+
+.js-input {
+  width: 100%;
+  border-radius: 14px;
+  border: 2px solid var(--line);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--ink);
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+.js-input:focus {
+  border-color: var(--blue);
+  outline: none;
+  background: rgba(43, 43, 214, 0.06);
+}
+.js-input option {
+  background: var(--card);
+  color: var(--ink);
+}
+
+.js-muted {
+  color: var(--mut);
+}
+
+.js-link {
+  color: var(--link);
+  font-weight: 600;
+}
+.js-link:hover {
+  text-decoration: underline;
+}
+
+.js-divider {
+  border-color: var(--line);
+}
+
+.js-chip {
+  background: var(--card);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  border-radius: 9999px;
+  transition: all 0.18s ease;
+}
+.js-chip:hover {
+  border-color: var(--gold);
+  transform: translateY(-1px);
+}
+.js-chip-active {
+  background: var(--ink);
+  color: var(--bg);
+  border-color: var(--ink);
+}
+
+.js-badge-central {
+  background: var(--badge-central-bg);
+  color: var(--badge-central-fg);
+}
+
+.js-badge-state {
+  background: var(--badge-state-bg);
+  color: var(--badge-state-fg);
+}
+
+.civic-accent-bar {
+  background: linear-gradient(90deg, #ffb000 0%, #e0346c 50%, #10a574 100%);
+}
+
+/* Scroll progress bar */
+.scroll-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 4px;
+  background: var(--pink);
+  z-index: 60;
+  pointer-events: none;
+  transition: width 80ms linear;
+}
+
+/* Voqalize spotlight / point highlight ring */
+.voqalize-spotlight {
+  position: relative;
+  z-index: 30;
+  border-color: #ffb000 !important;
+  outline: 3px solid #ffb000;
+  outline-offset: 4px;
+  border-radius: 1.25rem;
+  animation: voqalize-pulse 1.5s ease-in-out infinite;
+  transition: outline-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.voqalize-field-flash {
+  animation: field-flash 1.8s ease-out forwards;
+}
+
+.confetti-piece {
+  position: fixed;
+  top: -12px;
+  width: 9px;
+  height: 15px;
+  z-index: 70;
+  border-radius: 2px;
+  pointer-events: none;
+  animation: confetti-fall 2.2s ease-in forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .voqalize-spotlight,
+  .voqalize-field-flash,
+  .confetti-piece {
+    animation: none !important;
+  }
+  .js-card:hover {
+    transform: none;
+  }
+  html {
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,13 @@
+node_modules
+.next
+out
+.env.local
+.env*.local
+!.env.local.example
+brain/.env
+brain/.venv
+brain/__pycache__
+*.pyc
+*.tsbuildinfo
+next-env.d.ts
+.DS_Store

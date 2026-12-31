@@ -1,0 +1,2033 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>JanSetu — Bolo. Scheme mil jayegi.</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="shortcut icon" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/favicon.svg">
+  <meta name="theme-color" content="#2B2BD6">
+  <meta name="claude:search"
+    content="JanSetu is a prototype website for finding Indian government schemes by voice. Visitors watch a simulated conversation fill a form, scroll through a four step story and filter sample schemes. It has a bold ultramarine and marigold look.">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@400;500;600&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --blue: #2B2BD6;
+      --gold: #FFB000;
+      --pink: #E0346C;
+      --ink: #10122B;
+      --bg: #F5F6FD;
+      --card: #fff;
+      --mut: #53567A;
+      --line: #10122b1a;
+      --link: #2B2BD6;
+      box-sizing: border-box;
+      padding-top: env(safe-area-inset-top);
+      padding-bottom: env(safe-area-inset-bottom)
+    }
+
+    @media(prefers-color-scheme:dark) {
+      :root:not([data-theme=light]) {
+        color-scheme: dark;
+        --ink: #EEF0FF;
+        --bg: #0D0E22;
+        --card: #181A38;
+        --mut: #AAAED4;
+        --line: #ffffff1a;
+        --link: #8B9AFF
+      }
+    }
+
+    :root[data-theme=dark] {
+      color-scheme: dark;
+      --ink: #EEF0FF;
+      --bg: #0D0E22;
+      --card: #181A38;
+      --mut: #AAAED4;
+      --line: #ffffff1a;
+      --link: #8B9AFF
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip
+    }
+
+    @supports not selector(::-webkit-scrollbar) {
+      html {
+        scrollbar-width: thin;
+        scrollbar-color: #3a3f78 transparent
+      }
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px
+    }
+
+    ::-webkit-scrollbar-track {
+      background: transparent
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: rgba(139, 154, 255, .35);
+      border-radius: 99px;
+      border: 2px solid transparent;
+      background-clip: content-box
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: linear-gradient(180deg, #2B2BD6, #FFB000);
+      border: 1px solid transparent;
+      background-clip: content-box
+    }
+
+    ::-webkit-scrollbar-button {
+      display: none;
+      width: 0;
+      height: 0
+    }
+
+    ::-webkit-scrollbar-corner {
+      background: transparent
+    }
+
+    body {
+      font: 400 16px/1.6 Figtree, system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      overflow-x: clip
+    }
+
+    h1,
+    h2,
+    h3 {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      line-height: 1.02;
+      letter-spacing: -.03em
+    }
+
+    h2 {
+      font-size: clamp(2rem, 5vw, 3.4rem);
+      margin-bottom: 28px
+    }
+
+    svg.lucide {
+      width: 22px;
+      height: 22px;
+      flex: none
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      cursor: pointer;
+      border: 0;
+      transition: transform .15s
+    }
+
+    button:active {
+      transform: scale(.96)
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: 100%;
+      margin: 0;
+      padding: 0 clamp(24px, 4.5vw, 72px)
+    }
+
+    .hero {
+      background: var(--blue);
+      color: #fff;
+      position: relative;
+      overflow: hidden;
+      border-radius: 0 0 40px 40px;
+      padding: 22px 0 118px;
+      width: 100%
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      font-weight: 600;
+      width: 100%
+    }
+
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      margin-left: 28px;
+      font-size: 1.1rem;
+      transition: color .15s
+    }
+
+    nav a:hover {
+      color: var(--gold)
+    }
+
+    .logo {
+      display: flex;
+      gap: 11px;
+      align-items: center;
+      font: 800 1.9rem 'Bricolage Grotesque'
+    }
+
+    .logo svg.lucide {
+      width: 32px;
+      height: 32px
+    }
+
+    .split {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: clamp(32px, 5vw, 88px);
+      align-items: center;
+      margin-top: 58px;
+      position: relative;
+      z-index: 1;
+      width: 100%
+    }
+
+    h1 {
+      font-size: clamp(3.2rem, 7.2vw, 6.8rem);
+      font-weight: 800
+    }
+
+    .lead {
+      font-size: clamp(1.08rem, 1.4vw, 1.28rem);
+      max-width: 560px;
+      margin: 22px 0;
+      color: #e3e3ff
+    }
+
+    .mic {
+      display: inline-flex;
+      gap: 12px;
+      align-items: center;
+      background: var(--gold);
+      color: #10122B;
+      font-weight: 600;
+      border-radius: 99px;
+      padding: 18px 28px;
+      box-shadow: 0 0 0 0 #ffb00080;
+      animation: ring 2s infinite
+    }
+
+    @keyframes ring {
+      to {
+        box-shadow: 0 0 0 22px #ffb00000
+      }
+    }
+
+    .slip {
+      background: linear-gradient(180deg, #ffffff 0%, #f8f9ff 100%);
+      color: #10122B;
+      border-radius: 34px;
+      padding: 26px 26px 22px;
+      transform: rotate(2deg) translateZ(0);
+      backface-visibility: hidden;
+      will-change: transform;
+      -webkit-font-smoothing: antialiased;
+      outline: 1px solid transparent;
+      border: 0;
+      box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.14), 0 34px 68px -20px rgba(8, 9, 44, 0.6);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease
+    }
+
+    .slip:hover {
+      box-shadow: 0 0 0 7px rgba(255, 176, 0, 0.22), 0 38px 76px -20px rgba(8, 9, 44, 0.68)
+    }
+
+    .bubble {
+      background: linear-gradient(135deg, #eef0ff 0%, #e5e7ff 100%);
+      border: 1px solid rgba(43, 43, 214, 0.1);
+      border-radius: 22px 22px 22px 6px;
+      padding: 15px 18px;
+      min-height: 74px;
+      font-weight: 500;
+      line-height: 1.5;
+      color: #16183b;
+      margin-bottom: 6px
+    }
+
+    .f {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1.5px dashed #d8daf0;
+      padding: 13px 2px;
+      font-size: 0.96rem;
+      color: #4f5276
+    }
+
+    .f:last-child {
+      border-bottom: 0;
+      padding-bottom: 4px
+    }
+
+    .f b {
+      color: #067a55;
+      font-weight: 700;
+      text-align: right
+    }
+
+    .f b a {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 12px;
+      border-radius: 99px;
+      background: #e3f7ef;
+      color: #066e4d !important;
+      text-decoration: none !important;
+      font-size: 0.88rem;
+      transition: background 0.15s ease
+    }
+
+    .f b a:hover {
+      background: #c9f0e0
+    }
+
+    .arches {
+      position: absolute;
+      left: 0;
+      bottom: -2px;
+      width: 100%;
+      height: 110px;
+      fill: none;
+      stroke: var(--gold);
+      stroke-width: 3;
+      opacity: .7
+    }
+
+    .marq {
+      overflow: hidden;
+      white-space: nowrap;
+      padding: 22px 0;
+      font: 700 1.5rem 'Bricolage Grotesque';
+      color: var(--mut)
+    }
+
+    .marq div {
+      display: inline-block;
+      animation: m 48s linear infinite
+    }
+
+    .marq:hover div {
+      animation-play-state: paused
+    }
+
+    @keyframes m {
+      to {
+        transform: translateX(-50%)
+      }
+    }
+
+    section {
+      padding: 72px 0
+    }
+
+    .story {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(32px, 5vw, 76px);
+      width: 100%
+    }
+
+    .stage {
+      position: sticky;
+      top: 12vh;
+      height: 66vh;
+      border-radius: 32px;
+      display: grid;
+      place-content: center;
+      justify-items: center;
+      gap: 20px;
+      text-align: center;
+      padding: 36px;
+      background: var(--blue);
+      color: #fff;
+      transition: background .4s
+    }
+
+    .stage svg.lucide {
+      width: 96px;
+      height: 96px;
+      stroke-width: 1.4
+    }
+
+    .stage p {
+      font: 700 1.8rem/1.3 'Bricolage Grotesque';
+      max-width: 420px
+    }
+
+    .step {
+      min-height: 60vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      opacity: .3;
+      transition: opacity .3s
+    }
+
+    .step.on {
+      opacity: 1
+    }
+
+    .step h3 {
+      font-size: clamp(2.4rem, 4vw, 3.4rem);
+      margin-bottom: 10px
+    }
+
+    .step p {
+      color: var(--mut);
+      max-width: 480px;
+      font-size: 1.1rem
+    }
+
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 24px
+    }
+
+    .chip {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 99px;
+      padding: 10px 20px
+    }
+
+    .chip.on {
+      background: var(--ink);
+      color: var(--bg)
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 22px;
+      width: 100%
+    }
+
+    @media(max-width:1180px) {
+      .grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr))
+      }
+    }
+
+    @media(max-width:860px) {
+      .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr))
+      }
+    }
+
+    @media(max-width:560px) {
+      .grid {
+        grid-template-columns: 1fr
+      }
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 24px;
+      transition: transform .25s, border-color .2s, box-shadow .25s;
+      position: relative
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      border-color: #ffb00066;
+      box-shadow: 0 18px 36px -18px #2b2bd680
+    }
+
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px
+    }
+
+    .ico {
+      width: 62px;
+      height: 62px;
+      border-radius: 18px;
+      display: grid;
+      place-items: center;
+      background: #fff;
+      color: #10122B;
+      padding: 6px;
+      position: relative;
+      box-shadow: 0 8px 20px -8px #00000080;
+      border: 2px solid #ffb00055;
+      flex: none
+    }
+
+    .ico img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block
+    }
+
+    .ico-badge {
+      position: absolute;
+      right: -6px;
+      bottom: -6px;
+      width: 24px;
+      height: 24px;
+      border-radius: 99px;
+      display: grid;
+      place-items: center;
+      color: #10122B;
+      border: 2px solid var(--card);
+      box-shadow: 0 3px 8px #0006
+    }
+
+    .ico-badge svg.lucide {
+      width: 12px;
+      height: 12px;
+      stroke-width: 2.5
+    }
+
+    .auth-pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 99px;
+      background: rgba(255, 176, 0, .14);
+      color: #FFD266;
+      border: 1px solid rgba(255, 176, 0, .35);
+      white-space: nowrap
+    }
+
+    .card strong {
+      display: block;
+      font: 800 1.65rem 'Bricolage Grotesque';
+      margin: 8px 0
+    }
+
+    .card small {
+      color: var(--mut);
+      font-size: 14px
+    }
+
+    .go {
+      background: var(--blue);
+      color: #fff;
+      border-radius: 99px;
+      padding: 14px 28px;
+      font-weight: 700;
+      transition: background .15s, transform .15s
+    }
+
+    .go:hover {
+      background: #3B3BE6
+    }
+
+    .end {
+      background: radial-gradient(circle at 85% 20%, #ffd24d 0%, #FFB000 55%, #f29f00 100%);
+      color: #10122B;
+      border-radius: 36px;
+      padding: 72px 36px;
+      text-align: center;
+      margin: 28px 0 96px;
+      width: 100%;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 24px 60px -28px #ffb00099
+    }
+
+    #bar {
+      position: fixed;
+      top: env(safe-area-inset-top);
+      left: 0;
+      height: 4px;
+      width: 0;
+      background: var(--pink);
+      z-index: 20
+    }
+
+    .who {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px
+    }
+
+    .who button {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      background: #ECECFF;
+      color: #10122B;
+      border-radius: 99px;
+      padding: 8px 14px
+    }
+
+    .who button.on {
+      background: #2B2BD6;
+      color: #fff
+    }
+
+    .panel {
+      width: 100%;
+      max-width: 100%;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      padding: clamp(24px, 3vw, 40px)
+    }
+
+    .panel label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 14px
+    }
+
+    .panel input {
+      width: 100%;
+      height: 52px;
+      margin-top: 6px;
+      border-radius: 14px;
+      border: 2px solid var(--line);
+      background: transparent;
+      color: inherit;
+      font: inherit;
+      padding: 0 16px
+    }
+
+    .panel input:focus {
+      border-color: var(--blue);
+      outline: 0
+    }
+
+    .apply-wrap {
+      display: grid;
+      grid-template-columns: 1.45fr 0.85fr;
+      gap: 24px;
+      width: 100%;
+      align-items: stretch
+    }
+
+    @media(max-width:960px) {
+      .apply-wrap {
+        grid-template-columns: 1fr
+      }
+    }
+
+    .apply-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 30px;
+      padding: clamp(26px, 3.2vw, 42px);
+      box-shadow: 0 24px 60px -30px #0008
+    }
+
+    .apply-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: #FFB000;
+      background: #ffb0001f;
+      border: 1px solid #ffb0004d;
+      border-radius: 99px;
+      padding: 6px 14px;
+      margin-bottom: 18px
+    }
+
+    .apply-fields {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-bottom: 22px
+    }
+
+    @media(max-width:860px) {
+      .apply-fields {
+        grid-template-columns: 1fr
+      }
+    }
+
+    .apply-card label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--mut);
+      letter-spacing: .01em
+    }
+
+    .apply-card input {
+      width: 100%;
+      height: 54px;
+      margin-top: 8px;
+      border-radius: 16px;
+      border: 2px solid var(--line);
+      background: rgba(255, 255, 255, .04);
+      color: var(--ink);
+      font: 500 15px Figtree, system-ui, sans-serif;
+      padding: 0 16px;
+      transition: border-color .2s, box-shadow .2s, background .2s
+    }
+
+    .apply-card input::placeholder {
+      color: var(--mut);
+      opacity: .65
+    }
+
+    .apply-card input:focus {
+      border-color: #2B2BD6;
+      box-shadow: 0 0 0 4px #2b2bd633;
+      background: rgba(43, 43, 214, .06);
+      outline: 0
+    }
+
+    .apply-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center
+    }
+
+    .btn-saathi {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--gold);
+      color: #10122B;
+      font-weight: 700;
+      border-radius: 99px;
+      padding: 14px 24px;
+      box-shadow: 0 10px 24px -10px #ffb00080
+    }
+
+    .btn-saathi:hover {
+      background: #ffbc26
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: transparent;
+      border: 1px solid var(--line);
+      color: var(--ink);
+      font-weight: 600;
+      font-size: 14px;
+      text-decoration: none;
+      border-radius: 99px;
+      padding: 13px 20px;
+      transition: border-color .2s, background .2s
+    }
+
+    .btn-ghost:hover {
+      border-color: #FFB000;
+      background: #ffffff0d
+    }
+
+    .go {
+      background: var(--blue);
+      color: #fff;
+      border-radius: 99px;
+      padding: 14px 28px;
+      font-weight: 700;
+      transition: background .15s, transform .15s
+    }
+
+    .go:hover {
+      background: #3B3BE6
+    }
+
+    .track {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-top: 30px;
+      padding-top: 24px;
+      border-top: 2px dashed var(--line)
+    }
+
+    @media(max-width:640px) {
+      .track {
+        grid-template-columns: repeat(2, 1fr)
+      }
+    }
+
+    .tstep {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      border-top: 4px solid var(--line);
+      padding-top: 12px;
+      color: var(--mut);
+      font-size: 13px;
+      transition: all .3s
+    }
+
+    .tstep b {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      color: var(--ink)
+    }
+
+    .tstep .tnum {
+      display: inline-grid;
+      place-items: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 99px;
+      font-size: 11px;
+      font-weight: 800;
+      background: var(--line);
+      color: var(--ink)
+    }
+
+    .tstep.done {
+      border-color: #10a574;
+      color: #5eead4
+    }
+
+    .tstep.done .tnum {
+      background: #10a574;
+      color: #fff
+    }
+
+    .apply-side {
+      background: linear-gradient(155deg, #2B2BD6 0%, #1B1B9B 100%);
+      color: #fff;
+      border-radius: 30px;
+      padding: clamp(24px, 3vw, 36px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid #ffffff1f;
+      box-shadow: 0 24px 60px -30px #2b2bd699
+    }
+
+    .apply-side::before {
+      content: '';
+      position: absolute;
+      top: -70px;
+      right: -70px;
+      width: 220px;
+      height: 220px;
+      border-radius: 99px;
+      background: #ffb00028;
+      filter: blur(2px);
+      pointer-events: none
+    }
+
+    .receipt-box {
+      background: #ffffff14;
+      backdrop-filter: blur(6px);
+      border: 1px solid #ffffff24;
+      border-radius: 20px;
+      padding: 18px;
+      position: relative;
+      z-index: 1
+    }
+
+    .receipt-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 0;
+      border-bottom: 1px dashed #ffffff26;
+      font-size: 14px
+    }
+
+    .receipt-row:last-child {
+      border-bottom: 0;
+      padding-bottom: 0
+    }
+
+    .receipt-row span {
+      color: #c9ccff
+    }
+
+    .receipt-row b {
+      color: #FFB000;
+      text-align: right;
+      font-weight: 700;
+      max-width: 65%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap
+    }
+
+    .trust-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 14px;
+      color: #e6e8ff;
+      position: relative;
+      z-index: 1
+    }
+
+    .trust-list li {
+      display: flex;
+      align-items: center;
+      gap: 10px
+    }
+
+    .trust-dot {
+      display: inline-grid;
+      place-items: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 99px;
+      background: #10a57433;
+      color: #5eead4;
+      font-weight: 800;
+      font-size: 12px;
+      flex: none
+    }
+
+    .end {
+      background: radial-gradient(circle at 85% 20%, #ffd24d 0%, #FFB000 55%, #f29f00 100%);
+      color: #10122B;
+      border-radius: 36px;
+      padding: 72px 36px;
+      text-align: center;
+      margin: 28px 0 96px;
+      width: 100%;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 24px 60px -28px #ffb00099
+    }
+
+    .end::before,
+    .end::after {
+      content: '';
+      position: absolute;
+      border: 2px solid #10122b1a;
+      border-radius: 99px;
+      pointer-events: none
+    }
+
+    .end::before {
+      width: 340px;
+      height: 340px;
+      top: -150px;
+      left: -110px
+    }
+
+    .end::after {
+      width: 280px;
+      height: 280px;
+      bottom: -140px;
+      right: -90px
+    }
+
+    .end>* {
+      position: relative;
+      z-index: 1
+    }
+
+    .end-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+      margin-top: 26px
+    }
+
+    .end .end-primary {
+      background: #10122B;
+      color: #fff;
+      border-radius: 99px;
+      padding: 16px 32px;
+      font-weight: 700;
+      margin-top: 0;
+      transition: transform .15s
+    }
+
+    .end .end-primary:hover {
+      transform: translateY(-2px)
+    }
+
+    .end .end-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #ffffffb3;
+      color: #10122B;
+      text-decoration: none;
+      border-radius: 99px;
+      padding: 16px 28px;
+      font-weight: 700;
+      transition: background .15s, transform .15s
+    }
+
+    .end .end-secondary:hover {
+      background: #fff;
+      transform: translateY(-2px)
+    }
+
+    dialog {
+      margin: auto;
+      width: min(440px, 92%);
+      border: 0;
+      border-radius: 24px;
+      padding: 28px;
+      background: var(--card);
+      color: var(--ink)
+    }
+
+    dialog::backdrop {
+      background: #000a
+    }
+
+    .match {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      width: 100%
+    }
+
+    .res {
+      background: var(--blue);
+      color: #fff;
+      border-radius: 28px;
+      padding: clamp(24px, 3vw, 40px)
+    }
+
+    .res b {
+      display: block;
+      font: 800 5rem/1 'Bricolage Grotesque';
+      color: var(--gold)
+    }
+
+    .res li {
+      list-style: none;
+      background: #ffffff1f;
+      border-radius: 14px;
+      padding: 12px 16px;
+      margin-top: 8px;
+      animation: pop .35s
+    }
+
+    @keyframes pop {
+      from {
+        transform: scale(.85);
+        opacity: 0
+      }
+    }
+
+    .panel input[type=range] {
+      accent-color: var(--pink);
+      border: 0;
+      padding: 0
+    }
+
+    .panel input[type=checkbox] {
+      width: 20px;
+      height: 20px;
+      vertical-align: middle;
+      margin-right: 8px
+    }
+
+    .hear {
+      margin-top: 14px;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      background: none;
+      font-weight: 600
+    }
+
+    .cacts {
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 2px dashed var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap
+    }
+
+    .cacts .hear {
+      margin-top: 0
+    }
+
+    .clinks {
+      display: flex;
+      gap: 8px;
+      align-items: center
+    }
+
+    .clink {
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      border-radius: 99px;
+      padding: 7px 14px;
+      background: var(--blue);
+      color: #fff;
+      transition: opacity .15s
+    }
+
+    .clink:hover {
+      opacity: .88
+    }
+
+    .clink.alt {
+      background: var(--bg);
+      color: var(--ink);
+      border: 1px solid var(--line)
+    }
+
+    .res li a {
+      color: #fff;
+      text-decoration: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px
+    }
+
+    .res li a>span:first-child {
+      flex: 1;
+      min-width: 0;
+      font-weight: 600;
+      font-size: 14px;
+      line-height: 1.35;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden
+    }
+
+    .res li a>span:last-child {
+      flex: none;
+      white-space: nowrap;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.16);
+      color: #FFD266
+    }
+
+    .res li a:hover {
+      text-decoration: none
+    }
+
+    .res li a:hover>span:first-child {
+      text-decoration: underline
+    }
+
+    .inline-link {
+      color: var(--link);
+      font-weight: 600;
+      text-decoration: none
+    }
+
+    .inline-link:hover {
+      text-decoration: underline
+    }
+
+    .cf {
+      position: fixed;
+      top: -12px;
+      width: 9px;
+      height: 15px;
+      z-index: 30;
+      animation: fall 2.2s ease-in forwards
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(105vh) rotate(720deg)
+      }
+    }
+
+    .mob-toggle {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, .16);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, .25)
+    }
+
+    .mob-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(13, 14, 34, 0.34);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.28s ease;
+      z-index: 998
+    }
+
+    .mob-backdrop.open {
+      opacity: 1;
+      pointer-events: auto
+    }
+
+    .mob-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(300px, 82vw);
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      padding: 20px 22px 92px;
+      border-radius: 28px 0 0 28px;
+      background: linear-gradient(165deg, rgba(43, 43, 214, 0.78) 0%, rgba(22, 24, 118, 0.74) 100%);
+      backdrop-filter: blur(26px) saturate(160%);
+      -webkit-backdrop-filter: blur(26px) saturate(160%);
+      border-left: 1px solid rgba(255, 255, 255, 0.24);
+      box-shadow: -18px 0 50px rgba(10, 12, 48, 0.42);
+      transform: translateX(104%);
+      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 999;
+      overflow-y: auto
+    }
+
+    .mob-drawer.open {
+      transform: translateX(0)
+    }
+
+    .mob-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 4px 0 20px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.16)
+    }
+
+    .mob-brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font: 800 1.4rem 'Bricolage Grotesque', sans-serif;
+      color: #fff
+    }
+
+    .mob-brand-ico {
+      width: 34px;
+      height: 34px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.16);
+      color: #FFB000;
+      display: grid;
+      place-items: center
+    }
+
+    .mob-brand-ico svg.lucide {
+      width: 20px;
+      height: 20px
+    }
+
+    .mob-close {
+      width: 38px;
+      height: 38px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      transition: background 0.15s ease
+    }
+
+    .mob-close:hover,
+    .mob-close:active {
+      background: rgba(255, 255, 255, 0.26)
+    }
+
+    .mob-links {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      flex: 1;
+      padding-top: 4px
+    }
+
+    .mob-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      color: rgba(255, 255, 255, 0.94);
+      text-decoration: none;
+      font: 700 1.18rem 'Bricolage Grotesque', sans-serif;
+      letter-spacing: -0.02em;
+      padding: 13px 14px;
+      border-radius: 16px;
+      margin-left: 0 !important;
+      background: transparent;
+      border: 0;
+      transition: background 0.18s ease, color 0.18s ease, transform 0.18s ease
+    }
+
+    .mob-item:hover,
+    .mob-item:active {
+      background: rgba(255, 255, 255, 0.14);
+      color: #FFB000;
+      transform: translateX(3px)
+    }
+
+    .mob-pill {
+      font: 700 11px Figtree, sans-serif;
+      padding: 3px 9px;
+      border-radius: 99px;
+      background: rgba(255, 176, 0, 0.22);
+      color: #FFE082;
+      letter-spacing: 0
+    }
+
+    .mob-bottom {
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14)
+    }
+
+    .mob-cta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 14px 20px;
+      border-radius: 99px;
+      background: #FFB000;
+      color: #10122B;
+      font: 700 15px Figtree, sans-serif;
+      text-decoration: none;
+      box-shadow: 0 12px 28px -10px rgba(255, 176, 0, 0.55);
+      transition: transform 0.15s ease, background 0.15s ease
+    }
+
+    .mob-cta:active {
+      transform: scale(0.97);
+      background: #FFBC26
+    }
+
+    .mob-cta svg.lucide {
+      width: 18px;
+      height: 18px
+    }
+
+    .mob-foot {
+      text-align: center;
+      font-size: 11.5px;
+      color: rgba(255, 255, 255, 0.68);
+      padding-top: 12px
+    }
+
+    @media(max-width:860px) {
+      .wrap {
+        padding: 0 18px
+      }
+
+      .hero {
+        border-radius: 0 0 28px 28px;
+        padding: 16px 0 74px
+      }
+
+      .arches {
+        height: 58px
+      }
+
+      nav .nav-links {
+        display: none
+      }
+
+      .mob-toggle {
+        display: inline-flex
+      }
+
+      .logo {
+        font-size: 1.55rem
+      }
+
+      .logo svg.lucide {
+        width: 28px;
+        height: 28px
+      }
+
+      .split {
+        grid-template-columns: 1fr;
+        gap: 28px;
+        margin-top: 34px
+      }
+
+      h1 {
+        font-size: clamp(2.55rem, 11vw, 3.6rem)
+      }
+
+      .lead {
+        font-size: 1rem;
+        margin: 16px 0 20px
+      }
+
+      .mic {
+        width: 100%;
+        justify-content: center;
+        padding: 16px 24px
+      }
+
+      .slip {
+        transform: rotate(1.5deg) translateZ(0);
+        margin: 0 6px;
+        padding: 18px 18px 16px;
+        border-radius: 28px
+      }
+
+      .marq {
+        font-size: 1.1rem;
+        padding: 16px 0
+      }
+
+      section {
+        padding: 48px 0
+      }
+
+      h2 {
+        font-size: clamp(1.75rem, 7.2vw, 2.4rem);
+        margin-bottom: 20px
+      }
+
+      .story {
+        grid-template-columns: 1fr;
+        gap: 20px
+      }
+
+      .stage {
+        position: sticky;
+        top: 10px;
+        height: 30vh;
+        min-height: 200px;
+        z-index: 2;
+        padding: 20px;
+        border-radius: 24px
+      }
+
+      .stage svg.lucide {
+        width: 46px;
+        height: 46px
+      }
+
+      .stage p {
+        font-size: 1.12rem
+      }
+
+      .step {
+        min-height: 42vh
+      }
+
+      .step h3 {
+        font-size: 2rem
+      }
+
+      .match {
+        grid-template-columns: 1fr;
+        gap: 16px
+      }
+
+      .res b {
+        font-size: 3.4rem
+      }
+
+      .res li {
+        padding: 13px 14px;
+        border-radius: 16px
+      }
+
+      .res li a {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px
+      }
+
+      #match-all-link {
+        width: 100%;
+        justify-content: center;
+        padding: 13px 18px !important
+      }
+
+      #match {
+        padding-bottom: 52px
+      }
+
+      .row {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        padding-bottom: 6px;
+        margin-bottom: 18px;
+        -webkit-overflow-scrolling: touch
+      }
+
+      .row::-webkit-scrollbar {
+        display: none
+      }
+
+      .row .chip {
+        flex: none;
+        white-space: nowrap;
+        padding: 10px 18px;
+        min-height: 42px
+      }
+
+      .panel input,
+      .apply-card input {
+        font-size: 16px !important
+      }
+
+      .apply-card,
+      .apply-side,
+      .panel {
+        border-radius: 24px;
+        padding: 22px 18px
+      }
+
+      .apply-actions {
+        flex-direction: column;
+        align-items: stretch
+      }
+
+      .apply-actions>* {
+        width: 100%;
+        justify-content: center;
+        min-height: 48px
+      }
+
+      .cacts {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px
+      }
+
+      .clinks {
+        width: 100%;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px
+      }
+
+      .clink {
+        text-align: center;
+        padding: 10px 12px;
+        min-height: 40px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center
+      }
+
+      .end {
+        padding: 46px 20px;
+        border-radius: 28px;
+        margin: 20px 0 112px
+      }
+
+      .end-btns {
+        flex-direction: column
+      }
+
+      .end .end-primary,
+      .end .end-secondary {
+        width: 100%;
+        justify-content: center;
+        min-height: 48px
+      }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+      * {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div id="bar"></div>
+  <div class="mob-backdrop" id="mob-backdrop"></div>
+  <aside class="mob-drawer" id="mob-menu" aria-label="Mobile navigation" aria-hidden="true">
+    <div class="mob-head">
+      <span class="mob-brand"><span class="mob-brand-ico"><i data-lucide="audio-waveform"></i></span>JanSetu</span>
+      <button type="button" class="mob-close" id="mob-close" aria-label="Close menu"><i data-lucide="x"></i></button>
+    </div>
+    <div class="mob-links">
+      <a href="#how" class="mob-item"><span>How it works</span></a>
+      <a href="#schemes" class="mob-item"><span>Featured Schemes</span></a>
+      <a href="/schemes" class="mob-item"><span>All India</span><span class="mob-pill">4,693</span></a>
+      <a href="#apply" class="mob-item"><span>Quick Apply</span></a>
+      <a href="/status" class="mob-item"><span>Track Status</span></a>
+    </div>
+    <div class="mob-bottom">
+      <a href="/voice" class="mob-cta"><i data-lucide="mic"></i><span>Voice Brain (Live)</span></a>
+      <div class="mob-foot">English · हिन्दी · Hinglish · 60+</div>
+    </div>
+  </aside>
+  <header class="hero">
+    <div class="wrap">
+      <nav>
+        <span class="logo"><i data-lucide="audio-waveform"></i>JanSetu</span>
+        <span class="nav-links"><a href="#how">How it works</a><a href="#schemes">Schemes</a><a href="/schemes">All
+            India</a><a href="#apply">Apply</a><a href="/status">Status</a><a href="/voice">Voice Brain</a></span>
+        <button type="button" class="mob-toggle" id="mob-btn" aria-label="Open menu" aria-expanded="false"><i
+            data-lucide="menu"></i></button>
+      </nav>
+      <div class="split">
+        <div>
+          <h1>Bolo.<br>Scheme mil jayegi.</h1>
+          <p class="lead">Just say who you are. JanSetu finds government schemes, explains the documents and fills the
+            form while you watch.</p>
+          <button class="mic" id="talk"><i data-lucide="mic"></i>Talk to Saathi</button>
+        </div>
+        <div class="slip">
+          <div class="who" id="who"></div>
+          <div class="bubble" id="say" aria-live="polite">“Main B.Tech student hoon, UP se. Scholarship chahiye.”</div>
+          <div class="f">State<b id="f1">—</b></div>
+          <div class="f">Profile<b id="f2">—</b></div>
+          <div class="f">Best match<b id="f3">—</b></div>
+        </div>
+      </div>
+    </div>
+    <svg class="arches" viewBox="0 0 1200 110" preserveAspectRatio="none">
+      <path d="M0 110Q150-20 300 110Q450-20 600 110Q750-20 900 110Q1050-20 1200 110M0 108H1200" />
+    </svg>
+  </header>
+  <div class="marq" aria-hidden="true">
+    <div id="mq"></div>
+  </div>
+
+  <section class="wrap" id="how">
+    <h2>From a sentence to your bank account</h2>
+    <div class="story">
+      <div class="stage" id="stage"><i data-lucide="mic"></i>
+        <p>“Scholarship dikhao”</p>
+      </div>
+      <div>
+        <div class="step on" data-i="mic" data-c="#2B2BD6" data-q="“Scholarship dikhao”">
+          <h3>Speak</h3>
+          <p>Use Hindi, Hinglish or English, the way you talk at home.</p>
+        </div>
+        <div class="step" data-i="search-check" data-c="#B0205A" data-q="Schemes filtered for your state and course">
+          <h3>Find</h3>
+          <p>Only the schemes that could apply to you stay on screen.</p>
+        </div>
+        <div class="step" data-i="file-check-2" data-c="#06704E" data-q="Form filled. Check it before you submit.">
+          <h3>Fill</h3>
+          <p>Saathi types your details. Nothing is sent until you confirm.</p>
+        </div>
+        <div class="step" data-i="landmark" data-c="#10122B" data-q="Track it until the money arrives">
+          <h3>Track</h3>
+          <p>Follow verification, approval and the bank transfer.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" id="match">
+    <h2>See what may fit you</h2>
+    <div class="match">
+      <div class="panel"><label>Age: <span id="av">20</span><input type="range" id="age" min="16" max="90"
+            value="20"></label><label><input type="checkbox" id="stu" checked>I am a student</label><label><input
+            type="checkbox" id="far">My family farms its own land</label><label><input type="checkbox" id="hou">We don't
+          own a pucca house</label><label><input type="checkbox" id="fem">I am a woman / girl</label></div>
+      <div class="res" aria-live="polite"><b id="cnt">…</b><span id="cnt-lbl">live matching schemes from 4,693+
+          database</span>
+        <ul id="ml"></ul>
+        <div style="margin-top:14px"><a id="match-all-link" href="/schemes"
+            style="display:inline-flex;align-items:center;gap:8px;background:#FFB000;color:#10122B;font-weight:700;text-decoration:none;border-radius:99px;padding:10px 18px;font-size:14px">View
+            all matches in Explorer →</a></div>
+      </div>
+    </div>
+  </section>
+  <section class="wrap" id="schemes">
+    <h2>Schemes for every stage of life</h2>
+    <div class="row" id="filters"></div>
+    <div class="grid" id="list"></div>
+    <p id="grid-meta" style="margin-top:18px;color:var(--mut)"><span id="scount">4,693</span> active Central &amp; State
+      schemes across <strong>all 28 States &amp; 8 UTs</strong>. <a id="see-cat-link" class="inline-link"
+        href="/schemes">Open full all-India explorer →</a> · <a class="inline-link"
+        href="https://www.myscheme.gov.in/search" target="_blank" rel="noopener noreferrer">Official myScheme.gov.in
+        ↗</a></p>
+  </section>
+  <section class="wrap" id="apply" style="padding-bottom:28px">
+    <h2>Apply in under a minute</h2>
+    <div class="apply-wrap">
+      <form class="apply-card" id="form">
+        <div class="apply-eyebrow"><i data-lucide="sparkles" style="width:14px;height:14px"></i> Instant Draft · Zero
+          Sign-In</div>
+        <div class="apply-fields">
+          <label>Full name<input id="n" placeholder="e.g., Priya Verma" autocomplete="name" required></label>
+          <label>State / UT<input id="st" list="dl-states" placeholder="e.g., Uttar Pradesh" required></label>
+          <label>Scheme<input id="sc" list="dl-schemes" placeholder="e.g., UP Post-Matric" required></label>
+        </div>
+        <datalist id="dl-states">
+          <option value="Uttar Pradesh"></option>
+          <option value="Maharashtra"></option>
+          <option value="Bihar"></option>
+          <option value="Delhi"></option>
+          <option value="Gujarat"></option>
+          <option value="Karnataka"></option>
+          <option value="Tamil Nadu"></option>
+          <option value="Telangana"></option>
+          <option value="Andhra Pradesh"></option>
+          <option value="Kerala"></option>
+          <option value="Rajasthan"></option>
+          <option value="Madhya Pradesh"></option>
+          <option value="West Bengal"></option>
+          <option value="Odisha"></option>
+          <option value="Punjab"></option>
+          <option value="Haryana"></option>
+          <option value="Jharkhand"></option>
+          <option value="Chhattisgarh"></option>
+          <option value="Assam"></option>
+          <option value="Uttarakhand"></option>
+          <option value="Himachal Pradesh"></option>
+          <option value="Jammu and Kashmir"></option>
+          <option value="Ladakh"></option>
+          <option value="Goa"></option>
+          <option value="Chandigarh"></option>
+          <option value="Puducherry"></option>
+        </datalist>
+        <datalist id="dl-schemes">
+          <option value="UP Post-Matric Scholarship"></option>
+          <option value="Central Sector Scholarship"></option>
+          <option value="Pragati Scholarship (AICTE)"></option>
+          <option value="NMMS Scholarship"></option>
+          <option value="PM-KISAN"></option>
+          <option value="Ayushman Bharat PM-JAY"></option>
+          <option value="PM Awas Yojana"></option>
+          <option value="PM Surya Ghar"></option>
+          <option value="Sukanya Samriddhi Yojana"></option>
+          <option value="PM Mudra Yojana"></option>
+          <option value="PM Vishwakarma Yojana"></option>
+          <option value="Stand-Up India Scheme"></option>
+        </datalist>
+        <div class="apply-actions">
+          <button type="button" class="btn-saathi" id="auto"><i data-lucide="sparkles"
+              style="width:17px;height:17px"></i>Let Saathi fill it</button>
+          <button class="go" id="review-btn">Review application →</button>
+          <a class="btn-ghost" href="/apply/up-post-matric-scholarship">Full 4-step wizard →</a>
+        </div>
+        <div class="track" id="track">
+          <div class="tstep"><b><span class="tnum">1</span>Submitted</b><span>Draft saved</span></div>
+          <div class="tstep"><b><span class="tnum">2</span>Verification</b><span>Docs checked</span></div>
+          <div class="tstep"><b><span class="tnum">3</span>Approval</b><span>Nodal officer</span></div>
+          <div class="tstep"><b><span class="tnum">4</span>Money sent</b><span>PFMS DBT</span></div>
+        </div>
+        <p id="done" role="status" style="margin-top:16px"></p>
+      </form>
+
+      <aside class="apply-side" aria-label="Live draft preview">
+        <div>
+          <p style="font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#FFB000">Live
+            Draft Preview</p>
+          <h3 style="font-size:1.85rem;margin-top:6px;line-height:1.1">Your slip updates as you type</h3>
+          <div class="receipt-box" style="margin-top:18px">
+            <div class="receipt-row"><span>Applicant</span><b id="pv-n">Waiting…</b></div>
+            <div class="receipt-row"><span>State / UT</span><b id="pv-st">—</b></div>
+            <div class="receipt-row"><span>Scheme</span><b id="pv-sc">—</b></div>
+          </div>
+        </div>
+        <ul class="trust-list">
+          <li><span class="trust-dot">✓</span>Saved locally in your browser</li>
+          <li><span class="trust-dot">✓</span>Never submits without confirmation</li>
+          <li><span class="trust-dot">✓</span>Generates Reference ID for tracking</li>
+        </ul>
+        <a href="/status"
+          style="display:inline-flex;align-items:center;justify-content:center;gap:8px;background:#fff;color:#10122B;font-weight:700;text-decoration:none;border-radius:99px;padding:13px 20px;font-size:14px;position:relative;z-index:1">Open
+          Status Tracker →</a>
+      </aside>
+    </div>
+  </section>
+  <dialog id="dlg">
+    <h3>Check before you submit</h3>
+    <p id="sum" style="margin:16px 0;white-space:pre-line"></p><button class="go" id="yes">Submit application</button>
+    <button class="chip" id="no">Edit details</button>
+  </dialog>
+  <div class="wrap">
+    <div class="end">
+      <h2>Aapka haq, aapki bhasha.</h2>
+      <p style="font-size:1.1rem;font-weight:500">Start with one sentence about yourself — in Hindi, Hinglish, or
+        English.</p>
+      <div class="end-btns"><button class="end-primary" id="again">Try the voice demo</button><a class="end-secondary"
+          href="/schemes">Explore 4,693 schemes →</a></div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <script>
+    const $ = i => document.getElementById(i), icons = () => window.lucide && lucide.createIcons();
+    const S = [
+      ["Students", "graduation-cap", "#FFB000", "UP Post-Matric Scholarship", "Fee support", "up-post-matric-scholarship", "/logos/up-seal.svg", "Govt. of UP"],
+      ["Students", "book-open", "#9DB4FF", "Central Sector Scholarship", "Yearly aid", "nsp-central-sector", "/logos/nsp-logo.svg", "NSP · GoI"],
+      ["Students", "graduation-cap", "#FFE082", "Pragati Scholarship (AICTE)", "₹50,000 / year", "pragati-scholarship-girls", "/logos/aicte.png", "AICTE"],
+      ["Students", "book-open", "#B7E4C7", "NMMS Scholarship", "₹12,000 / year", "nmms-scholarship", "/logos/emblem-india.svg", "MoE · GoI"],
+      ["Students", "book-open", "#C7CEFF", "UP Abhyudaya Coaching", "Free IAS/JEE/NEET", "up-mukhyamantri-abhyudaya", "/logos/up-seal.svg", "Govt. of UP"],
+      ["Farmers", "sprout", "#7FE0B0", "PM-KISAN", "₹6,000 a year", "pm-kisan-samman-nidhi", "/logos/emblem-india.svg", "MoA · GoI"],
+      ["Health", "heart-pulse", "#FF9DBB", "Ayushman Bharat PM-JAY", "₹5 lakh cover", "ayushman-bharat-pmjay", "/logos/pmjay.png", "NHA · PM-JAY"],
+      ["Homes", "house", "#FFC78A", "PM Awas Yojana", "₹1.2L – ₹2.5L aid", "pm-awas-yojana", "/logos/pmay.png", "MoHUA · PMAY"],
+      ["Women", "baby", "#D7B3FF", "Sukanya Samriddhi Yojana", "8.2% p.a. tax-free", "sukanya-samriddhi-yojana", "/logos/emblem-india.svg", "MoF · GoI"],
+      ["Women", "baby", "#FBCFE8", "UP Kanya Sumangala Yojana", "₹25,000 (6 stages)", "up-kanya-sumangala-yojana", "/logos/up-seal.svg", "Govt. of UP"],
+      ["Finance", "wallet", "#BAE6FD", "Stand-Up India Scheme", "₹10L – ₹1Cr loan", "stand-up-india", "/logos/emblem-india.svg", "DFS · GoI"],
+      ["Finance", "wallet", "#BFDBFE", "PM Mudra Yojana", "Up to ₹20L loan", "pm-mudra-yojana", "/logos/pm-mudra.svg", "PMMY · GoI"],
+      ["Finance", "hammer", "#FDE68A", "PM Vishwakarma Yojana", "₹15K kit + ₹3L loan", "pm-vishwakarma", "/logos/pm-vishwakarma.svg", "MoMSME · GoI"],
+      ["Pension", "users", "#DDD6FE", "Old Age Pension (IGNOAPS)", "Monthly pension", "ignoaps-old-age-pension", "/logos/emblem-india.svg", "MoRD · GoI"]
+    ];
+    function pickSchemeLogo(name, stateLabel) {
+      const hay = (String(name || '') + ' ' + String(stateLabel || '')).toLowerCase();
+      if (hay.includes('aicte')) return ['/logos/aicte.png', 'AICTE'];
+      if (hay.includes('ayushman') || hay.includes('pm-jay') || hay.includes('pmjay')) return ['/logos/pmjay.png', 'NHA · PM-JAY'];
+      if (hay.includes('awas') || hay.includes('pmay')) return ['/logos/pmay.png', 'MoHUA · PMAY'];
+      if (hay.includes('mudra') || hay.includes('pmmy')) return ['/logos/pm-mudra.svg', 'PMMY · GoI'];
+      if (hay.includes('vishwakarma')) return ['/logos/pm-vishwakarma.svg', 'MoMSME · GoI'];
+      if (hay.includes('national scholarship') || hay.includes('nsp')) return ['/logos/nsp-logo.svg', 'NSP · GoI'];
+      if (hay.includes('uttar pradesh') || hay.startsWith('up ')) return ['/logos/up-seal.svg', 'Govt. of UP'];
+      return ['/logos/emblem-india.svg', stateLabel || 'Govt. of India'];
+    }
+    const CAT_MAP = { All: 'All', Students: 'Scholarship', Farmers: 'Agriculture', Health: 'Healthcare', Homes: 'Housing', Women: 'Women & Child', Finance: 'Finance', Pension: 'Social Welfare' };
+    const CAT_UI = {
+      Scholarship: ['Students', 'graduation-cap', '#FFB000'],
+      Agriculture: ['Farmers', 'sprout', '#7FE0B0'],
+      Healthcare: ['Health', 'heart-pulse', '#FF9DBB'],
+      Housing: ['Homes', 'house', '#FFC78A'],
+      'Women & Child': ['Women', 'baby', '#D7B3FF'],
+      Finance: ['Finance', 'wallet', '#9DB4FF'],
+      'Social Welfare': ['Pension', 'users', '#DDD6FE'],
+      'Skills & Jobs': ['Jobs', 'briefcase', '#BAE6FD']
+    };
+    let ALL_SCHEMES = S;
+    let activeGridCat = 'All';
+    function renderCards(items, totalMatched, catLabel) {
+      $('list').innerHTML = items.map(s => {
+        const logoInfo = s[6] && s[6].startsWith('/logos/') ? [s[6], s[7] || s[0]] : pickSchemeLogo(s[3], s[6]);
+        const stateTag = s[6] && !s[6].startsWith('/logos/') ? `For ${s[6]} · ${s[0]}` : s[0];
+        return `<article class="card"><div class="card-top"><div class="ico" title="${logoInfo[1]}"><img src="${logoInfo[0]}" alt="${s[3]} official logo" loading="lazy"><span class="ico-badge" style="background:${s[2]}"><i data-lucide="${s[1]}"></i></span></div><span class="auth-pill">${logoInfo[1]}</span></div><h3>${s[3]}</h3><strong>${s[4]}</strong><small>${stateTag}</small><div class="cacts"><button class="hear" data-say="${s[3].replace(/"/g, '')}. ${s[4].replace(/"/g, '')}."><i data-lucide="volume-2"></i>Listen</button><span class="clinks"><a class="clink" href="/schemes/${s[5]}">Guide</a><a class="clink alt" href="/apply/${s[5]}">Apply</a></span></div></article>`;
+      }).join('');
+      [...$('filters').children].forEach(b => b.classList.toggle('on', b.textContent == catLabel));
+      const apiCat = CAT_MAP[catLabel] || 'All';
+      const seeLink = $('see-cat-link');
+      if (seeLink) {
+        if (apiCat === 'All') {
+          seeLink.href = '/schemes';
+          seeLink.textContent = 'Open full all-India explorer →';
+        } else {
+          seeLink.href = '/schemes?category=' + encodeURIComponent(apiCat);
+          seeLink.textContent = `View all ${Number(totalMatched || items.length).toLocaleString('en-IN')} ${catLabel} schemes →`;
+        }
+      }
+      icons();
+    }
+    function filter_schemes(c) {
+      activeGridCat = c;
+      const apiCat = CAT_MAP[c] || 'All';
+      const qs = new URLSearchParams({ category: apiCat, pageSize: '8', page: '1' });
+      if (c === 'All') {
+        // Show 8 crisp flagship cards instantly, then sync live count
+        renderCards(S.slice(0, 8), 4693, 'All');
+      }
+      fetch('/api/schemes?' + qs.toString()).then(r => r.json()).then(d => {
+        if (!d || !Array.isArray(d.schemes)) return;
+        if ($('scount') && d.total) $('scount').textContent = Number(d.total).toLocaleString('en-IN');
+        if (activeGridCat !== c) return;
+        if (c === 'All') {
+          renderCards(S.slice(0, 8), d.matched, 'All');
+        } else {
+          const mapped = d.schemes.map(x => {
+            const ui = CAT_UI[x.category] || ['Schemes', 'landmark', '#C7CEFF'];
+            return [ui[0], ui[1], ui[2], x.name, x.benefitShort || 'See details', x.id, x.stateDisplay];
+          });
+          renderCards(mapped, d.matched, c);
+        }
+        const shortNames = d.schemes.filter(x => x.name && x.name.length <= 48).slice(0, 12).map(x => x.name);
+        if (c === 'All' && shortNames.length >= 6) $('mq').textContent = (shortNames.join('  ✦  ') + '  ✦  ').repeat(2);
+      }).catch(() => {
+        const fallback = S.filter(s => c == 'All' || s[0] == c).slice(0, 8);
+        renderCards(fallback, fallback.length, c);
+      });
+    }
+    ['All', 'Students', 'Farmers', 'Health', 'Homes', 'Women', 'Finance', 'Pension'].forEach(c => { const b = document.createElement('button'); b.className = 'chip'; b.textContent = c; b.onclick = () => filter_schemes(c); $('filters').append(b) });
+    filter_schemes('All');
+    $('mq').textContent = (S.map(s => s[3]).join('  ✦  ') + '  ✦  ').repeat(2);
+    let ts = [];
+    const P = [
+      ['Student', 'graduation-cap', '“Main B.Tech student hoon, UP se. Scholarship chahiye.”', 'Uttar Pradesh', 'B.Tech student', 'UP Post-Matric', 'up-post-matric-scholarship'],
+      ['Farmer', 'sprout', '“Main kisan hoon, Bihar se. Madad chahiye.”', 'Bihar', 'Farmer', 'PM-KISAN', 'pm-kisan-samman-nidhi'],
+      ['Family', 'heart-pulse', '“Ilaaj ke liye koi scheme hai? MP se hoon.”', 'Madhya Pradesh', 'Family health', 'Ayushman Bharat', 'ayushman-bharat-pmjay']
+    ];
+    let cur = P[0];
+    P.forEach((p, i) => { const b = document.createElement('button'); b.innerHTML = `<i data-lucide="${p[1]}"></i>${p[0]}`; b.onclick = () => { cur = p; demo() }; $('who').append(b) });
+    function demo() {
+      [...$('who').children].forEach((b, i) => b.classList.toggle('on', P[i] == cur)); ts.forEach(clearTimeout);['f1', 'f2', 'f3'].forEach(i => $(i).textContent = '—'); $('say').textContent = 'Listening…';
+      ts = [
+        ['say', cur[2]],
+        ['f1', cur[3]],
+        ['f2', cur[4]],
+        ['f3', `<a href="/schemes/${cur[6]}" style="color:#067a55;text-decoration:underline">${cur[5]}</a>`, true],
+        ['say', 'Saathi: Yeh scheme dekhiye. Documents check karein?']
+      ].map(([i, t, isHtml], n) => setTimeout(() => { if (isHtml) $(i).innerHTML = t; else $(i).textContent = t }, 600 + n * 700))
+    }
+    function saveToTracker(name, state, schemeTitle, schemeId) {
+      const KEY = 'jansetu_applications_v1';
+      const code = state.toLowerCase().includes('uttar') ? 'UP' : state.toLowerCase().includes('bihar') ? 'BR' : state.toLowerCase().includes('madhya') ? 'MP' : state.toLowerCase().includes('maharashtra') ? 'MH' : 'IN';
+      const refId = 'JS-' + code + '-2027-' + Math.floor(10000 + Math.random() * 90000);
+      const now = new Date().toISOString();
+      const record = {
+        referenceId: refId, schemeId: schemeId || 'up-post-matric-scholarship',
+        schemeName: schemeTitle, schemeShortName: schemeTitle,
+        benefitAmount: 'As per official scheme rules', submittedAt: now,
+        currentStage: 'Submitted', stageIndex: 0, lastUpdated: now,
+        remarks: 'Submitted from JanSetu home form. Next step is document verification.',
+        applicantName: name, state: state, district: 'Web Submission',
+        socialCategory: 'General', annualIncome: 'Not specified',
+        institutionName: 'Quick Apply', bankName: 'Pending',
+        accountLast4: '0000', ifscCode: 'PENDING', aadhaarSeededDbt: false,
+        documentsReadyCount: 0, totalDocumentsCount: 4
+      };
+      try {
+        const existing = JSON.parse(localStorage.getItem(KEY) || '[]');
+        const arr = Array.isArray(existing) ? existing : [];
+        localStorage.setItem(KEY, JSON.stringify([record, ...arr]));
+      } catch (err) { }
+      return refId;
+    }
+    function syncPreview() {
+      if ($('pv-n')) $('pv-n').textContent = $('n').value.trim() || 'Waiting…';
+      if ($('pv-st')) $('pv-st').textContent = $('st').value.trim() || '—';
+      if ($('pv-sc')) $('pv-sc').textContent = $('sc').value.trim() || '—';
+    }
+    ['n', 'st', 'sc'].forEach(i => $(i) && $(i).addEventListener('input', syncPreview));
+    $('auto').onclick = () => { $('n').value = 'Asha Verma'; $('st').value = cur[3]; $('sc').value = cur[5]; syncPreview(); };
+    $('form').onsubmit = e => { e.preventDefault(); $('sum').textContent = 'Name: ' + $('n').value + '\nState: ' + $('st').value + '\nScheme: ' + $('sc').value; $('dlg').showModal() };
+    $('no').onclick = () => $('dlg').close();
+    $('yes').onclick = () => {
+      $('dlg').close();
+      const found = S.find(x => x[3].toLowerCase().includes($('sc').value.toLowerCase()) || $('sc').value.toLowerCase().includes(x[3].toLowerCase().split(' ')[0]));
+      const refId = saveToTracker($('n').value, $('st').value, $('sc').value, found ? found[5] : cur[6]);
+      party();
+      [...$('track').children].forEach((s, i) => s.classList.toggle('done', i == 0));
+      $('done').innerHTML = `Application saved (<strong>${refId}</strong>). Next step is verification. <a class="inline-link" href="/status">Track status →</a>`;
+    };
+    addEventListener('scroll', () => { const h = document.documentElement; $('bar').style.width = h.scrollTop / (h.scrollHeight - h.clientHeight) * 100 + '%' }, { passive: true });
+    let matchTimer = null;
+    function match() {
+      const a = +$('age').value;
+      $('av').textContent = a;
+      const stu = $('stu').checked, far = $('far').checked, hou = $('hou').checked, fem = $('fem') ? $('fem').checked : false;
+      const qs = new URLSearchParams({ age: String(a), pageSize: '6', page: '1' });
+      if (fem) qs.set('gender', 'female');
+      // Choose primary profile query for accurate real-time match
+      const activeCount = [stu, far, hou].filter(Boolean).length;
+      if (stu && activeCount === 1) qs.set('category', 'Scholarship');
+      else if (far && activeCount === 1) qs.set('category', 'Agriculture');
+      else if (hou && activeCount === 1) qs.set('category', 'Housing');
+      else if (a >= 60 && activeCount === 0) qs.set('category', 'Social Welfare');
+      else if (stu || far || hou) {
+        const words = [];
+        if (stu) words.push('scholarship');
+        if (far) words.push('farmer');
+        if (hou) words.push('housing');
+        if (activeCount === 1) qs.set('q', words[0]);
+      }
+      const allLink = $('match-all-link');
+      if (allLink) allLink.href = '/schemes?' + qs.toString();
+      clearTimeout(matchTimer);
+      matchTimer = setTimeout(() => {
+        $('cnt-lbl').textContent = 'searching 4,693+ schemes live…';
+        fetch('/api/schemes?' + qs.toString()).then(r => r.json()).then(d => {
+          if (!d || typeof d.matched !== 'number') return;
+          $('cnt').textContent = Number(d.matched).toLocaleString('en-IN');
+          const scope = qs.get('category') ? (qs.get('category') + ' · Age ' + a) : ('Age ' + a + (fem ? ' · Female' : ''));
+          $('cnt-lbl').textContent = 'live matching schemes (' + scope + ')';
+          const rows = (d.schemes || []).slice(0, 4).map(s => `<li><a href="/schemes/${s.id}"><span>${s.name}</span><span>${s.stateDisplay} →</span></a></li>`);
+          if (!rows.length) rows.push('<li><span>No exact matches — try widening your filters</span></li>');
+          $('ml').innerHTML = rows.join('');
+        }).catch(() => {
+          $('cnt-lbl').textContent = 'possible matches to check';
+        });
+      }, 140);
+    }
+    ['age', 'stu', 'far', 'hou', 'fem'].forEach(i => { const el = $(i); if (el) { el.addEventListener('input', match); el.addEventListener('change', match); } });
+    match();
+    $('list').onclick = e => { const b = e.target.closest('.hear'); if (b && window.speechSynthesis) { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(b.dataset.say); u.lang = 'en-IN'; speechSynthesis.speak(u) } };
+    function party() { if (matchMedia('(prefers-reduced-motion:reduce)').matches) return; for (let i = 0; i < 70; i++) { const c = document.createElement('i'); c.className = 'cf'; c.style.cssText = `left:${Math.random() * 100}%;background:${['#FFB000', '#E0346C', '#2B2BD6', '#10a574'][i % 4]};animation-delay:${Math.random() * .5}s`; document.body.append(c); setTimeout(() => c.remove(), 3000) } }
+    const slip = document.querySelector('.slip'); slip.onpointermove = e => { if (e.pointerType != 'mouse') return; const r = slip.getBoundingClientRect(); slip.style.transform = `perspective(800px) rotateY(${((e.clientX - r.left) / r.width - .5) * 10}deg) rotateX(${(.5 - (e.clientY - r.top) / r.height) * 10}deg)` }; slip.onpointerleave = () => slip.style.transform = '';
+    const mobBtn = $('mob-btn'), mobClose = $('mob-close'), mobMenu = $('mob-menu'), mobBackdrop = $('mob-backdrop');
+    function setMobMenu(open) {
+      if (!mobBtn || !mobMenu) return;
+      mobMenu.classList.toggle('open', open);
+      mobMenu.setAttribute('aria-hidden', String(!open));
+      if (mobBackdrop) mobBackdrop.classList.toggle('open', open);
+      document.body.style.overflow = open ? 'hidden' : '';
+      mobBtn.setAttribute('aria-expanded', String(open));
+      mobBtn.innerHTML = `<i data-lucide="${open ? 'x' : 'menu'}"></i>`;
+      icons();
+    }
+    if (mobBtn && mobMenu) {
+      mobBtn.onclick = () => setMobMenu(!mobMenu.classList.contains('open'));
+      if (mobClose) mobClose.onclick = () => setMobMenu(false);
+      if (mobBackdrop) mobBackdrop.onclick = () => setMobMenu(false);
+      mobMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMobMenu(false)));
+      addEventListener('keydown', e => { if (e.key === 'Escape') setMobMenu(false); });
+    }
+    function tryOpenVoqalize() {
+      const host = document.querySelector('voqalize-widget, [data-voqalize-launcher]');
+      if (host && host.shadowRoot) {
+        const btn = host.shadowRoot.querySelector('button');
+        if (btn) { btn.click(); return true; }
+      }
+      const btn = [...document.querySelectorAll('button')].find(b => /saathi|talk to/i.test((b.textContent || '') + (b.getAttribute('aria-label') || '')) && b.id !== 'talk' && b.id !== 'again');
+      if (btn) { btn.click(); return true; }
+      return false;
+    }
+    $('talk').onclick = () => { demo(); tryOpenVoqalize(); };
+    $('again').onclick = () => { scrollTo(0, 0); demo(); tryOpenVoqalize(); };
+    demo();
+    const io = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; const d = e.target.dataset; document.querySelectorAll('.step').forEach(x => x.classList.toggle('on', x == e.target)); $('stage').style.background = d.c; $('stage').innerHTML = `<i data-lucide="${d.i}"></i><p>${d.q}</p>`; icons() }), { rootMargin: '-50% 0px -40% 0px' });
+    document.querySelectorAll('.step').forEach(x => io.observe(x));
+    icons();
+  </script>
+</body>
+
+</html>

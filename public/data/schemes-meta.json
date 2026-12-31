@@ -1,0 +1,195 @@
+{
+  "total": 4693,
+  "states": [
+    {
+      "name": "All India",
+      "count": 684
+    },
+    {
+      "name": "Andaman and Nicobar Islands",
+      "count": 19
+    },
+    {
+      "name": "Andhra Pradesh",
+      "count": 50
+    },
+    {
+      "name": "Arunachal Pradesh",
+      "count": 38
+    },
+    {
+      "name": "Assam",
+      "count": 78
+    },
+    {
+      "name": "Bihar",
+      "count": 112
+    },
+    {
+      "name": "Chandigarh",
+      "count": 20
+    },
+    {
+      "name": "Chhattisgarh",
+      "count": 106
+    },
+    {
+      "name": "Dadra & Nagar Haveli and Daman & Diu",
+      "count": 62
+    },
+    {
+      "name": "Delhi",
+      "count": 49
+    },
+    {
+      "name": "Goa",
+      "count": 269
+    },
+    {
+      "name": "Gujarat",
+      "count": 636
+    },
+    {
+      "name": "Haryana",
+      "count": 246
+    },
+    {
+      "name": "Himachal Pradesh",
+      "count": 68
+    },
+    {
+      "name": "Jammu and Kashmir",
+      "count": 42
+    },
+    {
+      "name": "Jharkhand",
+      "count": 95
+    },
+    {
+      "name": "Karnataka",
+      "count": 56
+    },
+    {
+      "name": "Kerala",
+      "count": 81
+    },
+    {
+      "name": "Ladakh",
+      "count": 4
+    },
+    {
+      "name": "Lakshadweep",
+      "count": 9
+    },
+    {
+      "name": "Madhya Pradesh",
+      "count": 283
+    },
+    {
+      "name": "Maharashtra",
+      "count": 83
+    },
+    {
+      "name": "Manipur",
+      "count": 27
+    },
+    {
+      "name": "Meghalaya",
+      "count": 83
+    },
+    {
+      "name": "Mizoram",
+      "count": 25
+    },
+    {
+      "name": "Nagaland",
+      "count": 16
+    },
+    {
+      "name": "Odisha",
+      "count": 82
+    },
+    {
+      "name": "Puducherry",
+      "count": 267
+    },
+    {
+      "name": "Punjab",
+      "count": 40
+    },
+    {
+      "name": "Rajasthan",
+      "count": 156
+    },
+    {
+      "name": "Sikkim",
+      "count": 22
+    },
+    {
+      "name": "Tamil Nadu",
+      "count": 232
+    },
+    {
+      "name": "Telangana",
+      "count": 20
+    },
+    {
+      "name": "Tripura",
+      "count": 37
+    },
+    {
+      "name": "Uttar Pradesh",
+      "count": 46
+    },
+    {
+      "name": "Uttarakhand",
+      "count": 440
+    },
+    {
+      "name": "West Bengal",
+      "count": 110
+    }
+  ],
+  "categories": [
+    {
+      "name": "Scholarship",
+      "count": 1094
+    },
+    {
+      "name": "Agriculture",
+      "count": 837
+    },
+    {
+      "name": "Social Welfare",
+      "count": 823
+    },
+    {
+      "name": "Finance",
+      "count": 772
+    },
+    {
+      "name": "Women & Child",
+      "count": 311
+    },
+    {
+      "name": "Healthcare",
+      "count": 269
+    },
+    {
+      "name": "Public Services",
+      "count": 266
+    },
+    {
+      "name": "Skills & Jobs",
+      "count": 172
+    },
+    {
+      "name": "Housing",
+      "count": 115
+    },
+    {
+      "name": "General",
+      "count": 34
+    }
+  ]
+}
