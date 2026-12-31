@@ -1,59 +1,16 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 import {
   BookOpen,
-  Check,
   Compass,
-  Copy,
   FileEdit,
   Filter,
   Pointer,
   SearchCheck,
-  Sparkles,
 } from "lucide-react";
 import { PageHero } from "@/components/PageHero";
 import { SelfHostedVoiceControl } from "@/components/SelfHostedVoiceControl";
-
-interface SamplePrompt {
-  tag: string;
-  tool: string;
-  text: string;
-  tone: string;
-}
-
-const SAMPLE_PROMPTS: SamplePrompt[] = [
-  {
-    tag: "Filter Schemes",
-    tool: "search_schemes",
-    text: "Gujarat ke B.Tech scholarships dikhao jinki income limit 5 lakh se kam ho",
-    tone: "bg-[#FFB000]/15 text-[#FFD266] border-[#FFB000]/40",
-  },
-  {
-    tag: "Point & Explain",
-    tool: "point_to_element",
-    text: "UP Post-Matric Scholarship kholo aur mandatory warning box highlight karo",
-    tone: "bg-[#E0346C]/15 text-[#FFA8C5] border-[#E0346C]/40",
-  },
-  {
-    tag: "Jargon Helper",
-    tool: "explain_jargon",
-    text: "NPCI Aadhaar seeding ka matlab simple Hinglish mein samjhao",
-    tone: "bg-[#2B2BD6]/25 text-[#C7CEFF] border-[#5963FF]/45",
-  },
-  {
-    tag: "Auto-Fill Form",
-    tool: "fill_form_fields",
-    text: "Application form kholo aur mera naam Aarav Sharma, state Uttar Pradesh, district Lucknow bhar do",
-    tone: "bg-[#10A574]/15 text-[#7CE5BE] border-[#10A574]/40",
-  },
-  {
-    tag: "Status Tracker",
-    tool: "check_application_status",
-    text: "Mera scholarship status kya hai?",
-    tone: "bg-[#2B2BD6]/25 text-[#C7CEFF] border-[#5963FF]/45",
-  },
-];
 
 const TOOL_CAPABILITIES = [
   {
@@ -101,20 +58,8 @@ const TOOL_CAPABILITIES = [
 ];
 
 export default function VoiceBrainPage() {
-  const [copiedPrompt, setCopiedPrompt] = useState<string | null>(null);
-
-  const copyText = async (text: string) => {
-    try {
-      await navigator.clipboard.writeText(text);
-      setCopiedPrompt(text);
-      window.setTimeout(() => setCopiedPrompt(null), 1800);
-    } catch {
-      // Clipboard API unavailable
-    }
-  };
-
   return (
-    <div className="pb-32">
+    <div className="pb-24">
       {/* Hide the floating Hosted Agent widget on /voice so users only use the Self-Hosted Brain studio */}
       <style>{`voqalize-site { display: none !important; }`}</style>
       <PageHero
@@ -154,102 +99,46 @@ export default function VoiceBrainPage() {
       <div className="w-full space-y-8 px-6 pt-8 md:px-10 lg:px-14">
         <SelfHostedVoiceControl />
 
-        {/* Try Saying + Tool Matrix */}
-        <div className="grid gap-6 xl:grid-cols-[1.05fr_0.95fr]">
-          {/* Interactive Prompt Cards */}
-          <section className="js-panel p-6 sm:p-7">
-            <div className="flex items-center justify-between gap-3">
-              <div>
-                <h2 className="font-display text-2xl font-extrabold">
-                  Try Saying These Live
-                </h2>
-                <p className="js-muted mt-1 text-xs">
-                  Speak naturally in Hinglish, Hindi, or English — click any card
-                  to copy.
-                </p>
-              </div>
-              <Sparkles className="h-5 w-5 shrink-0 text-[#FFB000]" />
-            </div>
+        {/* 11-Tool Agent Capability Matrix (balanced full-width 3x2 grid) */}
+        <section className="js-panel p-6 sm:p-7">
+          <h2 className="font-display text-2xl font-extrabold">
+            What the Brain Can Control
+          </h2>
+          <p className="js-muted mt-1 text-xs">
+            Typed RTVI <code className="rounded bg-white/10 px-1">ui-command</code>{" "}
+            tools running in-memory (&lt;5 ms latency, well inside Voqalize&apos;s
+            20 ms limit).
+          </p>
 
-            <div className="mt-5 space-y-2.5">
-              {SAMPLE_PROMPTS.map((p) => {
-                const isCopied = copiedPrompt === p.text;
-                return (
-                  <button
-                    key={p.text}
-                    type="button"
-                    onClick={() => copyText(p.text)}
-                    className="group flex w-full items-start justify-between gap-3 rounded-2xl border js-divider bg-white/[0.03] px-4 py-3.5 text-left transition hover:border-[#5963FF]/55 hover:bg-[#2B2BD6]/15"
-                  >
-                    <div className="min-w-0 flex-1">
-                      <div className="flex flex-wrap items-center gap-2">
-                        <span
-                          className={`rounded-full border px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wide ${p.tone}`}
-                        >
-                          {p.tag}
-                        </span>
-                        <code className="js-muted text-[10px]">
-                          → {p.tool}
-                        </code>
-                      </div>
-                      <p className="mt-2 text-sm font-semibold leading-snug">
-                        &ldquo;{p.text}&rdquo;
-                      </p>
-                    </div>
-                    <span className="mt-1 shrink-0 rounded-full border js-divider bg-white/[0.04] p-2 js-muted transition group-hover:text-white">
-                      {isCopied ? (
-                        <Check className="h-3.5 w-3.5 text-[#10A574]" />
-                      ) : (
-                        <Copy className="h-3.5 w-3.5" />
-                      )}
+          <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {TOOL_CAPABILITIES.map((item) => {
+              const Icon = item.icon;
+              return (
+                <div
+                  key={item.group}
+                  className="rounded-2xl border js-divider bg-white/[0.03] p-4"
+                >
+                  <div className="flex items-center gap-2.5">
+                    <span
+                      className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-xl ${item.color}`}
+                    >
+                      <Icon className="h-4 w-4" />
                     </span>
-                  </button>
-                );
-              })}
-            </div>
-          </section>
-
-          {/* 11-Tool Agent Capability Matrix */}
-          <section className="js-panel p-6 sm:p-7">
-            <h2 className="font-display text-2xl font-extrabold">
-              What the Brain Can Control
-            </h2>
-            <p className="js-muted mt-1 text-xs">
-              Typed RTVI <code className="rounded bg-white/10 px-1">ui-command</code>{" "}
-              tools running in-memory (&lt;5 ms latency, well inside Voqalize&apos;s
-              20 ms limit).
-            </p>
-
-            <div className="mt-5 grid gap-2.5 sm:grid-cols-2">
-              {TOOL_CAPABILITIES.map((item) => {
-                const Icon = item.icon;
-                return (
-                  <div
-                    key={item.group}
-                    className="rounded-2xl border js-divider bg-white/[0.03] p-4"
-                  >
-                    <div className="flex items-center gap-2.5">
-                      <span
-                        className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-xl ${item.color}`}
-                      >
-                        <Icon className="h-4 w-4" />
-                      </span>
-                      <span className="font-display text-xs font-extrabold tracking-wider text-white">
-                        {item.group}
-                      </span>
-                    </div>
-                    <p className="mt-2 font-mono text-[10px] text-[#C7CEFF] break-words">
-                      {item.name}
-                    </p>
-                    <p className="js-muted mt-1.5 text-xs leading-relaxed">
-                      {item.desc}
-                    </p>
+                    <span className="font-display text-xs font-extrabold tracking-wider text-white">
+                      {item.group}
+                    </span>
                   </div>
-                );
-              })}
-            </div>
-          </section>
-        </div>
+                  <p className="mt-2 break-words font-mono text-[10px] text-[#C7CEFF]">
+                    {item.name}
+                  </p>
+                  <p className="js-muted mt-1.5 text-xs leading-relaxed">
+                    {item.desc}
+                  </p>
+                </div>
+              );
+            })}
+          </div>
+        </section>
       </div>
     </div>
   );
