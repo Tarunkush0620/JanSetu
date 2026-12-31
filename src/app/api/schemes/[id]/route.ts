@@ -4,13 +4,27 @@ import { getSchemeById } from "@/data/schemes";
 
 export const dynamic = "force-dynamic";
 
+const SCHEME_ID_ALIASES: Record<string, string> = {
+  "nsp-central-sector-scholarship": "nsp-central-sector",
+  "pragati-scholarship-aicte": "pragati-scholarship-girls",
+  "pm-vishwakarma-yojana": "pm-vishwakarma",
+  "up-post-matric": "up-post-matric-scholarship",
+  "pm-kisan": "pm-kisan-samman-nidhi",
+  "ayushman-bharat": "ayushman-bharat-pmjay",
+  "pmay": "pm-awas-yojana",
+  "pmmy": "pm-mudra-yojana",
+  "abhyudaya": "up-mukhyamantri-abhyudaya",
+};
+
 export async function GET(
   _req: Request,
   context: { params: Promise<{ id: string }> }
 ) {
   const { id } = await context.params;
-  const datasetScheme = findSchemeById(id);
-  const curated = getSchemeById(id);
+  const normalized = id.toLowerCase().trim();
+  const resolvedId = SCHEME_ID_ALIASES[normalized] ?? id;
+  const datasetScheme = findSchemeById(resolvedId) ?? findSchemeById(id);
+  const curated = getSchemeById(resolvedId) ?? getSchemeById(id);
 
   if (datasetScheme) {
     return NextResponse.json({
