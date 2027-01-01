@@ -59,8 +59,7 @@
     }
 
     html {
-      scroll-behavior: smooth;
-      overflow-x: clip
+      scroll-behavior: smooth
     }
 
     @supports not selector(::-webkit-scrollbar) {
@@ -105,8 +104,16 @@
     body {
       font: 400 16px/1.6 Figtree, system-ui, sans-serif;
       background: var(--bg);
-      color: var(--ink);
-      overflow-x: clip
+      color: var(--ink)
+    }
+
+    /* Keep floating Voqalize pill locked smoothly to the physical viewport on mobile */
+    voqalize-site {
+      position: fixed !important;
+      top: auto !important;
+      bottom: calc(16px + env(safe-area-inset-bottom, 0px)) !important;
+      right: 16px !important;
+      z-index: 2147483000 !important
     }
 
     h1,
@@ -356,7 +363,12 @@
     }
 
     section {
-      padding: 72px 0
+      padding: 72px 0;
+      overflow-x: clip
+    }
+
+    footer {
+      overflow-x: clip
     }
 
     .story {

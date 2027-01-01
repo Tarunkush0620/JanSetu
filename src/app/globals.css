@@ -56,11 +56,19 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+  }
+
+  main {
     overflow-x: clip;
   }
 
-  body {
-    overflow-x: clip;
+  /* Keep floating Voqalize pill locked smoothly to the physical viewport on mobile */
+  voqalize-site {
+    position: fixed !important;
+    top: auto !important;
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px)) !important;
+    right: 16px !important;
+    z-index: 2147483000 !important;
   }
 
   @media (max-width: 640px) {
