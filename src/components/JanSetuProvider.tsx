@@ -156,6 +156,43 @@ export function JanSetuProvider({ children }: { children: React.ReactNode }) {
     setApplications(loadApplications());
   }, []);
 
+  // Prevent Voqalize site.js auto-dodge from lifting the floating pill over sticky cards/headings during scroll
+  useEffect(() => {
+    const TARGET = "16px";
+    let observed: HTMLElement | null = null;
+    const pin = (el: HTMLElement) => {
+      if (el.style.getPropertyValue("display") === "none") return;
+      if (el.style.getPropertyValue("bottom") !== TARGET) {
+        el.style.setProperty("bottom", TARGET, "important");
+      }
+      if (el.style.getPropertyValue("top") !== "auto") {
+        el.style.setProperty("top", "auto", "important");
+      }
+      if (el.style.getPropertyValue("right") !== TARGET) {
+        el.style.setProperty("right", TARGET, "important");
+      }
+    };
+    const styleObs = new MutationObserver(() => {
+      if (observed) pin(observed);
+    });
+    const attach = () => {
+      const el = document.querySelector("voqalize-site") as HTMLElement | null;
+      if (!el) return;
+      if (observed !== el) {
+        observed = el;
+        styleObs.observe(el, { attributes: true, attributeFilter: ["style"] });
+      }
+      pin(el);
+    };
+    attach();
+    const bodyObs = new MutationObserver(attach);
+    bodyObs.observe(document.body, { childList: true });
+    return () => {
+      styleObs.disconnect();
+      bodyObs.disconnect();
+    };
+  }, []);
+
   const dismissToast = useCallback(() => {
     if (toastTimerRef.current) {
       clearTimeout(toastTimerRef.current);

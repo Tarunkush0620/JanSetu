@@ -3225,6 +3225,37 @@
         applyLang(curLang);
       }
     })();
+    // Prevent Voqalize site.js auto-dodge from lifting the floating pill mid-scroll over sticky cards/headings
+    (function pinVoqalizeWidget() {
+      const TARGET = '16px';
+      let observed = null;
+      const pin = el => {
+        if (!el || el.style.getPropertyValue('display') === 'none') return;
+        if (el.style.getPropertyValue('bottom') !== TARGET) {
+          el.style.setProperty('bottom', TARGET, 'important');
+        }
+        if (el.style.getPropertyValue('top') !== 'auto') {
+          el.style.setProperty('top', 'auto', 'important');
+        }
+        if (el.style.getPropertyValue('right') !== TARGET) {
+          el.style.setProperty('right', TARGET, 'important');
+        }
+      };
+      const styleObs = new MutationObserver(() => {
+        if (observed) pin(observed);
+      });
+      const attach = () => {
+        const el = document.querySelector('voqalize-site');
+        if (!el) return;
+        if (observed !== el) {
+          observed = el;
+          styleObs.observe(el, { attributes: true, attributeFilter: ['style'] });
+        }
+        pin(el);
+      };
+      attach();
+      new MutationObserver(attach).observe(document.body, { childList: true });
+    })();
     icons();
   </script>
 </body>
