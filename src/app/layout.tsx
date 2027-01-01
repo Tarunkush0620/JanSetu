@@ -4,6 +4,7 @@ import Script from "next/script";
 import "./globals.css";
 import { JanSetuProvider } from "@/components/JanSetuProvider";
 import { VoiceSessionProvider } from "@/components/VoiceSessionContext";
+import { LanguageProvider } from "@/context/LanguageContext";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { ScrollProgressBar } from "@/components/ScrollProgressBar";
@@ -41,16 +42,22 @@ export default function RootLayout({
   const voqalizeKey = process.env.NEXT_PUBLIC_VOQALIZE_KEY;
 
   return (
-    <html lang="en" className={`${bricolage.variable} ${figtree.variable}`}>
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={`${bricolage.variable} ${figtree.variable}`}
+    >
       <body className="flex min-h-screen flex-col font-sans bg-[var(--bg)] text-[var(--ink)]">
         <ScrollProgressBar />
-        <JanSetuProvider>
-          <VoiceSessionProvider>
-            <Navbar />
-            <main className="flex-1">{children}</main>
-            <Footer />
-          </VoiceSessionProvider>
-        </JanSetuProvider>
+        <LanguageProvider>
+          <JanSetuProvider>
+            <VoiceSessionProvider>
+              <Navbar />
+              <main className="flex-1">{children}</main>
+              <Footer />
+            </VoiceSessionProvider>
+          </JanSetuProvider>
+        </LanguageProvider>
 
         {voqalizeKey ? (
           <Script

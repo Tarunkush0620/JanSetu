@@ -4,6 +4,7 @@ import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AudioWaveform, Menu, Mic, X } from "lucide-react";
+import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 
 const NAV_ITEMS = [
   { href: "/#how", label: "How it works", mobileLabel: "How it works", match: "/__how" },
@@ -39,15 +40,16 @@ export function Navbar() {
         >
           <Link
             href="/"
-            className="flex items-center gap-[11px] font-display text-[1.9rem] font-extrabold leading-[1.6] tracking-[-0.03em] text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFB000]"
+            translate="no"
+            className="notranslate flex items-center gap-[11px] font-display text-[1.9rem] font-extrabold leading-[1.6] tracking-[-0.03em] text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFB000]"
             aria-label="JanSetu Home"
           >
-            <AudioWaveform className="h-8 w-8 shrink-0 text-white" />
+            <AudioWaveform className="h-8 w-8 shrink-0 text-white" aria-hidden="true" />
             <span>JanSetu</span>
           </Link>
 
           <nav
-            className="hidden items-center gap-7 font-semibold md:flex"
+            className="hidden items-center gap-6 font-semibold md:flex lg:gap-7"
             aria-label="Main navigation"
           >
             {NAV_ITEMS.map(({ href, label, match }) => {
@@ -57,7 +59,7 @@ export function Navbar() {
                 <Link
                   key={href}
                   href={href}
-                  className={`relative whitespace-nowrap text-[1.1rem] transition-colors duration-150 ${
+                  className={`relative whitespace-nowrap text-[1.06rem] transition-colors duration-150 ${
                     active
                       ? "text-[#FFB000] after:absolute after:-bottom-1.5 after:left-1/2 after:h-1 after:w-5 after:-translate-x-1/2 after:rounded-full after:bg-[#FFB000]"
                       : "text-white hover:text-[#FFB000]"
@@ -67,6 +69,7 @@ export function Navbar() {
                 </Link>
               );
             })}
+            <LanguageSwitcher />
           </nav>
 
           <button
@@ -107,8 +110,9 @@ export function Navbar() {
         <div className="mb-3 flex items-center justify-between border-b border-white/15 pb-5 pt-1">
           <Link
             href="/"
+            translate="no"
             onClick={() => setOpen(false)}
-            className="flex items-center gap-2.5 font-display text-[1.4rem] font-extrabold"
+            className="notranslate flex items-center gap-2.5 font-display text-[1.4rem] font-extrabold"
           >
             <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-white/15 text-[#FFB000]">
               <AudioWaveform className="h-5 w-5" />
@@ -153,7 +157,11 @@ export function Navbar() {
           )}
         </nav>
 
-        <div className="mt-4 border-t border-white/15 pt-4">
+        <div className="mt-3 border-t border-white/15 pt-3.5">
+          <LanguageSwitcher compact onSelect={() => setOpen(false)} />
+        </div>
+
+        <div className="mt-3.5 border-t border-white/15 pt-4">
           <Link
             href="/voice"
             onClick={() => setOpen(false)}

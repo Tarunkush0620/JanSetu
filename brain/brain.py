@@ -24,6 +24,7 @@ from voqalize.sdk.wire import Config, SttConfig, TtsConfig
 
 from actions import (
     PAGE_EVENTS,
+    ChangeLanguage,
     CheckApplicationStatus,
     ConfirmAndSubmit,
     FillFormFields,
@@ -48,6 +49,7 @@ CRITICAL RULES:
 5. Point & Explain: Call `point_to_element` with `scheme-warning-box`, `scheme-benefits`, `document-checklist`, or `doc-0` to highlight sections on screen. Use `explain_jargon` for NPCI Aadhaar seeding, DBT, e-KYC, Domicile, Income, or Bonafide.
 6. Apply & Safety: Use `start_application`, `fill_form_fields`, and `set_form_step` to fill forms live. Call `trigger_submit_review` to open the confirmation modal — NEVER call `confirm_and_submit` until the user explicitly confirms verbally.
 7. Status Check: Call `check_application_status` when asked about application status.
+8. Switch App Language: If the user asks to translate or switch the website/app language (e.g. "Poora website Hindi mein kar do", "Switch to Tamil", "Marathi mein dikhao", "English please"), call `change_language` with the ISO code (en, hi, bn, te, mr, ta, ur, gu, kn, ml, or, pa, as, mai, sa, ne, sd, gom, doi, mni-Mtei, brx, sat, ks) and immediately continue responding in that language.
 """
 
 GREETING = (
@@ -112,6 +114,10 @@ class StatusQueryArgs(BaseModel):
     query: str = Field(default="", description="Optional reference ID or scheme name.")
 
 
+class ChangeLanguageArgs(BaseModel):
+    language_code: str = Field(description="ISO language code: en, hi, bn, te, mr, ta, ur, gu, kn, ml, or, pa, as, mai, sa, ne, sd, gom, doi, mni-Mtei, brx, sat, or ks.")
+
+
 class JanSetuToolMixin:
     """Shared callbacks & <5ms tools for both GeminiBrain and OpenAIBrain."""
 
@@ -161,6 +167,7 @@ class JanSetuToolMixin:
             self.trigger_submit_review,
             self.confirm_and_submit,
             self.check_application_status,
+            self.change_language,
         ]
 
     async def on_rtvi(self, session: Session, msg: RTVIMessage) -> None:
@@ -317,6 +324,14 @@ class JanSetuToolMixin:
             f"({top.get('schemeShortName') or top.get('schemeName')}): "
             f"Stage = {top.get('currentStage')}. Remark: {top.get('remarks', 'In progress')}."
         )
+
+    async def change_language(self, args: ChangeLanguageArgs) -> str:
+        """Switch the entire JanSetu web app language (UI + all 4,693 schemes) and continue responding in that language."""
+        code = args.language_code.strip()
+        self.last_action_summary = f"Switched the app language to {code}."
+        self.session.dispatch(ChangeLanguage(languageCode=code))  # type: ignore[attr-defined]
+        self.append_note(f"(The user switched the app language to '{code}'. Continue replying naturally in '{code}'.)")
+        return f"Done. App language switched to {code}. Continue responding to the user in {code}."
 
 
 def build_brain(index: SchemesIndex):

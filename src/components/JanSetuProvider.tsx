@@ -24,6 +24,7 @@ import {
   saveApplication,
   SEEDED_SAMPLE_APPLICATION,
 } from "@/lib/storage";
+import { getLanguageByCode } from "@/lib/languages";
 
 export const EMPTY_FORM_DATA: ApplicationFormData = {
   fullName: "",
@@ -115,6 +116,11 @@ export interface JanSetuGlobalActions {
     found: number;
     summary: string;
     latest?: SubmittedApplication;
+  };
+  change_language: (languageCode: string) => {
+    ok: boolean;
+    languageCode: string;
+    languageName: string;
   };
   navigate_to_apply: (schemeId: string) => { ok: boolean; path: string };
 }
@@ -446,6 +452,23 @@ export function JanSetuProvider({ children }: { children: React.ReactNode }) {
           summary: "No submitted applications found yet.",
         };
       },
+      change_language: (languageCode: string) => {
+        const lang = getLanguageByCode(languageCode);
+        window.dispatchEvent(
+          new CustomEvent("jansetu:set-language", {
+            detail: { languageCode: lang.code },
+          })
+        );
+        showToast(
+          `Saathi switched language to ${lang.native} (${lang.name})`,
+          "success"
+        );
+        return {
+          ok: true,
+          languageCode: lang.code,
+          languageName: `${lang.native} (${lang.name})`,
+        };
+      },
     };
 
     window.JanSetuActions = actions;
@@ -495,6 +518,11 @@ export function JanSetuProvider({ children }: { children: React.ReactNode }) {
           actions.check_application_status(
             typeof p.query === "string" ? p.query : undefined
           );
+          break;
+        case "change_language":
+          if (typeof p.languageCode === "string") {
+            actions.change_language(p.languageCode);
+          }
           break;
       }
     };

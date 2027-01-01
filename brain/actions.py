@@ -52,6 +52,10 @@ class CheckApplicationStatus(Action, name="check_application_status"):
     query: str | None = None
 
 
+class ChangeLanguage(Action, name="change_language"):
+    languageCode: str
+
+
 # ---- Page -> Brain (RTVI ui-event) ----
 
 class PageChanged(AppEvent, name="page_changed"):
