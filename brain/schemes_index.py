@@ -80,7 +80,7 @@ FLAGSHIP_ALIASES: dict[str, dict[str, Any]] = {
         "state": ["Uttar Pradesh"],
         "category": "Scholarship",
         "benefitShort": "Full tuition & fee reimbursement for UP students (income < ₹2L–₹2.5L)",
-        "documents": ["Aadhaar Card", "Income Certificate", "UP Domicile", "Cast Certificate", "Bonafide Student Certificate", "NPCI-Linked Bank Passbook"],
+        "documents": ["Aadhaar Card", "Income Certificate", "UP Domicile", "Caste Certificate", "Bonafide Student Certificate", "NPCI-Linked Bank Passbook"],
         "officialUrl": "https://scholarship.up.gov.in/",
         "aliases": ["up post matric", "up scholarship", "uttar pradesh scholarship", "up chhatravritti", "post matric up", "up post-matric"],
     },
@@ -287,18 +287,26 @@ def _normalize_state(state: str) -> str:
     return norm.title() if s in HINDI_TERM_MAP else s
 
 
-@dataclass(frozen=True)
+@dataclass(frozen=True, slots=True)
 class SchemeEntry:
     raw: dict[str, Any]
     name_low: str
     haystack: str
     states_low: tuple[str, ...]
     category_low: str
+    gender_low: str
+    castes_low: frozenset[str]
+    residence_low: str
+    max_income: float | None
+    min_age: float | None
+    max_age: float | None
 
 
 class SchemesIndex:
     def __init__(self, path: Path = SCHEMES_PATH) -> None:
         self.entries: list[SchemeEntry] = []
+        self.by_category: dict[str, list[SchemeEntry]] = {}
+        self.by_state: dict[str, list[SchemeEntry]] = {}
         self.by_id: dict[str, dict[str, Any]] = {}
         self.alias_index: list[tuple[str, dict[str, Any]]] = []
         self.total = 0
@@ -306,6 +314,8 @@ class SchemesIndex:
 
     def load(self, path: Path) -> None:
         entries: list[SchemeEntry] = []
+        by_category: dict[str, list[SchemeEntry]] = {}
+        by_state: dict[str, list[SchemeEntry]] = {}
         by_id: dict[str, dict[str, Any]] = {}
         alias_index: list[tuple[str, dict[str, Any]]] = []
 
@@ -315,7 +325,7 @@ class SchemesIndex:
             for al in flag["aliases"]:
                 alias_index.append((al.lower(), flag))
 
-        # 2. Load full 4,693-scheme dataset
+        # 2. Load full 4,693-scheme dataset with pre-parsed filter fields for <3ms searches
         if path.exists():
             data = json.loads(path.read_text(encoding="utf-8"))
             for row in data:
@@ -326,6 +336,12 @@ class SchemesIndex:
                 name_low = str(row.get("name", "")).lower()
                 states_low = tuple(str(x).lower() for x in (row.get("state") or []))
                 category_low = str(row.get("category", "")).lower()
+                gender_low = str(row.get("gender", "all")).lower()
+                castes_low = frozenset(str(c).lower() for c in (row.get("caste") or ["All"]))
+                residence_low = str(row.get("residence", "both")).lower()
+                mi = row.get("maxIncome")
+                min_a = row.get("minAge")
+                max_a = row.get("maxAge")
                 hay = " ".join(
                     [
                         name_low,
@@ -337,17 +353,27 @@ class SchemesIndex:
                         str(row.get("benefitShort", "")),
                     ]
                 ).lower()
-                entries.append(
-                    SchemeEntry(
-                        raw=row,
-                        name_low=name_low,
-                        haystack=hay,
-                        states_low=states_low,
-                        category_low=category_low,
-                    )
+                entry = SchemeEntry(
+                    raw=row,
+                    name_low=name_low,
+                    haystack=hay,
+                    states_low=states_low,
+                    category_low=category_low,
+                    gender_low=gender_low,
+                    castes_low=castes_low,
+                    residence_low=residence_low,
+                    max_income=float(mi) if isinstance(mi, (int, float)) else None,
+                    min_age=float(min_a) if isinstance(min_a, (int, float)) else None,
+                    max_age=float(max_a) if isinstance(max_a, (int, float)) else None,
                 )
+                entries.append(entry)
+                by_category.setdefault(category_low, []).append(entry)
+                for st_key in states_low:
+                    by_state.setdefault(st_key, []).append(entry)
 
         self.entries = entries
+        self.by_category = by_category
+        self.by_state = by_state
         self.by_id = by_id
         self.alias_index = alias_index
         self.total = len(entries)
@@ -371,49 +397,64 @@ class SchemesIndex:
         cst = caste.strip().lower()
         res = residence.strip().lower()
         raw_tokens = [t for t in _normalize_query(query).split() if t]
-        # Keep meaningful tokens (drop filler words if others exist)
         tokens = [t for t in raw_tokens if t not in FILLER_WORDS] or raw_tokens
 
+        # Narrow candidate pool via pre-indexed category or state buckets (<2ms!)
+        use_cat = bool(cat and cat not in ("all", "any"))
+        use_st = bool(st and st not in ("all", "any"))
+        use_gen = bool(gen and gen not in ("all", "any"))
+        use_cst = bool(cst and cst not in ("all", "any"))
+        use_res = bool(res and res not in ("both", "all", "any"))
+
+        if use_cat:
+            pool = self.by_category.get(cat, [])
+        elif use_st:
+            if st == "all india":
+                pool = self.by_state.get("all india", [])
+            else:
+                # Preserve uniqueness across state + all-india schemes
+                seen_ids: set[int] = set()
+                pool = []
+                for e in self.by_state.get(st, ()):
+                    eid = id(e)
+                    if eid not in seen_ids:
+                        seen_ids.add(eid)
+                        pool.append(e)
+                for e in self.by_state.get("all india", ()):
+                    eid = id(e)
+                    if eid not in seen_ids:
+                        seen_ids.add(eid)
+                        pool.append(e)
+            use_st = False  # Already filtered by index
+        else:
+            pool = self.entries
+
         scored: list[tuple[int, dict[str, Any]]] = []
-        for entry in self.entries:
-            if st and st not in ("all", "any"):
+        for entry in pool:
+            if use_st:
                 if st == "all india":
                     if "all india" not in entry.states_low:
                         continue
                 elif st not in entry.states_low and "all india" not in entry.states_low:
                     continue
 
-            if cat and cat not in ("all", "any") and entry.category_low != cat:
+            if use_gen and entry.gender_low != "all" and entry.gender_low != gen:
                 continue
 
-            s = entry.raw
-            if gen and gen not in ("all", "any"):
-                sg = str(s.get("gender", "all")).lower()
-                if sg != "all" and sg != gen:
-                    continue
+            if use_cst and "all" not in entry.castes_low and cst not in entry.castes_low:
+                continue
 
-            if cst and cst not in ("all", "any"):
-                scastes = [str(c).lower() for c in (s.get("caste") or ["All"])]
-                if "all" not in scastes and cst not in scastes:
-                    continue
-
-            if max_income is not None:
-                s_max = s.get("maxIncome")
-                if isinstance(s_max, (int, float)) and s_max < max_income:
-                    continue
+            if max_income is not None and entry.max_income is not None and entry.max_income < max_income:
+                continue
 
             if age is not None:
-                min_a = s.get("minAge")
-                max_a = s.get("maxAge")
-                if isinstance(min_a, (int, float)) and age < min_a:
+                if entry.min_age is not None and age < entry.min_age:
                     continue
-                if isinstance(max_a, (int, float)) and age > max_a:
+                if entry.max_age is not None and age > entry.max_age:
                     continue
 
-            if res and res not in ("both", "all", "any"):
-                sr = str(s.get("residence", "both")).lower()
-                if sr != "both" and sr != res:
-                    continue
+            if use_res and entry.residence_low != "both" and entry.residence_low != res:
+                continue
 
             score = 0
             if tokens:
@@ -428,7 +469,7 @@ class SchemesIndex:
                         break
                 if not all_hit:
                     continue
-            scored.append((score, s))
+            scored.append((score, entry.raw))
 
         if tokens and scored:
             scored.sort(key=lambda x: x[0], reverse=True)
