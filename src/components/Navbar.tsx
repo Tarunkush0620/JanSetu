@@ -3,8 +3,9 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { AudioWaveform, Menu, Mic, X } from "lucide-react";
+import { AudioWaveform, ChevronDown, Languages, Menu, Mic, X } from "lucide-react";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
+import { useLanguage } from "@/context/LanguageContext";
 
 const NAV_ITEMS = [
   { href: "/#how", label: "How it works", mobileLabel: "How it works", match: "/__how" },
@@ -17,6 +18,7 @@ const NAV_ITEMS = [
 
 export function Navbar() {
   const pathname = usePathname();
+  const { currentLanguage } = useLanguage();
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
@@ -161,7 +163,25 @@ export function Navbar() {
         </nav>
 
         <div className="mt-3 border-t border-white/15 pt-3.5">
-          <LanguageSwitcher compact onSelect={() => setOpen(false)} />
+          <button
+            type="button"
+            translate="no"
+            onClick={() => {
+              setOpen(false);
+              window.setTimeout(() => {
+                window.dispatchEvent(new CustomEvent("jansetu:open-mobile-lang"));
+              }, 160);
+            }}
+            className="notranslate flex w-full items-center justify-between rounded-full border border-white/25 bg-white/[0.13] py-2 pl-2 pr-3.5 text-sm font-bold text-white transition hover:border-white/45 hover:bg-white/[0.2]"
+          >
+            <span className="inline-flex items-center gap-2.5">
+              <span className="flex h-7 w-7 items-center justify-center rounded-full bg-gradient-to-br from-[#FFD666] to-[#FFB000] text-[#10122B]">
+                <Languages className="h-3.5 w-3.5" aria-hidden="true" />
+              </span>
+              <span>{currentLanguage.native}</span>
+            </span>
+            <ChevronDown className="h-3.5 w-3.5 text-white/75" aria-hidden="true" />
+          </button>
         </div>
 
         <div className="mt-3.5 border-t border-white/15 pt-4">

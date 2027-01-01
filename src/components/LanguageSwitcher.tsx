@@ -37,6 +37,15 @@ export function LanguageSwitcher({
   }, [query]);
 
   useEffect(() => {
+    if (!mobileHeader) return;
+    const onOpenMobileLang = () => setOpen(true);
+    window.addEventListener("jansetu:open-mobile-lang", onOpenMobileLang);
+    return () => {
+      window.removeEventListener("jansetu:open-mobile-lang", onOpenMobileLang);
+    };
+  }, [mobileHeader]);
+
+  useEffect(() => {
     if (!open) return;
     const isDesktopPointer = window.matchMedia(
       "(hover: hover) and (pointer: fine)"
@@ -133,26 +142,19 @@ export function LanguageSwitcher({
             backdropFilter: "blur(28px) saturate(175%)",
             WebkitBackdropFilter: "blur(28px) saturate(175%)",
           }}
-          className={`z-[1000] overflow-hidden rounded-[28px] border border-white/25 text-white shadow-[0_28px_70px_-16px_rgba(12,14,68,0.55),inset_0_1px_0_rgba(255,255,255,0.22)] transition-all duration-200 ${
-            compact
-              ? "relative mt-3 w-full"
-              : mobileHeader
-                ? "fixed left-3 right-3 top-[78px] mx-auto max-w-[390px]"
-                : `absolute top-full mt-3 w-[min(368px,92vw)] ${
-                    align === "right" ? "right-0" : "left-0"
-                  }`
+          className={`z-[1200] flex flex-col overflow-hidden rounded-[28px] border border-white/25 text-white shadow-[0_28px_70px_-16px_rgba(12,14,68,0.55),inset_0_1px_0_rgba(255,255,255,0.22)] transition-all duration-200 ${
+            compact || mobileHeader
+              ? "fixed left-3 right-3 top-[78px] mx-auto max-h-[calc(100dvh-176px)] max-w-[390px]"
+              : `absolute top-full mt-3 w-[min(368px,92vw)] ${
+                  align === "right" ? "right-0" : "left-0"
+                }`
           }`}
         >
           {/* Minimal Smooth Header */}
-          <div className="flex items-center justify-between px-5 pb-3 pt-4">
-            <div className="flex items-center gap-2">
-              <span className="font-display text-[15px] font-extrabold tracking-tight text-white">
-                Language
-              </span>
-              <span className="rounded-full bg-white/[0.14] px-2 py-0.5 text-[10.5px] font-semibold text-white/85">
-                23
-              </span>
-            </div>
+          <div className="flex shrink-0 items-center justify-between px-5 pb-3 pt-4">
+            <span className="font-display text-[15px] font-extrabold tracking-tight text-white">
+              Language
+            </span>
             <button
               type="button"
               onClick={() => setOpen(false)}
@@ -163,9 +165,9 @@ export function LanguageSwitcher({
             </button>
           </div>
 
-          <div className="px-4 pb-3.5">
+          <div className="flex min-h-0 flex-1 flex-col px-4 pb-3.5">
             {/* Soft Pill Search */}
-            <div className="relative mb-3">
+            <div className="relative mb-3 shrink-0">
               <Search
                 className="pointer-events-none absolute left-3.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-white/65"
                 aria-hidden="true"

@@ -2249,6 +2249,8 @@
       position: fixed;
       z-index: 1200;
       width: min(368px, 92vw);
+      max-height: calc(100dvh - 176px);
+      flex-direction: column;
       border-radius: 28px;
       border: 1px solid rgba(255, 255, 255, .25);
       background: linear-gradient(160deg, rgba(43, 43, 214, .74) 0%, rgba(22, 24, 126, .72) 100%);
@@ -2259,7 +2261,8 @@
       box-shadow: 0 28px 70px -16px rgba(12, 14, 68, .55), inset 0 1px 0 rgba(255, 255, 255, .22);
       display: none
     }
-    .lang-pop.open { display: block; animation: langPopIn .2s cubic-bezier(.22, 1, .36, 1) both }
+    .lang-pop.open { display: flex; animation: langPopIn .2s cubic-bezier(.22, 1, .36, 1) both }
+    .lang-body { padding: 0 16px 14px; display: flex; flex-direction: column; min-height: 0; flex: 1 }
     .lang-pop-head {
       display: flex;
       align-items: center;
@@ -2290,8 +2293,7 @@
     }
     .lang-x:hover { background: rgba(255, 255, 255, .24); color: #fff }
     .lang-x svg.lucide { width: 14px; height: 14px }
-    .lang-body { padding: 0 16px 14px }
-    .lang-search-wrap { position: relative; margin-bottom: 12px }
+    .lang-search-wrap { position: relative; margin-bottom: 12px; flex-shrink: 0 }
     .lang-search-wrap svg.lucide {
       position: absolute;
       left: 14px;
@@ -2424,10 +2426,9 @@
 <body>
   <div id="google_translate_element" class="notranslate" translate="no" aria-hidden="true"></div>
   <div id="lang-pop" class="lang-pop notranslate" translate="no" role="dialog" aria-label="Choose app language">
-    <div class="lang-pop-head">
+    <div class="lang-pop-head" style="flex-shrink:0">
       <div class="lang-pop-head-l">
         <b>Language</b>
-        <span class="lang-count-pill">23</span>
       </div>
       <button type="button" class="lang-x" id="lang-x" aria-label="Close language menu"><i data-lucide="x"></i></button>
     </div>
@@ -2460,7 +2461,7 @@
     <div class="mob-bottom">
       <button type="button" class="mob-lang-btn notranslate" translate="no" id="mob-lang-btn">
         <span style="display:inline-flex;align-items:center;gap:9px"><span class="lang-ico-badge"><i data-lucide="languages"></i></span><span id="mob-lang-label">English</span></span>
-        <span style="padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.15);color:#FFE082;font-size:10.5px;font-weight:700">23</span>
+        <i data-lucide="chevron-down" style="width:15px;height:15px;opacity:.75"></i>
       </button>
       <a href="/voice" class="mob-cta"><i data-lucide="mic"></i><span>Voice Brain (Live)</span></a>
       <div class="mob-foot">English · हिन्दी · Hinglish · 23 languages</div>
@@ -3168,16 +3169,21 @@
         icons();
       }
       function openPop(anchor) {
-        if (!pop || !anchor) return;
-        const r = anchor.getBoundingClientRect();
+        if (!pop) return;
+        const isMobileView = window.innerWidth <= 860 || anchor === mBtn || anchor === mTopBtn;
         const w = Math.min(368, window.innerWidth - 24);
-        const top = Math.min(Math.max(12, window.innerHeight - 440), r.bottom + 10);
-        const left = window.innerWidth <= 520
-          ? Math.max(12, (window.innerWidth - w) / 2)
-          : Math.max(12, Math.min(window.innerWidth - w - 12, r.right - w));
-        pop.style.width = w + 'px';
-        pop.style.top = Math.max(12, top) + 'px';
-        pop.style.left = left + 'px';
+        if (isMobileView) {
+          pop.style.width = w + 'px';
+          pop.style.top = '78px';
+          pop.style.left = Math.max(12, (window.innerWidth - w) / 2) + 'px';
+        } else {
+          const r = anchor.getBoundingClientRect();
+          const top = Math.min(Math.max(12, window.innerHeight - 440), r.bottom + 10);
+          const left = Math.max(12, Math.min(window.innerWidth - w - 12, r.right - w));
+          pop.style.width = w + 'px';
+          pop.style.top = Math.max(12, top) + 'px';
+          pop.style.left = left + 'px';
+        }
         pop.classList.add('open');
         if (btn) btn.setAttribute('aria-expanded', 'true');
         if (mTopBtn) mTopBtn.setAttribute('aria-expanded', 'true');
