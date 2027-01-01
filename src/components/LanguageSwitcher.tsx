@@ -38,7 +38,12 @@ export function LanguageSwitcher({
 
   useEffect(() => {
     if (!open) return;
-    const t = window.setTimeout(() => inputRef.current?.focus(), 70);
+    const isDesktopPointer = window.matchMedia(
+      "(hover: hover) and (pointer: fine)"
+    ).matches;
+    const t = isDesktopPointer
+      ? window.setTimeout(() => inputRef.current?.focus(), 70)
+      : null;
     const onOutside = (e: MouseEvent) => {
       if (rootRef.current && !rootRef.current.contains(e.target as Node)) {
         setOpen(false);
@@ -50,7 +55,7 @@ export function LanguageSwitcher({
     document.addEventListener("mousedown", onOutside);
     window.addEventListener("keydown", onKey);
     return () => {
-      window.clearTimeout(t);
+      if (t !== null) window.clearTimeout(t);
       document.removeEventListener("mousedown", onOutside);
       window.removeEventListener("keydown", onKey);
     };

@@ -3182,7 +3182,9 @@
         if (btn) btn.setAttribute('aria-expanded', 'true');
         if (mTopBtn) mTopBtn.setAttribute('aria-expanded', 'true');
         renderGrid(search?.value || '');
-        setTimeout(() => search?.focus(), 40);
+        if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+          setTimeout(() => search?.focus(), 40);
+        }
       }
       function closePop() {
         if (!pop) return;
