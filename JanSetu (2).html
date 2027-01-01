@@ -2207,8 +2207,8 @@
       white-space: nowrap;
       transition: all .2s ease
     }
-    .lang-btn:hover { background: rgba(255, 255, 255, .2); border-color: rgba(255, 176, 0, .65) }
-    .lang-btn[aria-expanded="true"] { background: rgba(255, 255, 255, .22); border-color: rgba(255, 176, 0, .8); box-shadow: 0 0 0 3px rgba(255, 176, 0, .22) }
+    .lang-btn:hover { background: rgba(255, 255, 255, .2); border-color: rgba(255, 255, 255, .45) }
+    .lang-btn[aria-expanded="true"] { background: rgba(255, 255, 255, .22); border-color: rgba(255, 255, 255, .45); box-shadow: 0 8px 24px -8px rgba(10, 12, 48, .45) }
     .lang-ico-badge {
       display: inline-grid;
       place-items: center;
@@ -2217,13 +2217,13 @@
       border-radius: 999px;
       background: linear-gradient(135deg, #FFD666, #FFB000);
       color: #10122B;
-      box-shadow: 0 4px 12px -2px rgba(255, 176, 0, .55);
+      box-shadow: 0 4px 12px -2px rgba(255, 176, 0, .45);
       transition: transform .2s ease
     }
     .lang-btn:hover .lang-ico-badge { transform: scale(1.06) }
     .lang-ico-badge svg.lucide { width: 14px; height: 14px; color: #10122B }
     .lang-chev { width: 14px !important; height: 14px !important; color: rgba(255, 255, 255, .75); transition: transform .2s ease, color .2s ease }
-    .lang-btn[aria-expanded="true"] .lang-chev { transform: rotate(180deg); color: #FFB000 }
+    .lang-btn[aria-expanded="true"] .lang-chev { transform: rotate(180deg); color: #FFD666 }
 
     .mob-lang-btn {
       display: flex;
@@ -2241,94 +2241,85 @@
       cursor: pointer
     }
 
+    @keyframes langPopIn {
+      from { opacity: 0; transform: translateY(-6px) scale(.97) }
+      to { opacity: 1; transform: translateY(0) scale(1) }
+    }
     .lang-pop {
       position: fixed;
       z-index: 1200;
-      width: min(392px, 92vw);
-      border-radius: 24px;
-      border: 1px solid rgba(255, 255, 255, .16);
-      background: linear-gradient(160deg, rgba(28, 31, 86, .95) 0%, rgba(16, 18, 48, .98) 100%);
-      backdrop-filter: blur(26px) saturate(170%);
-      -webkit-backdrop-filter: blur(26px) saturate(170%);
+      width: min(368px, 92vw);
+      border-radius: 28px;
+      border: 1px solid rgba(255, 255, 255, .25);
+      background: linear-gradient(160deg, rgba(43, 43, 214, .74) 0%, rgba(22, 24, 126, .72) 100%);
+      backdrop-filter: blur(28px) saturate(175%);
+      -webkit-backdrop-filter: blur(28px) saturate(175%);
       color: #fff;
       overflow: hidden;
-      box-shadow: 0 32px 80px -20px rgba(8, 10, 36, .82), inset 0 1px 0 rgba(255, 255, 255, .14);
+      box-shadow: 0 28px 70px -16px rgba(12, 14, 68, .55), inset 0 1px 0 rgba(255, 255, 255, .22);
       display: none
     }
-    .lang-pop.open { display: block }
-    .lang-top-bar { height: 4px; width: 100%; background: linear-gradient(90deg, #FFB000 0%, #E0346C 50%, #10A574 100%) }
+    .lang-pop.open { display: block; animation: langPopIn .2s cubic-bezier(.22, 1, .36, 1) both }
     .lang-pop-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 12px 14px;
-      border-bottom: 1px solid rgba(255, 255, 255, .08)
+      padding: 16px 18px 12px
     }
-    .lang-pop-head-l { display: flex; align-items: center; gap: 10px }
-    .lang-head-ico {
-      width: 28px;
-      height: 28px;
-      border-radius: 9px;
-      background: rgba(255, 176, 0, .2);
-      color: #FFD666;
-      display: grid;
-      place-items: center
-    }
-    .lang-head-ico svg.lucide { width: 16px; height: 16px }
-    .lang-pop-head b { display: block; font: 800 14px/1.15 'Bricolage Grotesque', sans-serif; color: #fff }
-    .lang-pop-head small { display: block; font-size: 10.5px; color: #A9AFD6 }
+    .lang-pop-head-l { display: flex; align-items: center; gap: 8px }
+    .lang-pop-head b { font: 800 15px/1.1 'Bricolage Grotesque', sans-serif; letter-spacing: -.01em; color: #fff }
     .lang-count-pill {
-      padding: 3px 10px;
+      padding: 2px 8px;
       border-radius: 999px;
-      border: 1px solid rgba(255, 176, 0, .35);
-      background: rgba(255, 176, 0, .15);
-      color: #FFD666;
+      background: rgba(255, 255, 255, .14);
+      color: rgba(255, 255, 255, .85);
       font-size: 10.5px;
-      font-weight: 700
+      font-weight: 600
     }
     .lang-x {
-      width: 24px;
-      height: 24px;
+      width: 28px;
+      height: 28px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, .08);
-      color: rgba(255, 255, 255, .75);
+      background: rgba(255, 255, 255, .12);
+      color: rgba(255, 255, 255, .85);
       display: grid;
       place-items: center;
-      padding: 0
+      padding: 0;
+      transition: background .15s ease
     }
-    .lang-x:hover { background: rgba(255, 255, 255, .18); color: #fff }
+    .lang-x:hover { background: rgba(255, 255, 255, .24); color: #fff }
     .lang-x svg.lucide { width: 14px; height: 14px }
-    .lang-body { padding: 12px }
-    .lang-search-wrap { position: relative; margin-bottom: 10px }
+    .lang-body { padding: 0 16px 14px }
+    .lang-search-wrap { position: relative; margin-bottom: 12px }
     .lang-search-wrap svg.lucide {
       position: absolute;
-      left: 11px;
+      left: 14px;
       top: 50%;
       transform: translateY(-50%);
       width: 14px;
       height: 14px;
-      color: #A9AFD6;
+      color: rgba(255, 255, 255, .65);
       pointer-events: none
     }
     .lang-search {
       width: 100%;
-      padding: 10px 12px 10px 34px;
-      border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, .12);
-      background: rgba(255, 255, 255, .07);
+      padding: 9px 14px 9px 36px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, .2);
+      background: rgba(255, 255, 255, .11);
       color: #fff;
       font: 500 12.5px Figtree, sans-serif;
       outline: none;
-      transition: border-color .18s ease, background .18s ease, box-shadow .18s ease
+      transition: border-color .18s ease, background .18s ease
     }
-    .lang-search:focus { border-color: rgba(255, 176, 0, .65); background: rgba(255, 255, 255, .1); box-shadow: 0 0 0 3px rgba(255, 176, 0, .18) }
-    .lang-search::placeholder { color: rgba(255, 255, 255, .45) }
+    .lang-search:focus { border-color: rgba(255, 255, 255, .45); background: rgba(255, 255, 255, .18) }
+    .lang-search::placeholder { color: rgba(255, 255, 255, .6) }
     .lang-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 6px;
-      max-height: 286px;
+      max-height: 280px;
       overflow-y: auto;
       padding-right: 4px
     }
@@ -2336,58 +2327,56 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 7px;
-      padding: 8px;
+      gap: 6px;
+      padding: 8px 10px;
       border-radius: 16px;
-      border: 1px solid rgba(255, 255, 255, .07);
-      background: rgba(255, 255, 255, .045);
+      border: 0;
+      background: rgba(255, 255, 255, .06);
       color: rgba(255, 255, 255, .92);
       text-align: left;
       cursor: pointer;
-      transition: background .15s ease, border-color .15s ease, box-shadow .15s ease
+      transition: background .15s ease
     }
-    .lang-opt:hover { background: rgba(255, 255, 255, .1); border-color: rgba(255, 176, 0, .4) }
-    .lang-opt.active { background: linear-gradient(135deg, rgba(255, 176, 0, .22), rgba(43, 43, 214, .25)); border-color: rgba(255, 176, 0, .75); color: #fff; box-shadow: 0 8px 20px -10px rgba(255, 176, 0, .45) }
+    .lang-opt:hover { background: rgba(255, 255, 255, .15) }
+    .lang-opt.active { background: rgba(255, 255, 255, .22); color: #fff; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .28) }
     .lang-opt-l { display: flex; align-items: center; gap: 9px; min-width: 0 }
     .lang-glyph {
-      width: 32px;
-      height: 32px;
-      border-radius: 11px;
+      width: 28px;
+      height: 28px;
+      border-radius: 10px;
       flex: none;
       display: grid;
       place-items: center;
-      background: rgba(255, 255, 255, .1);
-      color: #C7CEFF;
-      font-size: 13px;
+      background: rgba(255, 255, 255, .14);
+      color: rgba(255, 255, 255, .92);
+      font-size: 12.5px;
       font-weight: 800;
       transition: background .15s ease, color .15s ease
     }
-    .lang-opt:hover .lang-glyph { background: rgba(43, 43, 214, .55); color: #fff }
-    .lang-opt.active .lang-glyph { background: #FFB000; color: #10122B; box-shadow: 0 4px 12px -2px rgba(255, 176, 0, .45) }
-    .lang-opt b { display: block; font-size: 13px; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
-    .lang-opt small { display: block; font-size: 10.5px; color: #A9AFD6; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+    .lang-opt:hover .lang-glyph { background: rgba(255, 255, 255, .22) }
+    .lang-opt.active .lang-glyph { background: #FFB000; color: #10122B; box-shadow: 0 3px 10px -2px rgba(255, 176, 0, .45) }
+    .lang-opt b { display: block; font-size: 13px; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #fff }
+    .lang-opt.active b { color: #FFE082 }
+    .lang-opt small { display: block; font-size: 10.5px; color: rgba(255, 255, 255, .65); white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
     .lang-chk {
-      width: 20px;
-      height: 20px;
-      border-radius: 999px;
-      flex: none;
       display: grid;
       place-items: center;
-      background: #10A574;
-      color: #fff
+      color: #FFE082;
+      flex: none
     }
-    .lang-chk svg.lucide { width: 12px; height: 12px }
+    .lang-chk svg.lucide { width: 14px; height: 14px }
     .lang-pop-foot {
       display: flex;
       align-items: center;
-      gap: 7px;
+      justify-content: center;
+      gap: 6px;
       padding: 10px 14px;
-      border-top: 1px solid rgba(255, 255, 255, .08);
-      background: rgba(13, 15, 40, .72);
+      border-top: 1px solid rgba(255, 255, 255, .12);
+      background: rgba(255, 255, 255, .06);
       font-size: 11px;
-      color: #B6BDFF
+      color: rgba(255, 255, 255, .82)
     }
-    .lang-pop-foot svg.lucide { width: 14px; height: 14px; color: #FFB000; flex: none }
+    .lang-pop-foot svg.lucide { width: 13px; height: 13px; color: #FFD666; flex: none }
     .lang-pop-foot strong { color: #fff }
     nav .nav-links { display: inline-flex; align-items: center }
     @media(max-width:860px) {
@@ -2399,16 +2388,12 @@
 <body>
   <div id="google_translate_element" class="notranslate" translate="no" aria-hidden="true"></div>
   <div id="lang-pop" class="lang-pop notranslate" translate="no" role="dialog" aria-label="Choose app language">
-    <div class="lang-top-bar"></div>
     <div class="lang-pop-head">
       <div class="lang-pop-head-l">
-        <span class="lang-head-ico"><i data-lucide="languages"></i></span>
-        <div><b>App Language</b><small>UI + all 4,693 schemes</small></div>
+        <b>Language</b>
+        <span class="lang-count-pill">23</span>
       </div>
-      <div style="display:flex;align-items:center;gap:6px">
-        <span class="lang-count-pill">23 langs</span>
-        <button type="button" class="lang-x" id="lang-x" aria-label="Close language menu"><i data-lucide="x"></i></button>
-      </div>
+      <button type="button" class="lang-x" id="lang-x" aria-label="Close language menu"><i data-lucide="x"></i></button>
     </div>
     <div class="lang-body">
       <div class="lang-search-wrap">
@@ -2419,7 +2404,7 @@
     </div>
     <div class="lang-pop-foot">
       <i data-lucide="mic"></i>
-      <span>Say <strong>&ldquo;Hindi mein kar do&rdquo;</strong> to switch by voice</span>
+      <span>Or say <strong>&ldquo;Hindi mein kar do&rdquo;</strong></span>
     </div>
   </div>
   <div id="bar"></div>

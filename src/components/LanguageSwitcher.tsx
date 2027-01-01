@@ -73,10 +73,10 @@ export function LanguageSwitcher({
         aria-haspopup="listbox"
         aria-expanded={open}
         aria-label={`Change language (current: ${currentLanguage.name})`}
-        className={`group inline-flex items-center gap-2 rounded-full border text-white backdrop-blur-md transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFB000] ${
+        className={`group inline-flex items-center gap-2 rounded-full border text-white backdrop-blur-md transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60 ${
           open
-            ? "border-[#FFB000]/80 bg-white/[0.22] shadow-[0_0_0_3px_rgba(255,176,0,0.22)]"
-            : "border-white/25 bg-white/[0.12] hover:border-[#FFB000]/65 hover:bg-white/[0.2]"
+            ? "border-white/45 bg-white/[0.22] shadow-[0_8px_24px_-8px_rgba(10,12,48,0.45)]"
+            : "border-white/25 bg-white/[0.12] hover:border-white/45 hover:bg-white/[0.2]"
         } ${
           compact
             ? "w-full justify-between py-2 pl-2 pr-3.5 text-sm font-bold"
@@ -84,24 +84,17 @@ export function LanguageSwitcher({
         }`}
       >
         <span className="inline-flex items-center gap-2">
-          <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#FFD666] to-[#FFB000] text-[#10122B] shadow-[0_4px_12px_-2px_rgba(255,176,0,0.55)] transition-transform duration-200 group-hover:scale-105">
+          <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#FFD666] to-[#FFB000] text-[#10122B] shadow-[0_4px_12px_-2px_rgba(255,176,0,0.45)] transition-transform duration-200 group-hover:scale-105">
             <Languages className="h-3.5 w-3.5" aria-hidden="true" />
           </span>
           <span className="whitespace-nowrap">{currentLanguage.native}</span>
         </span>
-        <span className="inline-flex items-center gap-1.5">
-          {compact ? (
-            <span className="rounded-full bg-white/15 px-2 py-0.5 text-[10.5px] font-bold text-[#FFE082]">
-              23
-            </span>
-          ) : null}
-          <ChevronDown
-            className={`h-3.5 w-3.5 text-white/75 transition-transform duration-200 ${
-              open ? "rotate-180 text-[#FFB000]" : ""
-            }`}
-            aria-hidden="true"
-          />
-        </span>
+        <ChevronDown
+          className={`h-3.5 w-3.5 text-white/75 transition-transform duration-200 ${
+            open ? "rotate-180 text-[#FFD666]" : ""
+          }`}
+          aria-hidden="true"
+        />
       </button>
 
       {open ? (
@@ -110,56 +103,43 @@ export function LanguageSwitcher({
           aria-label="Choose app language"
           style={{
             background:
-              "linear-gradient(160deg, rgba(28,31,86,0.95) 0%, rgba(16,18,48,0.98) 100%)",
-            backdropFilter: "blur(26px) saturate(170%)",
-            WebkitBackdropFilter: "blur(26px) saturate(170%)",
+              "linear-gradient(160deg, rgba(43,43,214,0.74) 0%, rgba(22,24,126,0.72) 100%)",
+            backdropFilter: "blur(28px) saturate(175%)",
+            WebkitBackdropFilter: "blur(28px) saturate(175%)",
           }}
-          className={`z-[1000] mt-2.5 overflow-hidden rounded-[24px] border border-white/[0.16] text-white shadow-[0_32px_80px_-20px_rgba(8,10,36,0.82),inset_0_1px_0_rgba(255,255,255,0.14)] ${
+          className={`z-[1000] mt-3 overflow-hidden rounded-[28px] border border-white/25 text-white shadow-[0_28px_70px_-16px_rgba(12,14,68,0.55),inset_0_1px_0_rgba(255,255,255,0.22)] transition-all duration-200 ${
             compact
               ? "relative w-full"
-              : `absolute top-full w-[min(392px,92vw)] ${
+              : `absolute top-full w-[min(368px,92vw)] ${
                   align === "right" ? "right-0" : "left-0"
                 }`
           }`}
         >
-          {/* Tricolor Civic Top Accent */}
-          <div className="civic-accent-bar h-1 w-full" />
-
-          {/* Header */}
-          <div className="flex items-center justify-between border-b border-white/[0.08] px-4 py-3">
-            <div className="flex items-center gap-2.5">
-              <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#FFB000]/20 text-[#FFD666]">
-                <Languages className="h-4 w-4" aria-hidden="true" />
-              </span>
-              <div>
-                <p className="font-display text-sm font-extrabold leading-tight text-white">
-                  App Language
-                </p>
-                <p className="text-[10.5px] font-medium text-[#A9AFD6]">
-                  UI + all 4,693 schemes
-                </p>
-              </div>
-            </div>
+          {/* Minimal Smooth Header */}
+          <div className="flex items-center justify-between px-5 pb-3 pt-4">
             <div className="flex items-center gap-2">
-              <span className="rounded-full border border-[#FFB000]/35 bg-[#FFB000]/15 px-2.5 py-0.5 text-[10.5px] font-bold text-[#FFD666]">
-                23 langs
+              <span className="font-display text-[15px] font-extrabold tracking-tight text-white">
+                Language
               </span>
-              <button
-                type="button"
-                onClick={() => setOpen(false)}
-                aria-label="Close language menu"
-                className="flex h-6 w-6 items-center justify-center rounded-full bg-white/[0.08] text-white/70 transition hover:bg-white/[0.16] hover:text-white"
-              >
-                <X className="h-3.5 w-3.5" aria-hidden="true" />
-              </button>
+              <span className="rounded-full bg-white/[0.14] px-2 py-0.5 text-[10.5px] font-semibold text-white/85">
+                23
+              </span>
             </div>
+            <button
+              type="button"
+              onClick={() => setOpen(false)}
+              aria-label="Close language menu"
+              className="flex h-7 w-7 items-center justify-center rounded-full bg-white/[0.12] text-white/80 transition hover:bg-white/[0.22] hover:text-white"
+            >
+              <X className="h-3.5 w-3.5" aria-hidden="true" />
+            </button>
           </div>
 
-          <div className="p-3">
-            {/* Refined Search Input */}
-            <div className="relative mb-2.5">
+          <div className="px-4 pb-3.5">
+            {/* Soft Pill Search */}
+            <div className="relative mb-3">
               <Search
-                className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#A9AFD6]"
+                className="pointer-events-none absolute left-3.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-white/65"
                 aria-hidden="true"
               />
               <input
@@ -168,24 +148,24 @@ export function LanguageSwitcher({
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search Hindi, Tamil, Bangla…"
-                className="w-full rounded-xl border border-white/[0.12] bg-white/[0.07] py-2.5 pl-9 pr-8 text-xs font-medium text-white placeholder:text-white/45 transition focus:border-[#FFB000]/65 focus:bg-white/[0.1] focus:outline-none focus:ring-2 focus:ring-[#FFB000]/18"
+                className="w-full rounded-full border border-white/20 bg-white/[0.11] py-2 pl-9 pr-8 text-xs font-medium text-white placeholder:text-white/60 transition focus:border-white/45 focus:bg-white/[0.18] focus:outline-none"
               />
               {query ? (
                 <button
                   type="button"
                   onClick={() => setQuery("")}
                   aria-label="Clear search"
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-white/60 hover:text-white"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-white/70 hover:text-white"
                 >
                   <X className="h-3.5 w-3.5" />
                 </button>
               ) : null}
             </div>
 
-            {/* 2-Column Native Script Grid */}
+            {/* Smooth Translucent 2-Column List */}
             <div
               role="listbox"
-              className="grid max-h-[286px] grid-cols-2 gap-1.5 overflow-y-auto pr-1"
+              className="grid max-h-[280px] grid-cols-2 gap-1.5 overflow-y-auto pr-1"
             >
               {filtered.map((lang) => {
                 const active = lang.code === currentLang;
@@ -196,52 +176,57 @@ export function LanguageSwitcher({
                     role="option"
                     aria-selected={active}
                     onClick={() => handlePick(lang.code)}
-                    className={`group/item flex items-center justify-between gap-2 rounded-2xl border p-2 text-left transition-all duration-150 ${
+                    className={`group/item flex items-center justify-between gap-2 rounded-2xl px-2.5 py-2 text-left transition-all duration-150 ${
                       active
-                        ? "border-[#FFB000]/75 bg-gradient-to-br from-[#FFB000]/22 to-[#2B2BD6]/25 text-white shadow-[0_8px_20px_-10px_rgba(255,176,0,0.45)]"
-                        : "border-white/[0.07] bg-white/[0.045] text-white/90 hover:border-[#FFB000]/40 hover:bg-white/[0.1]"
+                        ? "bg-white/[0.22] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.28)]"
+                        : "bg-white/[0.06] text-white/92 hover:bg-white/[0.15]"
                     }`}
                   >
                     <div className="flex min-w-0 items-center gap-2.5">
                       <span
-                        className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-xl text-[13px] font-extrabold transition ${
+                        className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-xl text-[12.5px] font-extrabold transition ${
                           active
-                            ? "bg-[#FFB000] text-[#10122B] shadow-md shadow-[#FFB000]/40"
-                            : "bg-white/[0.1] text-[#C7CEFF] group-hover/item:bg-[#2B2BD6]/55 group-hover/item:text-white"
+                            ? "bg-[#FFB000] text-[#10122B] shadow-sm"
+                            : "bg-white/[0.14] text-white/90 group-hover/item:bg-white/[0.22]"
                         }`}
                       >
                         {lang.glyph}
                       </span>
                       <div className="min-w-0">
-                        <div className="truncate text-[13px] font-bold leading-tight">
+                        <div
+                          className={`truncate text-[13px] font-bold leading-tight ${
+                            active ? "text-[#FFE082]" : "text-white"
+                          }`}
+                        >
                           {lang.native}
                         </div>
-                        <div className="truncate text-[10.5px] text-[#A9AFD6]">
+                        <div className="truncate text-[10.5px] text-white/65">
                           {lang.name}
                         </div>
                       </div>
                     </div>
                     {active ? (
-                      <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#10A574] text-white">
-                        <Check className="h-3 w-3" aria-hidden="true" />
-                      </span>
+                      <Check
+                        className="h-3.5 w-3.5 shrink-0 text-[#FFE082]"
+                        aria-hidden="true"
+                      />
                     ) : null}
                   </button>
                 );
               })}
               {filtered.length === 0 ? (
-                <p className="col-span-2 py-7 text-center text-xs text-[#A9AFD6]">
+                <p className="col-span-2 py-7 text-center text-xs text-white/70">
                   No language matched &ldquo;{query}&rdquo;
                 </p>
               ) : null}
             </div>
           </div>
 
-          {/* Voice Tip Footer */}
-          <div className="flex items-center gap-2 border-t border-white/[0.08] bg-[#0D0F28]/70 px-4 py-2.5 text-[11px] text-[#B6BDFF]">
-            <Mic className="h-3.5 w-3.5 shrink-0 text-[#FFB000]" aria-hidden="true" />
+          {/* Subtle Voice Hint Footer */}
+          <div className="flex items-center justify-center gap-1.5 border-t border-white/[0.12] bg-white/[0.06] px-4 py-2.5 text-[11px] text-white/80">
+            <Mic className="h-3 w-3 shrink-0 text-[#FFD666]" aria-hidden="true" />
             <span className="truncate">
-              Say <strong className="text-white">&ldquo;Hindi mein kar do&rdquo;</strong> to switch by voice
+              Or say <strong className="text-white">&ldquo;Hindi mein kar do&rdquo;</strong>
             </span>
           </div>
         </div>
