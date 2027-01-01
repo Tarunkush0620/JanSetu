@@ -7,12 +7,14 @@ import { useLanguage } from "@/context/LanguageContext";
 
 interface LanguageSwitcherProps {
   compact?: boolean;
+  mobileHeader?: boolean;
   align?: "left" | "right";
   onSelect?: () => void;
 }
 
 export function LanguageSwitcher({
   compact = false,
+  mobileHeader = false,
   align = "right",
   onSelect,
 }: LanguageSwitcherProps) {
@@ -80,21 +82,40 @@ export function LanguageSwitcher({
         } ${
           compact
             ? "w-full justify-between py-2 pl-2 pr-3.5 text-sm font-bold"
-            : "py-1.5 pl-1.5 pr-3 text-[0.9rem] font-semibold"
+            : mobileHeader
+              ? "h-11 gap-1.5 pl-1.5 pr-2.5 text-xs font-bold"
+              : "py-1.5 pl-1.5 pr-3 text-[0.9rem] font-semibold"
         }`}
       >
         <span className="inline-flex items-center gap-2">
-          <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#FFD666] to-[#FFB000] text-[#10122B] shadow-[0_4px_12px_-2px_rgba(255,176,0,0.45)] transition-transform duration-200 group-hover:scale-105">
-            <Languages className="h-3.5 w-3.5" aria-hidden="true" />
+          <span
+            className={`flex shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#FFD666] to-[#FFB000] text-[#10122B] shadow-[0_4px_12px_-2px_rgba(255,176,0,0.45)] transition-transform duration-200 group-hover:scale-105 ${
+              mobileHeader ? "h-8 w-8" : "h-7 w-7"
+            }`}
+          >
+            <Languages
+              className={mobileHeader ? "h-4 w-4" : "h-3.5 w-3.5"}
+              aria-hidden="true"
+            />
           </span>
-          <span className="whitespace-nowrap">{currentLanguage.native}</span>
+          <span
+            className={
+              mobileHeader
+                ? "hidden max-w-[78px] truncate whitespace-nowrap min-[400px]:inline"
+                : "whitespace-nowrap"
+            }
+          >
+            {currentLanguage.native}
+          </span>
         </span>
-        <ChevronDown
-          className={`h-3.5 w-3.5 text-white/75 transition-transform duration-200 ${
-            open ? "rotate-180 text-[#FFD666]" : ""
-          }`}
-          aria-hidden="true"
-        />
+        {mobileHeader ? null : (
+          <ChevronDown
+            className={`h-3.5 w-3.5 text-white/75 transition-transform duration-200 ${
+              open ? "rotate-180 text-[#FFD666]" : ""
+            }`}
+            aria-hidden="true"
+          />
+        )}
       </button>
 
       {open ? (
@@ -107,12 +128,14 @@ export function LanguageSwitcher({
             backdropFilter: "blur(28px) saturate(175%)",
             WebkitBackdropFilter: "blur(28px) saturate(175%)",
           }}
-          className={`z-[1000] mt-3 overflow-hidden rounded-[28px] border border-white/25 text-white shadow-[0_28px_70px_-16px_rgba(12,14,68,0.55),inset_0_1px_0_rgba(255,255,255,0.22)] transition-all duration-200 ${
+          className={`z-[1000] overflow-hidden rounded-[28px] border border-white/25 text-white shadow-[0_28px_70px_-16px_rgba(12,14,68,0.55),inset_0_1px_0_rgba(255,255,255,0.22)] transition-all duration-200 ${
             compact
-              ? "relative w-full"
-              : `absolute top-full w-[min(368px,92vw)] ${
-                  align === "right" ? "right-0" : "left-0"
-                }`
+              ? "relative mt-3 w-full"
+              : mobileHeader
+                ? "fixed left-3 right-3 top-[78px] mx-auto max-w-[390px]"
+                : `absolute top-full mt-3 w-[min(368px,92vw)] ${
+                    align === "right" ? "right-0" : "left-0"
+                  }`
           }`}
         >
           {/* Minimal Smooth Header */}

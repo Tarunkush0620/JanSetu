@@ -72,15 +72,18 @@ export function Navbar() {
             <LanguageSwitcher />
           </nav>
 
-          <button
-            type="button"
-            className="inline-flex h-11 w-11 items-center justify-center rounded-[14px] border border-white/25 bg-white/15 text-white hover:bg-white/25 md:hidden"
-            onClick={() => setOpen(true)}
-            aria-label="Open navigation menu"
-            aria-expanded={open}
-          >
-            <Menu className="h-5 w-5" />
-          </button>
+          <div className="flex items-center gap-2 md:hidden">
+            <LanguageSwitcher mobileHeader />
+            <button
+              type="button"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-[14px] border border-white/25 bg-white/15 text-white hover:bg-white/25"
+              onClick={() => setOpen(true)}
+              aria-label="Open navigation menu"
+              aria-expanded={open}
+            >
+              <Menu className="h-5 w-5" />
+            </button>
+          </div>
         </div>
       </header>
 

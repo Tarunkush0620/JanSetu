@@ -2378,6 +2378,35 @@
     }
     .lang-pop-foot svg.lucide { width: 13px; height: 13px; color: #FFD666; flex: none }
     .lang-pop-foot strong { color: #fff }
+    .mob-actions {
+      display: none;
+      align-items: center;
+      gap: 8px
+    }
+    .mob-top-lang-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 44px;
+      padding: 0 11px 0 6px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, .25);
+      background: rgba(255, 255, 255, .14);
+      color: #fff;
+      font: 700 12.5px/1 Figtree, sans-serif;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background .18s ease, border-color .18s ease
+    }
+    .mob-top-lang-btn:hover { background: rgba(255, 255, 255, .22); border-color: rgba(255, 255, 255, .45) }
+    .mob-top-lang-btn .lang-ico-badge { width: 32px; height: 32px }
+    .mob-top-lang-btn .lang-ico-badge svg.lucide { width: 16px; height: 16px }
+    @media(max-width:400px) {
+      .mob-top-lang-btn { padding: 0 6px }
+      #mob-top-lang-label { display: none }
+    }
     nav .nav-links { display: inline-flex; align-items: center }
     nav .nav-links a { white-space: nowrap }
     @media(max-width:1024px) {
@@ -2387,6 +2416,7 @@
     @media(max-width:860px) {
       nav .nav-links { display: none !important }
       .lang-btn { display: none !important }
+      .mob-actions { display: inline-flex !important }
     }
   </style>
 </head>
@@ -2442,8 +2472,14 @@
         <span class="logo notranslate" translate="no"><i data-lucide="audio-waveform"></i>JanSetu</span>
         <span class="nav-links"><a href="#how">How it works</a><a href="#schemes">Schemes</a><a href="/schemes">All
             India</a><a href="#apply">Apply</a><a href="/status">Status</a><a href="/voice">Voice Brain</a><button type="button" class="lang-btn notranslate" translate="no" id="lang-btn" aria-haspopup="listbox" aria-expanded="false"><span class="lang-ico-badge"><i data-lucide="languages"></i></span><span id="lang-label">English</span><i data-lucide="chevron-down" class="lang-chev"></i></button></span>
-        <button type="button" class="mob-toggle" id="mob-btn" aria-label="Open menu" aria-expanded="false"><i
-            data-lucide="menu"></i></button>
+        <div class="mob-actions">
+          <button type="button" class="mob-top-lang-btn notranslate" translate="no" id="mob-top-lang-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="Change language">
+            <span class="lang-ico-badge"><i data-lucide="languages"></i></span>
+            <span id="mob-top-lang-label">English</span>
+          </button>
+          <button type="button" class="mob-toggle" id="mob-btn" aria-label="Open menu" aria-expanded="false"><i
+              data-lucide="menu"></i></button>
+        </div>
       </nav>
       <div class="split">
         <div>
@@ -3065,13 +3101,14 @@
         }
       };
       let curLang = findLang((() => { try { return localStorage.getItem(LANG_KEY); } catch { return null; } })() || readCookie())[0];
-      const pop = $('lang-pop'), grid = $('lang-grid'), search = $('lang-search'), btn = $('lang-btn'), mBtn = $('mob-lang-btn');
+      const pop = $('lang-pop'), grid = $('lang-grid'), search = $('lang-search'), btn = $('lang-btn'), mBtn = $('mob-lang-btn'), mTopBtn = $('mob-top-lang-btn');
       let scriptLoaded = false, retryId = null;
 
       function syncLabels() {
         const l = findLang(curLang);
         if ($('lang-label')) $('lang-label').textContent = l[2];
         if ($('mob-lang-label')) $('mob-lang-label').textContent = l[2];
+        if ($('mob-top-lang-label')) $('mob-top-lang-label').textContent = l[2];
         document.documentElement.setAttribute('dir', RTL.has(l[0]) ? 'rtl' : 'ltr');
         document.documentElement.setAttribute('lang', l[0]);
       }
@@ -3133,13 +3170,17 @@
       function openPop(anchor) {
         if (!pop || !anchor) return;
         const r = anchor.getBoundingClientRect();
-        const w = Math.min(392, window.innerWidth * 0.92);
-        const top = Math.min(window.innerHeight - 460, r.bottom + 10);
-        const left = Math.max(12, Math.min(window.innerWidth - w - 12, r.right - w));
+        const w = Math.min(368, window.innerWidth - 24);
+        const top = Math.min(Math.max(12, window.innerHeight - 440), r.bottom + 10);
+        const left = window.innerWidth <= 520
+          ? Math.max(12, (window.innerWidth - w) / 2)
+          : Math.max(12, Math.min(window.innerWidth - w - 12, r.right - w));
+        pop.style.width = w + 'px';
         pop.style.top = Math.max(12, top) + 'px';
         pop.style.left = left + 'px';
         pop.classList.add('open');
         if (btn) btn.setAttribute('aria-expanded', 'true');
+        if (mTopBtn) mTopBtn.setAttribute('aria-expanded', 'true');
         renderGrid(search?.value || '');
         setTimeout(() => search?.focus(), 40);
       }
@@ -3147,13 +3188,15 @@
         if (!pop) return;
         pop.classList.remove('open');
         if (btn) btn.setAttribute('aria-expanded', 'false');
+        if (mTopBtn) mTopBtn.setAttribute('aria-expanded', 'false');
       }
       btn?.addEventListener('click', e => { e.stopPropagation(); pop.classList.contains('open') ? closePop() : openPop(btn); });
+      mTopBtn?.addEventListener('click', e => { e.stopPropagation(); pop.classList.contains('open') ? closePop() : openPop(mTopBtn); });
       $('lang-x')?.addEventListener('click', closePop);
       mBtn?.addEventListener('click', e => { e.stopPropagation(); if (typeof setMobMenu === 'function') setMobMenu(false); openPop(mBtn); });
       search?.addEventListener('input', () => renderGrid(search.value));
       grid?.addEventListener('click', e => { const o = e.target.closest('.lang-opt'); if (!o) return; closePop(); applyLang(o.dataset.lang); });
-      document.addEventListener('click', e => { if (pop?.classList.contains('open') && !pop.contains(e.target) && e.target !== btn && e.target !== mBtn) closePop(); });
+      document.addEventListener('click', e => { if (pop?.classList.contains('open') && !pop.contains(e.target) && !btn?.contains(e.target) && !mBtn?.contains(e.target) && !mTopBtn?.contains(e.target)) closePop(); });
       document.addEventListener('keydown', e => { if (e.key === 'Escape') closePop(); });
       syncLabels();
       ensureGT();
