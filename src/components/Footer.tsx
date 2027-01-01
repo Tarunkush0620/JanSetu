@@ -28,14 +28,21 @@ export function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="relative overflow-hidden border-t border-white/[0.08] bg-[#090B1F] text-[#DCE0FF]">
-      {/* Subtle Civic Tricolor Top Strip */}
-      <div className="civic-accent-bar h-1 w-full" aria-hidden="true" />
-
-      {/* Soft Ultramarine Ambient Glow */}
+    <footer
+      className="relative overflow-hidden rounded-t-[36px] text-white shadow-[0_-18px_56px_-22px_rgba(43,43,214,0.45)]"
+      style={{
+        background:
+          "linear-gradient(155deg, #2B2BD6 0%, #2020B5 52%, #141578 100%)",
+      }}
+    >
+      {/* Signature Subtle Glow Orbs */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-28 left-1/4 h-64 w-96 rounded-full bg-[#2B2BD6]/15 blur-3xl"
+        className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[#FFB000]/20 blur-3xl"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -bottom-24 left-12 h-64 w-80 rounded-full bg-[#5C62FF]/35 blur-3xl"
       />
 
       <div className="relative z-10 w-full px-6 pb-24 pt-12 md:px-10 md:pb-10 lg:px-14">
@@ -47,14 +54,14 @@ export function Footer() {
               translate="no"
               className="notranslate inline-flex items-center gap-2.5 font-display text-2xl font-extrabold tracking-tight text-white"
             >
-              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-[#2B2BD6] to-[#1B1C8A] text-[#FFB000] shadow-lg shadow-[#2B2BD6]/35">
+              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/[0.16] text-[#FFB000] ring-1 ring-white/25 backdrop-blur-md">
                 <AudioWaveform className="h-5 w-5" aria-hidden="true" />
               </span>
               <span>JanSetu</span>
-              <span className="text-base font-bold text-[#9DA3CC]">· जनसेतु</span>
+              <span className="text-base font-bold text-[#DCE0FF]">· जनसेतु</span>
             </Link>
 
-            <p className="mt-4 max-w-sm text-sm leading-relaxed text-[#A8AED4]">
+            <p className="mt-4 max-w-sm text-sm leading-relaxed text-[#E3E5FF]">
               Aapka haq, aapki bhasha. A voice-first guide to discover and
               understand Central and State government schemes across India in
               your own language.
@@ -62,16 +69,16 @@ export function Footer() {
 
             {/* Real Coverage Pills */}
             <div className="mt-5 flex flex-wrap gap-2">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-white/[0.1] bg-white/[0.05] px-3 py-1 text-[11.5px] font-semibold text-[#DCE0FF]">
-                <Database className="h-3.5 w-3.5 text-[#FFB000]" aria-hidden="true" />
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/[0.12] px-3 py-1 text-[11.5px] font-semibold text-white backdrop-blur-sm">
+                <Database className="h-3.5 w-3.5 text-[#FFD666]" aria-hidden="true" />
                 4,693 Schemes
               </span>
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-white/[0.1] bg-white/[0.05] px-3 py-1 text-[11.5px] font-semibold text-[#DCE0FF]">
-                <MapPin className="h-3.5 w-3.5 text-[#34D399]" aria-hidden="true" />
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/[0.12] px-3 py-1 text-[11.5px] font-semibold text-white backdrop-blur-sm">
+                <MapPin className="h-3.5 w-3.5 text-[#7CE5BE]" aria-hidden="true" />
                 28 States · 8 UTs
               </span>
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-white/[0.1] bg-white/[0.05] px-3 py-1 text-[11.5px] font-semibold text-[#DCE0FF]">
-                <Globe className="h-3.5 w-3.5 text-[#8E96FF]" aria-hidden="true" />
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/[0.12] px-3 py-1 text-[11.5px] font-semibold text-white backdrop-blur-sm">
+                <Globe className="h-3.5 w-3.5 text-[#FFD666]" aria-hidden="true" />
                 23 Languages
               </span>
             </div>
@@ -79,7 +86,7 @@ export function Footer() {
 
           {/* Explore Links */}
           <div>
-            <h3 className="font-display text-xs font-extrabold uppercase tracking-[0.14em] text-[#FFB000]">
+            <h3 className="font-display text-xs font-extrabold uppercase tracking-[0.14em] text-[#FFD666]">
               Explore
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm">
@@ -87,7 +94,7 @@ export function Footer() {
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="inline-flex items-center text-[#B9BFE3] transition-all duration-150 hover:translate-x-0.5 hover:text-white"
+                    className="inline-flex items-center font-medium text-[#E8EAFF] transition-all duration-150 hover:translate-x-0.5 hover:text-[#FFD666]"
                   >
                     {item.label}
                   </Link>
@@ -98,7 +105,7 @@ export function Footer() {
 
           {/* Official Government Portals */}
           <div>
-            <h3 className="font-display text-xs font-extrabold uppercase tracking-[0.14em] text-[#FFB000]">
+            <h3 className="font-display text-xs font-extrabold uppercase tracking-[0.14em] text-[#FFD666]">
               Official Portals
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm">
@@ -108,11 +115,11 @@ export function Footer() {
                     href={item.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group inline-flex items-center gap-1 text-[#B9BFE3] transition-colors hover:text-white"
+                    className="group inline-flex items-center gap-1 font-medium text-[#E8EAFF] transition-colors hover:text-[#FFD666]"
                   >
                     <span>{item.label}</span>
                     <ArrowUpRight
-                      className="h-3.5 w-3.5 text-white/45 transition-transform duration-150 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#FFB000]"
+                      className="h-3.5 w-3.5 text-white/60 transition-transform duration-150 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#FFD666]"
                       aria-hidden="true"
                     />
                   </a>
@@ -121,21 +128,21 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Trust & Privacy Card */}
-          <div className="h-fit rounded-[22px] border border-white/[0.1] bg-gradient-to-br from-[#141738]/90 to-[#0E1026]/90 p-5 shadow-lg">
+          {/* Frosted Glass Trust & Privacy Card */}
+          <div className="h-fit rounded-[24px] border border-white/20 bg-white/[0.11] p-5 shadow-[0_18px_40px_-18px_rgba(10,12,56,0.5)] backdrop-blur-md">
             <div className="flex items-start gap-3">
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#10A574]/18 text-[#34D399]">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#10A574]/28 text-[#7CE5BE] ring-1 ring-[#7CE5BE]/30">
                 <ShieldCheck className="h-5 w-5" aria-hidden="true" />
               </span>
               <div className="text-xs leading-relaxed">
                 <p className="font-display text-sm font-bold text-white">
                   Privacy &amp; Verification
                 </p>
-                <p className="mt-1.5 text-[#A8AED4]">
+                <p className="mt-1.5 text-[#E3E5FF]">
                   Application drafts and tracking stay locally in your browser
                   and are never sent to external servers. Always verify final
                   eligibility, deadlines, and submissions on official{" "}
-                  <code className="rounded bg-white/[0.08] px-1.5 py-0.5 font-mono text-[11px] text-white">
+                  <code className="rounded bg-white/[0.16] px-1.5 py-0.5 font-mono text-[11px] font-semibold text-white">
                     .gov.in
                   </code>{" "}
                   portals.
@@ -145,17 +152,17 @@ export function Footer() {
           </div>
         </div>
 
-        {/* Clean Bottom Bar */}
-        <div className="mt-10 flex flex-col items-start justify-between gap-3 border-t border-white/[0.08] pt-6 text-xs text-[#8D93BA] sm:flex-row sm:items-center">
+        {/* Clean Bottom Bar (padded right on desktop to clear floating Saathi pill) */}
+        <div className="mt-10 flex flex-col items-start justify-between gap-2 border-t border-white/15 pt-6 text-xs text-[#DCE0FF] sm:flex-row sm:items-center md:pr-[340px]">
           <p>
             &copy; {year}{" "}
-            <span translate="no" className="notranslate font-semibold text-white">
+            <span translate="no" className="notranslate font-bold text-white">
               JanSetu
             </span>
             . Open source under the MIT License.
           </p>
-          <p className="text-[11.5px]">
-            Independent citizen-help portal · Not affiliated with any government ministry.
+          <p className="text-[11.5px] text-[#CFD4FF]">
+            Independent citizen-help portal · Not affiliated with any ministry.
           </p>
         </div>
       </div>
