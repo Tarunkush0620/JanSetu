@@ -2193,22 +2193,37 @@
     .lang-btn {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
+      gap: 8px;
       margin-left: 24px;
-      padding: 7px 14px;
+      padding: 5px 12px 5px 5px;
       border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, .28);
-      background: rgba(255, 255, 255, .14);
+      border: 1px solid rgba(255, 255, 255, .25);
+      background: rgba(255, 255, 255, .12);
       color: #fff;
-      font: 600 .92rem/1 Figtree, sans-serif;
+      font: 600 .9rem/1 Figtree, sans-serif;
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
       cursor: pointer;
       white-space: nowrap;
-      transition: background .18s ease, border-color .18s ease
+      transition: all .2s ease
     }
-    .lang-btn:hover { background: rgba(255, 255, 255, .24); border-color: rgba(255, 176, 0, .75) }
-    .lang-btn svg.lucide { width: 16px; height: 16px; color: #FFB000 }
+    .lang-btn:hover { background: rgba(255, 255, 255, .2); border-color: rgba(255, 176, 0, .65) }
+    .lang-btn[aria-expanded="true"] { background: rgba(255, 255, 255, .22); border-color: rgba(255, 176, 0, .8); box-shadow: 0 0 0 3px rgba(255, 176, 0, .22) }
+    .lang-ico-badge {
+      display: inline-grid;
+      place-items: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #FFD666, #FFB000);
+      color: #10122B;
+      box-shadow: 0 4px 12px -2px rgba(255, 176, 0, .55);
+      transition: transform .2s ease
+    }
+    .lang-btn:hover .lang-ico-badge { transform: scale(1.06) }
+    .lang-ico-badge svg.lucide { width: 14px; height: 14px; color: #10122B }
+    .lang-chev { width: 14px !important; height: 14px !important; color: rgba(255, 255, 255, .75); transition: transform .2s ease, color .2s ease }
+    .lang-btn[aria-expanded="true"] .lang-chev { transform: rotate(180deg); color: #FFB000 }
 
     .mob-lang-btn {
       display: flex;
@@ -2216,32 +2231,75 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      padding: 11px 16px;
+      padding: 7px 14px 7px 7px;
       margin-bottom: 10px;
       border-radius: 999px;
       border: 1px solid rgba(255, 255, 255, .25);
-      background: rgba(255, 255, 255, .14);
+      background: rgba(255, 255, 255, .13);
       color: #fff;
       font: 700 .88rem/1 Figtree, sans-serif;
       cursor: pointer
     }
-    .mob-lang-btn svg.lucide { width: 16px; height: 16px; color: #FFB000 }
 
     .lang-pop {
       position: fixed;
       z-index: 1200;
-      width: min(370px, 92vw);
-      padding: 12px;
-      border-radius: 22px;
-      border: 1px solid rgba(255, 255, 255, .2);
-      background: linear-gradient(160deg, rgba(22, 24, 62, .96) 0%, rgba(13, 15, 40, .98) 100%);
-      backdrop-filter: blur(24px) saturate(160%);
-      -webkit-backdrop-filter: blur(24px) saturate(160%);
+      width: min(392px, 92vw);
+      border-radius: 24px;
+      border: 1px solid rgba(255, 255, 255, .16);
+      background: linear-gradient(160deg, rgba(28, 31, 86, .95) 0%, rgba(16, 18, 48, .98) 100%);
+      backdrop-filter: blur(26px) saturate(170%);
+      -webkit-backdrop-filter: blur(26px) saturate(170%);
       color: #fff;
-      box-shadow: 0 28px 68px -18px rgba(0, 0, 0, .75);
+      overflow: hidden;
+      box-shadow: 0 32px 80px -20px rgba(8, 10, 36, .82), inset 0 1px 0 rgba(255, 255, 255, .14);
       display: none
     }
     .lang-pop.open { display: block }
+    .lang-top-bar { height: 4px; width: 100%; background: linear-gradient(90deg, #FFB000 0%, #E0346C 50%, #10A574 100%) }
+    .lang-pop-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, .08)
+    }
+    .lang-pop-head-l { display: flex; align-items: center; gap: 10px }
+    .lang-head-ico {
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      background: rgba(255, 176, 0, .2);
+      color: #FFD666;
+      display: grid;
+      place-items: center
+    }
+    .lang-head-ico svg.lucide { width: 16px; height: 16px }
+    .lang-pop-head b { display: block; font: 800 14px/1.15 'Bricolage Grotesque', sans-serif; color: #fff }
+    .lang-pop-head small { display: block; font-size: 10.5px; color: #A9AFD6 }
+    .lang-count-pill {
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 176, 0, .35);
+      background: rgba(255, 176, 0, .15);
+      color: #FFD666;
+      font-size: 10.5px;
+      font-weight: 700
+    }
+    .lang-x {
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .08);
+      color: rgba(255, 255, 255, .75);
+      display: grid;
+      place-items: center;
+      padding: 0
+    }
+    .lang-x:hover { background: rgba(255, 255, 255, .18); color: #fff }
+    .lang-x svg.lucide { width: 14px; height: 14px }
+    .lang-body { padding: 12px }
     .lang-search-wrap { position: relative; margin-bottom: 10px }
     .lang-search-wrap svg.lucide {
       position: absolute;
@@ -2250,48 +2308,87 @@
       transform: translateY(-50%);
       width: 14px;
       height: 14px;
-      color: rgba(255, 255, 255, .55);
+      color: #A9AFD6;
       pointer-events: none
     }
     .lang-search {
       width: 100%;
-      padding: 9px 12px 9px 32px;
+      padding: 10px 12px 10px 34px;
       border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, .16);
-      background: rgba(255, 255, 255, .08);
+      border: 1px solid rgba(255, 255, 255, .12);
+      background: rgba(255, 255, 255, .07);
       color: #fff;
       font: 500 12.5px Figtree, sans-serif;
-      outline: none
+      outline: none;
+      transition: border-color .18s ease, background .18s ease, box-shadow .18s ease
     }
-    .lang-search:focus { border-color: #FFB000 }
-    .lang-search::placeholder { color: rgba(255, 255, 255, .5) }
+    .lang-search:focus { border-color: rgba(255, 176, 0, .65); background: rgba(255, 255, 255, .1); box-shadow: 0 0 0 3px rgba(255, 176, 0, .18) }
+    .lang-search::placeholder { color: rgba(255, 255, 255, .45) }
     .lang-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 6px;
-      max-height: 290px;
+      max-height: 286px;
       overflow-y: auto;
-      padding-right: 2px
+      padding-right: 4px
     }
     .lang-opt {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 6px;
-      padding: 8px 11px;
-      border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, .08);
-      background: rgba(255, 255, 255, .04);
+      gap: 7px;
+      padding: 8px;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, .07);
+      background: rgba(255, 255, 255, .045);
       color: rgba(255, 255, 255, .92);
       text-align: left;
       cursor: pointer;
-      transition: background .15s ease, border-color .15s ease
+      transition: background .15s ease, border-color .15s ease, box-shadow .15s ease
     }
-    .lang-opt:hover { background: rgba(255, 255, 255, .12); border-color: rgba(255, 255, 255, .28) }
-    .lang-opt.active { background: rgba(255, 176, 0, .2); border-color: rgba(255, 176, 0, .82); color: #fff }
+    .lang-opt:hover { background: rgba(255, 255, 255, .1); border-color: rgba(255, 176, 0, .4) }
+    .lang-opt.active { background: linear-gradient(135deg, rgba(255, 176, 0, .22), rgba(43, 43, 214, .25)); border-color: rgba(255, 176, 0, .75); color: #fff; box-shadow: 0 8px 20px -10px rgba(255, 176, 0, .45) }
+    .lang-opt-l { display: flex; align-items: center; gap: 9px; min-width: 0 }
+    .lang-glyph {
+      width: 32px;
+      height: 32px;
+      border-radius: 11px;
+      flex: none;
+      display: grid;
+      place-items: center;
+      background: rgba(255, 255, 255, .1);
+      color: #C7CEFF;
+      font-size: 13px;
+      font-weight: 800;
+      transition: background .15s ease, color .15s ease
+    }
+    .lang-opt:hover .lang-glyph { background: rgba(43, 43, 214, .55); color: #fff }
+    .lang-opt.active .lang-glyph { background: #FFB000; color: #10122B; box-shadow: 0 4px 12px -2px rgba(255, 176, 0, .45) }
     .lang-opt b { display: block; font-size: 13px; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
-    .lang-opt small { display: block; font-size: 10.5px; color: rgba(255, 255, 255, .6); white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
-    .lang-opt svg.lucide { width: 14px; height: 14px; color: #FFB000; flex: none }
+    .lang-opt small { display: block; font-size: 10.5px; color: #A9AFD6; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+    .lang-chk {
+      width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      flex: none;
+      display: grid;
+      place-items: center;
+      background: #10A574;
+      color: #fff
+    }
+    .lang-chk svg.lucide { width: 12px; height: 12px }
+    .lang-pop-foot {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 10px 14px;
+      border-top: 1px solid rgba(255, 255, 255, .08);
+      background: rgba(13, 15, 40, .72);
+      font-size: 11px;
+      color: #B6BDFF
+    }
+    .lang-pop-foot svg.lucide { width: 14px; height: 14px; color: #FFB000; flex: none }
+    .lang-pop-foot strong { color: #fff }
     nav .nav-links { display: inline-flex; align-items: center }
     @media(max-width:860px) {
       .lang-btn { display: none }
@@ -2302,11 +2399,28 @@
 <body>
   <div id="google_translate_element" class="notranslate" translate="no" aria-hidden="true"></div>
   <div id="lang-pop" class="lang-pop notranslate" translate="no" role="dialog" aria-label="Choose app language">
-    <div class="lang-search-wrap">
-      <i data-lucide="search"></i>
-      <input id="lang-search" class="lang-search" type="text" placeholder="Search 23 Indian languages…">
+    <div class="lang-top-bar"></div>
+    <div class="lang-pop-head">
+      <div class="lang-pop-head-l">
+        <span class="lang-head-ico"><i data-lucide="languages"></i></span>
+        <div><b>App Language</b><small>UI + all 4,693 schemes</small></div>
+      </div>
+      <div style="display:flex;align-items:center;gap:6px">
+        <span class="lang-count-pill">23 langs</span>
+        <button type="button" class="lang-x" id="lang-x" aria-label="Close language menu"><i data-lucide="x"></i></button>
+      </div>
     </div>
-    <div id="lang-grid" class="lang-grid" role="listbox"></div>
+    <div class="lang-body">
+      <div class="lang-search-wrap">
+        <i data-lucide="search"></i>
+        <input id="lang-search" class="lang-search" type="text" placeholder="Search Hindi, Tamil, Bangla…">
+      </div>
+      <div id="lang-grid" class="lang-grid" role="listbox"></div>
+    </div>
+    <div class="lang-pop-foot">
+      <i data-lucide="mic"></i>
+      <span>Say <strong>&ldquo;Hindi mein kar do&rdquo;</strong> to switch by voice</span>
+    </div>
   </div>
   <div id="bar"></div>
   <div class="mob-backdrop" id="mob-backdrop"></div>
@@ -2324,8 +2438,8 @@
     </div>
     <div class="mob-bottom">
       <button type="button" class="mob-lang-btn notranslate" translate="no" id="mob-lang-btn">
-        <span style="display:inline-flex;align-items:center;gap:7px"><i data-lucide="globe"></i><span id="mob-lang-label">English</span></span>
-        <span style="font-size:11px;opacity:.7">23 langs</span>
+        <span style="display:inline-flex;align-items:center;gap:9px"><span class="lang-ico-badge"><i data-lucide="languages"></i></span><span id="mob-lang-label">English</span></span>
+        <span style="padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.15);color:#FFE082;font-size:10.5px;font-weight:700">23</span>
       </button>
       <a href="/voice" class="mob-cta"><i data-lucide="mic"></i><span>Voice Brain (Live)</span></a>
       <div class="mob-foot">English · हिन्दी · Hinglish · 23 languages</div>
@@ -2336,7 +2450,7 @@
       <nav>
         <span class="logo notranslate" translate="no"><i data-lucide="audio-waveform"></i>JanSetu</span>
         <span class="nav-links"><a href="#how">How it works</a><a href="#schemes">Schemes</a><a href="/schemes">All
-            India</a><a href="#apply">Apply</a><a href="/status">Status</a><a href="/voice">Voice Brain</a><button type="button" class="lang-btn notranslate" translate="no" id="lang-btn" aria-haspopup="listbox" aria-expanded="false"><i data-lucide="globe"></i><span id="lang-label">English</span></button></span>
+            India</a><a href="#apply">Apply</a><a href="/status">Status</a><a href="/voice">Voice Brain</a><button type="button" class="lang-btn notranslate" translate="no" id="lang-btn" aria-haspopup="listbox" aria-expanded="false"><span class="lang-ico-badge"><i data-lucide="languages"></i></span><span id="lang-label">English</span><i data-lucide="chevron-down" class="lang-chev"></i></button></span>
         <button type="button" class="mob-toggle" id="mob-btn" aria-label="Open menu" aria-expanded="false"><i
             data-lucide="menu"></i></button>
       </nav>
@@ -2927,14 +3041,14 @@
       const LANG_KEY = 'jansetu_app_lang';
       const RTL = new Set(['ur', 'sd', 'ks']);
       const LANGS = [
-        ['en', 'English', 'English'], ['hi', 'Hindi', 'हिन्दी'], ['bn', 'Bengali', 'বাংলা'],
-        ['te', 'Telugu', 'తెలుగు'], ['mr', 'Marathi', 'मराठी'], ['ta', 'Tamil', 'தமிழ்'],
-        ['ur', 'Urdu', 'اردو'], ['gu', 'Gujarati', 'ગુજરાતી'], ['kn', 'Kannada', 'ಕನ್ನಡ'],
-        ['ml', 'Malayalam', 'മലയാളം'], ['or', 'Odia', 'ଓଡ଼ିଆ'], ['pa', 'Punjabi', 'ਪੰਜਾਬੀ'],
-        ['as', 'Assamese', 'অসমীয়া'], ['mai', 'Maithili', 'मैथिली'], ['sa', 'Sanskrit', 'संस्कृतम्'],
-        ['ne', 'Nepali', 'नेपाली'], ['sd', 'Sindhi', 'سنڌي'], ['gom', 'Konkani', 'कोंकणी'],
-        ['doi', 'Dogri', 'डोगरी'], ['mni-Mtei', 'Manipuri', 'ꯃꯩꯇꯩꯂꯣꯟ'], ['brx', 'Bodo', "बर'"],
-        ['sat', 'Santali', 'ᱥᱟᱱᱛᱟᱲᱤ'], ['ks', 'Kashmiri', 'कॉशुर']
+        ['en', 'English', 'English', 'Aa'], ['hi', 'Hindi', 'हिन्दी', 'अ'], ['bn', 'Bengali', 'বাংলা', 'অ'],
+        ['te', 'Telugu', 'తెలుగు', 'అ'], ['mr', 'Marathi', 'मराठी', 'म'], ['ta', 'Tamil', 'தமிழ்', 'அ'],
+        ['ur', 'Urdu', 'اردو', 'ا'], ['gu', 'Gujarati', 'ગુજરાતી', 'અ'], ['kn', 'Kannada', 'ಕನ್ನಡ', 'ಅ'],
+        ['ml', 'Malayalam', 'മലയാളം', 'അ'], ['or', 'Odia', 'ଓଡ଼ିଆ', 'ଅ'], ['pa', 'Punjabi', 'ਪੰਜਾਬੀ', 'ਅ'],
+        ['as', 'Assamese', 'অসমীয়া', 'অ'], ['mai', 'Maithili', 'मैथिली', 'मै'], ['sa', 'Sanskrit', 'संस्कृतम्', 'ॐ'],
+        ['ne', 'Nepali', 'नेपाली', 'ने'], ['sd', 'Sindhi', 'سنڌي', 'س'], ['gom', 'Konkani', 'कोंकणी', 'कों'],
+        ['doi', 'Dogri', 'डोगरी', 'डो'], ['mni-Mtei', 'Manipuri', 'ꯃꯩꯇꯩꯂꯣꯟ', 'ꯃ'], ['brx', 'Bodo', "बर'", 'ब'],
+        ['sat', 'Santali', 'ᱥᱟᱱᱛᱟᱲᱤ', 'ᱥ'], ['ks', 'Kashmiri', 'कॉशुर', 'कॉ']
       ];
       const findLang = c => LANGS.find(l => l[0].toLowerCase() === String(c || '').toLowerCase()) || LANGS[0];
       const readCookie = () => {
@@ -3021,15 +3135,15 @@
         const needle = (q || '').trim().toLowerCase();
         const items = needle ? LANGS.filter(l => l[0].toLowerCase().includes(needle) || l[1].toLowerCase().includes(needle) || l[2].toLowerCase().includes(needle)) : LANGS;
         grid.innerHTML = items.length
-          ? items.map(l => `<button type="button" class="lang-opt${l[0] === curLang ? ' active' : ''}" data-lang="${l[0]}" role="option" aria-selected="${l[0] === curLang}"><span><b>${l[2]}</b><small>${l[1]}</small></span>${l[0] === curLang ? '<i data-lucide="check"></i>' : ''}</button>`).join('')
-          : `<p style="grid-column:1/-1;text-align:center;padding:18px 0;font-size:12px;opacity:.6">No language matched</p>`;
+          ? items.map(l => `<button type="button" class="lang-opt${l[0] === curLang ? ' active' : ''}" data-lang="${l[0]}" role="option" aria-selected="${l[0] === curLang}"><span class="lang-opt-l"><span class="lang-glyph">${l[3]}</span><span style="min-width:0"><b>${l[2]}</b><small>${l[1]}</small></span></span>${l[0] === curLang ? '<span class="lang-chk"><i data-lucide="check"></i></span>' : ''}</button>`).join('')
+          : `<p style="grid-column:1/-1;text-align:center;padding:22px 0;font-size:12px;color:#A9AFD6">No language matched</p>`;
         icons();
       }
       function openPop(anchor) {
         if (!pop || !anchor) return;
         const r = anchor.getBoundingClientRect();
-        const w = Math.min(370, window.innerWidth * 0.92);
-        const top = Math.min(window.innerHeight - 360, r.bottom + 10);
+        const w = Math.min(392, window.innerWidth * 0.92);
+        const top = Math.min(window.innerHeight - 460, r.bottom + 10);
         const left = Math.max(12, Math.min(window.innerWidth - w - 12, r.right - w));
         pop.style.top = Math.max(12, top) + 'px';
         pop.style.left = left + 'px';
@@ -3044,6 +3158,7 @@
         if (btn) btn.setAttribute('aria-expanded', 'false');
       }
       btn?.addEventListener('click', e => { e.stopPropagation(); pop.classList.contains('open') ? closePop() : openPop(btn); });
+      $('lang-x')?.addEventListener('click', closePop);
       mBtn?.addEventListener('click', e => { e.stopPropagation(); if (typeof setMobMenu === 'function') setMobMenu(false); openPop(mBtn); });
       search?.addEventListener('input', () => renderGrid(search.value));
       grid?.addEventListener('click', e => { const o = e.target.closest('.lang-opt'); if (!o) return; closePop(); applyLang(o.dataset.lang); });
